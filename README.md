@@ -8,3 +8,6 @@ Project repo for automated ICD-10 coding bias correction and calibration researc
 and compares the PLM-ICD baseline (`base_en`) with a longer, scheduled recipe (`long_en`), a Spanish clinical encoder (`long_es`)
 and ensembles. It reports micro/macro-F1, average precision, ECE/Brier with temperature scaling and paired-bootstrap intervals.
 Run it with `experiments/kaggle_runner.ipynb` (GPU on, Internet on). Finished folds are cached, so runs can be resumed.
+
+`experiments/tfidf_baseline.py` adds a classical TF-IDF + logistic-regression baseline on the same notes and folds
+(run it after `icd_experiments.py prep`; `report` then includes it as `tfidf_en`).
