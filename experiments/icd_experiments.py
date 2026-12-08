@@ -22,8 +22,10 @@ import numpy as np
 ZENODO_URL = "https://zenodo.org/records/3693570/files/codiesp.zip?download=1"
 CHUNK, MAX_CHUNKS, N_CODES = 128, 10, 50
 ENC = {"en": "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext",
-       "es": "PlanTL-GOB-ES/roberta-base-biomedical-clinical-es"}
-TEXT_DIR = {"en": "text_files_en", "es": "text_files"}
+       "es": "PlanTL-GOB-ES/roberta-base-biomedical-clinical-es",
+       # control: general-domain Spanish BERT (no clinical pretraining), same Spanish text as "es"
+       "es_beto": "dccuchile/bert-base-spanish-wwm-cased"}
+TEXT_DIR = {"en": "text_files_en", "es": "text_files", "es_beto": "text_files"}
 
 # base_en reproduces the earlier baseline recipe (constant LR, 8 epochs). The others change ONE thing at a time.
 CONFIGS = {
@@ -31,6 +33,7 @@ CONFIGS = {
     "sched_en": dict(lang="en", epochs=8,  sched="linear", warmup=0.06, clip=1.0,  lr_enc=2e-5, lr_head=1e-3),
     "long_en":  dict(lang="en", epochs=15, sched="linear", warmup=0.06, clip=1.0,  lr_enc=2e-5, lr_head=1e-3),
     "long_es":  dict(lang="es", epochs=15, sched="linear", warmup=0.06, clip=1.0,  lr_enc=2e-5, lr_head=1e-3),
+    "long_beto": dict(lang="es_beto", epochs=15, sched="linear", warmup=0.06, clip=1.0, lr_enc=2e-5, lr_head=1e-3),
     # classical baseline, produced by tfidf_baseline.py (not trained by this script); listed so `report` includes it
     "tfidf_en": dict(kind="tfidf_lr"),
 }
@@ -39,6 +42,7 @@ ENSEMBLES = {
     "ens_en(base+long)":      ["base_en", "long_en"],
     "hybrid(long_en+long_es)": ["long_en", "long_es"],
     "hybrid_all":             ["base_en", "long_en", "long_es"],
+    "es_pair(clin+general)":  ["long_es", "long_beto"],
 }
 BASELINE = "base_en"
 
@@ -109,7 +113,7 @@ def tiny_data(n=80, seed=0):
     Y[np.arange(n), r.randint(0, N_CODES, n)] = 1
     top = [f"c{i:02d}" for i in range(N_CODES)]
     X = {}
-    for lang, pad in (("en", 0), ("es", 1)):
+    for lang, pad in (("en", 0), ("es", 1), ("es_beto", 1)):
         x = np.full((n, 3, CHUNK), pad, dtype=np.int64)
         for i in range(n):
             L = r.randint(60, 3 * CHUNK)
@@ -124,18 +128,23 @@ def tiny_data(n=80, seed=0):
 def prep(tiny=False):
     os.makedirs(os.path.join(OUT, "cache"), exist_ok=True)
     cache = os.path.join(OUT, "cache", "tiny.pkl" if tiny else "data.pkl")
-    if os.path.exists(cache):
+    old = pickle.load(open(cache, "rb")) if os.path.exists(cache) else None
+    if old is not None and all(l in old["X"] for l in ENC):
         log("cache exists:", cache); return
     if tiny:
         X, Y, top = tiny_data(); docs = [("tiny", str(i)) for i in range(len(Y))]
-        pickle.dump(dict(X=X, Y=Y, top=top, docs=docs, pad={"en": 0, "es": 1}), open(cache, "wb")); return
+        pickle.dump(dict(X=X, Y=Y, top=top, docs=docs, pad={"en": 0, "es": 1, "es_beto": 1}), open(cache, "wb")); return
     from transformers import AutoTokenizer
     root = ensure_raw(); log("data root:", root)
     docs, Y, top = build_notes(root)
+    if old is not None:                                  # keep earlier tokenisations untouched; only add missing encoders
+        assert old["docs"] == docs and np.array_equal(old["Y"], Y), "cache does not match the data; delete it"
     log(f"{len(docs)} notes ({sum(d[0]=='train' for d in docs)} train + {sum(d[0]=='dev' for d in docs)} dev); "
         f"{Y.sum()/len(Y):.2f} codes/note; every code has >= {int(Y.sum(0).min())} positive notes")
-    X, pad = {}, {}
-    for lang in ("en", "es"):
+    X, pad = (dict(old["X"]), dict(old["pad"])) if old is not None else ({}, {})
+    for lang in ENC:
+        if lang in X:
+            continue
         tok = AutoTokenizer.from_pretrained(ENC[lang]); pad[lang] = tok.pad_token_id
         arr = np.full((len(docs), MAX_CHUNKS, CHUNK), tok.pad_token_id, dtype=np.int64); lens = []
         for i, (split, d) in enumerate(docs):
