@@ -24,8 +24,10 @@ CHUNK, MAX_CHUNKS, N_CODES = 128, 10, 50
 ENC = {"en": "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext",
        "es": "PlanTL-GOB-ES/roberta-base-biomedical-clinical-es",
        # control: general-domain Spanish BERT (no clinical pretraining), same Spanish text as "es"
-       "es_beto": "dccuchile/bert-base-spanish-wwm-cased"}
-TEXT_DIR = {"en": "text_files_en", "es": "text_files", "es_beto": "text_files"}
+       "es_beto": "dccuchile/bert-base-spanish-wwm-cased",
+       # language-independence test: ONE multilingual encoder, run on the English and on the Spanish version of every note
+       "xlmr_en": "FacebookAI/xlm-roberta-base", "xlmr_es": "FacebookAI/xlm-roberta-base"}
+TEXT_DIR = {"en": "text_files_en", "es": "text_files", "es_beto": "text_files", "xlmr_en": "text_files_en", "xlmr_es": "text_files"}
 
 # base_en reproduces the earlier baseline recipe (constant LR, 8 epochs). The others change ONE thing at a time.
 CONFIGS = {
@@ -35,6 +37,8 @@ CONFIGS = {
     "long_es":  dict(lang="es", epochs=15, sched="linear", warmup=0.06, clip=1.0,  lr_enc=2e-5, lr_head=1e-3),
     # rare-code re-weighting: positive examples of code j get weight min((neg/pos)^alpha, cap), computed on the FIT notes only
     "long_es_pw": dict(lang="es", epochs=15, sched="linear", warmup=0.06, clip=1.0, lr_enc=2e-5, lr_head=1e-3, pos_alpha=0.5, pos_cap=10.0),
+    "long_xlmr_en": dict(lang="xlmr_en", epochs=15, sched="linear", warmup=0.06, clip=1.0, lr_enc=2e-5, lr_head=1e-3),
+    "long_xlmr_es": dict(lang="xlmr_es", epochs=15, sched="linear", warmup=0.06, clip=1.0, lr_enc=2e-5, lr_head=1e-3),
     "long_beto": dict(lang="es_beto", epochs=15, sched="linear", warmup=0.06, clip=1.0, lr_enc=2e-5, lr_head=1e-3),
     # classical baseline, produced by tfidf_baseline.py (not trained by this script); listed so `report` includes it
     "tfidf_en": dict(kind="tfidf_lr"),
@@ -117,7 +121,7 @@ def tiny_data(n=80, seed=0):
     Y[np.arange(n), r.randint(0, N_CODES, n)] = 1
     top = [f"c{i:02d}" for i in range(N_CODES)]
     X = {}
-    for lang, pad in (("en", 0), ("es", 1), ("es_beto", 1)):
+    for lang, pad in (("en", 0), ("es", 1), ("es_beto", 1), ("xlmr_en", 1), ("xlmr_es", 1)):
         x = np.full((n, 3, CHUNK), pad, dtype=np.int64)
         for i in range(n):
             L = r.randint(60, 3 * CHUNK)
@@ -137,7 +141,7 @@ def prep(tiny=False):
         log("cache exists:", cache); return
     if tiny:
         X, Y, top = tiny_data(); docs = [("tiny", str(i)) for i in range(len(Y))]
-        pickle.dump(dict(X=X, Y=Y, top=top, docs=docs, pad={"en": 0, "es": 1, "es_beto": 1}), open(cache, "wb")); return
+        pickle.dump(dict(X=X, Y=Y, top=top, docs=docs, pad={"en": 0, "es": 1, "es_beto": 1, "xlmr_en": 1, "xlmr_es": 1}), open(cache, "wb")); return
     from transformers import AutoTokenizer
     root = ensure_raw(); log("data root:", root)
     docs, Y, top = build_notes(root)
