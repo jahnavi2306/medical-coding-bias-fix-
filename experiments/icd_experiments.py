@@ -33,6 +33,8 @@ CONFIGS = {
     "sched_en": dict(lang="en", epochs=8,  sched="linear", warmup=0.06, clip=1.0,  lr_enc=2e-5, lr_head=1e-3),
     "long_en":  dict(lang="en", epochs=15, sched="linear", warmup=0.06, clip=1.0,  lr_enc=2e-5, lr_head=1e-3),
     "long_es":  dict(lang="es", epochs=15, sched="linear", warmup=0.06, clip=1.0,  lr_enc=2e-5, lr_head=1e-3),
+    # rare-code re-weighting: positive examples of code j get weight min((neg/pos)^alpha, cap), computed on the FIT notes only
+    "long_es_pw": dict(lang="es", epochs=15, sched="linear", warmup=0.06, clip=1.0, lr_enc=2e-5, lr_head=1e-3, pos_alpha=0.5, pos_cap=10.0),
     "long_beto": dict(lang="es_beto", epochs=15, sched="linear", warmup=0.06, clip=1.0, lr_enc=2e-5, lr_head=1e-3),
     # classical baseline, produced by tfidf_baseline.py (not trained by this script); listed so `report` includes it
     "tfidf_en": dict(kind="tfidf_lr"),
@@ -44,6 +46,7 @@ ENSEMBLES = {
     "hybrid(long_en+long_es)": ["long_en", "long_es"],
     "hybrid_all":             ["base_en", "long_en", "long_es"],
     "es_pair(clin+general)":  ["long_es", "long_beto"],
+    "es+es_pw":               ["long_es", "long_es_pw"],
 }
 BASELINE = "base_en"
 
@@ -218,6 +221,10 @@ def train_fold(cfg, seed, X, Y, fit, va, ho, pad_id, tiny):
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lam)
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
     Xt, Yt = torch.tensor(X), torch.tensor(Y)
+    pw = None
+    if cfg.get("pos_alpha"):                       # weights come from the FIT notes only, never from held-out notes
+        pos = Y[fit].sum(0); neg = len(fit) - pos
+        pw = torch.tensor(np.minimum((neg / np.maximum(pos, 1)) ** cfg["pos_alpha"], cfg.get("pos_cap", 10.0)), dtype=torch.float32).to(dev)
     loader = DataLoader(TensorDataset(Xt[fit], Yt[fit]), batch_size=bs, shuffle=True, generator=torch.Generator().manual_seed(seed))
 
     @torch.no_grad()
@@ -236,7 +243,7 @@ def train_fold(cfg, seed, X, Y, fit, va, ho, pad_id, tiny):
             opt.zero_grad(set_to_none=True)
             with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
                 logits = model(x)
-            loss = F.binary_cross_entropy_with_logits(logits, y)
+            loss = F.binary_cross_entropy_with_logits(logits, y, pos_weight=pw)
             scaler.scale(loss).backward()
             if cfg["clip"]:
                 scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["clip"])
