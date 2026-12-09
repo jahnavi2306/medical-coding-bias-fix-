@@ -369,6 +369,18 @@ def boot_diff(y, pa, pb, nb=2000, seed=0):
     return out
 
 
+def tuned_f1(Y, p, k=5, seed=0, grid=np.arange(0.05, 0.96, 0.05)):
+    """F1 with ONE global threshold per model, chosen on the other folds only (cross-fitted), so no model is judged at a bad fixed 0.5."""
+    from sklearn.model_selection import KFold
+    pred = np.zeros(p.shape, bool); ts = []
+    for tr, ho in KFold(k, shuffle=True, random_state=seed).split(np.arange(len(Y))):
+        best = max(grid, key=lambda t: f1_from(*counts(Y[tr], p[tr], t), np.ones(len(tr)))[0])
+        pred[ho] = p[ho] > best; ts.append(float(best))
+    yb = Y > .5
+    mi, ma = f1_from((pred & yb).astype(float), (pred & ~yb).astype(float), (~pred & yb).astype(float), np.ones(len(Y)))
+    return mi, ma, float(np.mean(ts))
+
+
 def report(k, tiny):
     import matplotlib; matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -412,6 +424,12 @@ def report(k, tiny):
              f"{'model':<34}" + "".join(f"{c:>10}" for c in cols)]
     for lab, m in table.items():
         lines.append(f"{lab:<34}" + "".join(f"{m[c]:10.4f}" for c in cols))
+    lines += ["", "F1 with one global threshold per model, chosen on the other folds (fair to models whose probabilities are not centred on 0.5)",
+              f"{'model':<34}{'threshold':>10}{'micro_F1':>10}{'macro_F1':>10}"]
+    for lab, p in rows.items():
+        mi_t, ma_t, th = tuned_f1(Y, p)
+        table[lab].update(micro_F1_tuned=mi_t, macro_F1_tuned=ma_t, thr=th)
+        lines.append(f"{lab:<34}{th:10.2f}{mi_t:10.4f}{ma_t:10.4f}")
     # paired bootstrap vs baseline, using the same seed's baseline where it exists
     lines += ["", "Paired bootstrap vs baseline (diff = model - baseline; * = 95% interval excludes 0)"]
     lines.append(f"{'model':<34}{'dMicroF1':>10}{'95% CI':>20}{'dMacroF1':>10}{'95% CI':>20}")

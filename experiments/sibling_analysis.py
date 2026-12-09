@@ -28,8 +28,26 @@ def outcomes(Y, P, ia, ib, thr=0.5):
     return single, single & pred_true & ~pred_other, single & ~pred_true & pred_other, single & pred_true & pred_other, single & ~pred_true & ~pred_other
 
 
+def exclusion(Y, P, pairs, idx, tau, k=5, seed=0):
+    """No-training fix for 'both' errors. For a pair that is rarely true together (co-occurrence among notes having either code
+    < tau, measured on the TRAINING folds only), if a held-out note gets both codes predicted, keep only the more probable one."""
+    from sklearn.model_selection import KFold
+    P2, applied = P.copy(), []
+    for tr, ho in KFold(k, shuffle=True, random_state=seed).split(np.arange(len(Y))):
+        for x, y in pairs:
+            ia, ib = idx[x], idx[y]; a, b = Y[tr, ia] > .5, Y[tr, ib] > .5; union = (a | b).sum()
+            if union == 0 or (a & b).sum() / union >= tau:
+                continue
+            applied.append((x, y))
+            both = (P[ho, ia] > .5) & (P[ho, ib] > .5); lower = np.where(P[ho, ia] >= P[ho, ib], ib, ia)
+            rows_ = ho[both]
+            P2[rows_, lower[both]] = np.minimum(P2[rows_, lower[both]], 0.4999)
+    return P2, sorted(set(applied))
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--pairs", default=""); ap.add_argument("--k", type=int, default=5)
+    ap.add_argument("--tau", type=float, default=0.15, help="exclusion applies to pairs with co-occurrence below this")
     ap.add_argument("--tiny", action="store_true"); ap.add_argument("--out", default=None); ap.add_argument("--nboot", type=int, default=2000)
     a = ap.parse_args()
     if a.out: ice.OUT = a.out
@@ -77,6 +95,30 @@ def main():
             if lab == base: continue
             B = ice.counts(Y[:, cols], P[:, cols]); d = np.array([f1w(B, w) - f1w(A, w) for w in ws]); lo, hi = np.percentile(d, [2.5, 97.5])
             print(f"  {lab:<30}{f1w(B, np.ones(n)) - f1w(A, np.ones(n)):+.3f}  [{lo:+.3f},{hi:+.3f}]{' *' if lo > 0 or hi < 0 else ''}")
+    # ---- exclusion post-processing (cross-fitted), reported next to the same model without it
+    print(f"\nExclusion rule (pairs with co-occurrence < {a.tau} on the training folds; keep the more probable sibling when both are predicted)")
+    print(f"{'model':<30}{'F1 before':>10}{'F1 after':>10}{'diff':>8}{'  95% CI':>20}{'both before':>13}{'after':>7}")
+    rng = np.random.default_rng(1)
+    for lab, P in rows.items():
+        P2, applied = exclusion(Y, P, pairs, idx, a.tau)
+        if not applied or np.array_equal(P, P2):
+            continue
+        def f1c(Pm, w):
+            tp, fp, fn = [w @ m for m in ice.counts(Y[:, cols], Pm[:, cols])]; d = 2 * tp + fp + fn
+            return float(np.mean(np.where(d > 0, 2 * tp / np.maximum(d, 1e-9), 0)))
+        A, B = ice.counts(Y[:, cols], P[:, cols]), ice.counts(Y[:, cols], P2[:, cols])
+        def f1w(C, w):
+            tp, fp, fn = (w @ C[0], w @ C[1], w @ C[2]); d = 2 * tp + fp + fn
+            return float(np.mean(np.where(d > 0, 2 * tp / np.maximum(d, 1e-9), 0)))
+        d = []
+        for _ in range(a.nboot):
+            w = np.bincount(rng.integers(0, n, n), minlength=n).astype(float); d.append(f1w(B, w) - f1w(A, w))
+        lo, hi = np.percentile(d, [2.5, 97.5]); one = np.ones(n)
+        bb = sum(outcomes(Y, P, idx[x], idx[y])[3].sum() for x, y in pairs); ba = sum(outcomes(Y, P2, idx[x], idx[y])[3].sum() for x, y in pairs)
+        tot = sum(outcomes(Y, P, idx[x], idx[y])[0].sum() for x, y in pairs)
+        print(f"{lab:<30}{f1w(A, one):10.3f}{f1w(B, one):10.3f}{f1w(B, one) - f1w(A, one):+8.3f}  [{lo:+.3f},{hi:+.3f}]{' *' if lo > 0 or hi < 0 else '  '}{bb/tot:13.3f}{ba/tot:7.3f}")
+    if rows:
+        print("pairs the rule applied to (varies by fold):", sorted({tuple(p) for p in exclusion(Y, next(iter(rows.values())), pairs, idx, a.tau)[1]}))
     os.makedirs(os.path.join(ice.OUT, "report"), exist_ok=True)
     with open(os.path.join(ice.OUT, "report", "sibling_summary.csv"), "w") as fh:
         fh.write("model,cases,correct,swapped,both,neither,F1_pair_codes\n")
