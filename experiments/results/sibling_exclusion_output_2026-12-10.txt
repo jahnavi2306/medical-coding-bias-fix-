@@ -1,0 +1,65 @@
+6 sibling pairs, 12 codes:
+  b19.10  b19.20   only b19.10:   2  only b19.20:  11  both:  23
+  n28.89  n28.9    only n28.89:  27  only n28.9:  33  both:   7
+  r59.0   r59.9    only r59.0:  12  only r59.9:  43  both:  52
+  r60.0   r60.9    only r60.0:   3  only r60.9:  70  both:  21
+  r63.0   r63.4    only r63.0:  14  only r63.4:  33  both:  12
+  t14.8   t14.90   only t14.8:  31  only t14.90:  31  both:   8
+
+model                          cases  correct  swapped   both  neither  F1(pair codes)
+base_en [seed 42]                310    0.516    0.026  0.174    0.284           0.672
+base_en [seed 100]               310    0.503    0.035  0.187    0.274           0.656
+base_en [2-seed avg]             310    0.529    0.026  0.165    0.281           0.675
+long_en [seed 42]                310    0.484    0.042  0.203    0.271           0.670
+long_es [seed 42]                310    0.671    0.016  0.206    0.106           0.811
+long_es [seed 100]               310    0.658    0.019  0.197    0.126           0.806
+long_es [2-seed avg]             310    0.665    0.016  0.203    0.116           0.816
+long_beto [seed 42]              310    0.555    0.016  0.145    0.284           0.708
+tfidf_en [seed 42]               310    0.132    0.019  0.016    0.832           0.201
+tfidf_en [seed 100]              310    0.129    0.013  0.019    0.839           0.187
+tfidf_en [2-seed avg]            310    0.119    0.016  0.016    0.848           0.184
+tfidf_es [seed 42]               310    0.142    0.019  0.010    0.829           0.201
+tfidf_es [seed 100]              310    0.123    0.029  0.006    0.842           0.171
+tfidf_es [2-seed avg]            310    0.126    0.026  0.010    0.839           0.187
+ens_en(base+long)                310    0.516    0.035  0.190    0.258           0.698
+hybrid(long_en+long_es)          310    0.626    0.029  0.190    0.155           0.785
+hybrid_all                       310    0.597    0.023  0.181    0.200           0.753
+es_pair(clin+general)            310    0.674    0.013  0.139    0.174           0.784
+
+F1 over pair codes, model minus base_en [2-seed avg] (95% paired bootstrap; * excludes 0)
+  base_en [seed 42]             -0.003  [-0.031,+0.025]
+  base_en [seed 100]            -0.019  [-0.048,+0.011]
+  long_en [seed 42]             -0.004  [-0.038,+0.028]
+  long_es [seed 42]             +0.137  [+0.102,+0.174] *
+  long_es [seed 100]            +0.131  [+0.097,+0.169] *
+  long_es [2-seed avg]          +0.141  [+0.106,+0.179] *
+  long_beto [seed 42]           +0.033  [-0.011,+0.078]
+  tfidf_en [seed 42]            -0.474  [-0.521,-0.423] *
+  tfidf_en [seed 100]           -0.487  [-0.534,-0.435] *
+  tfidf_en [2-seed avg]         -0.490  [-0.539,-0.439] *
+  tfidf_es [seed 42]            -0.474  [-0.523,-0.421] *
+  tfidf_es [seed 100]           -0.503  [-0.549,-0.453] *
+  tfidf_es [2-seed avg]         -0.488  [-0.535,-0.437] *
+  ens_en(base+long)             +0.024  [-0.002,+0.051]
+  hybrid(long_en+long_es)       +0.110  [+0.077,+0.143] *
+  hybrid_all                    +0.079  [+0.053,+0.107] *
+  es_pair(clin+general)         +0.109  [+0.071,+0.147] *
+
+Exclusion rule (pairs with co-occurrence < 0.15 on the training folds; keep the more probable sibling when both are predicted)
+model                          F1 before  F1 after    diff              95% CI  both before  after
+base_en [seed 42]                  0.672     0.662  -0.009  [-0.022,+0.002]          0.174  0.135
+base_en [seed 100]                 0.656     0.651  -0.005  [-0.017,+0.005]          0.187  0.148
+base_en [2-seed avg]               0.675     0.667  -0.008  [-0.020,+0.003]          0.165  0.132
+long_en [seed 42]                  0.670     0.665  -0.005  [-0.015,+0.005]          0.203  0.165
+long_es [seed 42]                  0.811     0.806  -0.005  [-0.014,+0.003]          0.206  0.171
+long_es [seed 100]                 0.806     0.796  -0.010  [-0.020,-0.002] *        0.197  0.177
+long_es [2-seed avg]               0.816     0.806  -0.010  [-0.019,-0.001] *        0.203  0.181
+long_beto [seed 42]                0.708     0.699  -0.009  [-0.020,+0.000]          0.145  0.139
+tfidf_en [seed 42]                 0.201     0.198  -0.003  [-0.011,+0.000]          0.016  0.013
+ens_en(base+long)                  0.698     0.696  -0.003  [-0.013,+0.007]          0.190  0.155
+hybrid(long_en+long_es)            0.785     0.778  -0.007  [-0.016,+0.002]          0.190  0.171
+hybrid_all                         0.753     0.750  -0.003  [-0.014,+0.006]          0.181  0.152
+es_pair(clin+general)              0.784     0.775  -0.009  [-0.018,-0.001] *        0.139  0.132
+pairs the rule applied to (varies by fold): [('n28.89', 'n28.9'), ('t14.8', 't14.90')]
+
+saved /kaggle/working/icd_out/report/sibling_summary.csv
