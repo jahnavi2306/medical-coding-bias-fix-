@@ -2,9 +2,10 @@
 """
 Classical baseline on the SAME notes and the SAME folds as icd_experiments.py: TF-IDF + one logistic regression per code.
 It runs on CPU in a few minutes. Output files have the same format as the neural runs, so
-`python icd_experiments.py report` includes it automatically (config name: tfidf_en).
+`python icd_experiments.py report` includes it automatically (config names: tfidf_en, tfidf_es).
 
-  python tfidf_baseline.py --seeds 42,100
+  python tfidf_baseline.py --seeds 42,100 --lang en
+  python tfidf_baseline.py --seeds 42,100 --lang es      # same model on the original Spanish notes
 """
 import argparse, os, pickle, sys
 import numpy as np
@@ -28,16 +29,16 @@ def run_fold(texts_tr, Y_tr, texts_ho, C):
     return P
 
 
-def run(texts, Y, seeds, k, C, out_dir):
+def run(texts, Y, seeds, k, C, out_dir, lang="en"):
     os.makedirs(out_dir, exist_ok=True)
-    cfg = dict(kind="tfidf_lr", C=C, ngram=(1, 2), min_df=2, class_weight="balanced")
+    cfg = dict(kind="tfidf_lr", C=C, ngram=(1, 2), min_df=2, class_weight="balanced", lang=lang)
     tag = ice.cfg_tag(cfg, k, False)
     for seed in seeds:
         for f, (tr, ho) in enumerate(ice.folds_for(len(Y), seed, k)):
             P = run_fold([texts[i] for i in tr], Y[tr], [texts[i] for i in ho], C)
             pickle.dump(dict(probs=P, best_epoch=0, history=[], ho=ho, tag=tag),
-                        open(os.path.join(out_dir, f"tfidf_en_seed{seed}_fold{f}.pkl"), "wb"))
-            print(f"tfidf_en seed {seed} fold {f} done", flush=True)
+                        open(os.path.join(out_dir, f"tfidf_{lang}_seed{seed}_fold{f}.pkl"), "wb"))
+            print(f"tfidf_{lang} seed {seed} fold {f} done", flush=True)
 
 
 if __name__ == "__main__":
@@ -45,8 +46,9 @@ if __name__ == "__main__":
     ap.add_argument("--seeds", default="42")
     ap.add_argument("--k", type=int, default=5)
     ap.add_argument("--C", type=float, default=10.0)
+    ap.add_argument("--lang", default="en", choices=["en", "es"])
     a = ap.parse_args()
     D = ice.load(False)
     root = ice.ensure_raw()
-    texts = [open(os.path.join(root, s, ice.TEXT_DIR["en"], d + ".txt"), encoding="utf-8").read() for s, d in D["docs"]]
-    run(texts, D["Y"], [int(s) for s in a.seeds.split(",")], a.k, a.C, os.path.join(ice.OUT, "folds"))
+    texts = [open(os.path.join(root, s, ice.TEXT_DIR[a.lang], d + ".txt"), encoding="utf-8").read() for s, d in D["docs"]]
+    run(texts, D["Y"], [int(s) for s in a.seeds.split(",")], a.k, a.C, os.path.join(ice.OUT, "folds"), a.lang)

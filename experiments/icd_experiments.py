@@ -36,6 +36,7 @@ CONFIGS = {
     "long_beto": dict(lang="es_beto", epochs=15, sched="linear", warmup=0.06, clip=1.0, lr_enc=2e-5, lr_head=1e-3),
     # classical baseline, produced by tfidf_baseline.py (not trained by this script); listed so `report` includes it
     "tfidf_en": dict(kind="tfidf_lr"),
+    "tfidf_es": dict(kind="tfidf_lr"),
 }
 # Ensembles are averages of OOF probabilities of the listed configs (all trained on identical folds).
 ENSEMBLES = {

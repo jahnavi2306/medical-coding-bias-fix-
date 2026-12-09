@@ -1,0 +1,33 @@
+Notes: 649  |  codes: 50  |  5-fold out-of-fold predictions, threshold 0.5
+
+model                               micro_F1  macro_F1  micro_AP  macro_AP       ECE    ECE_TS     Brier  Brier_TS
+base_en [seed 42]                     0.7186    0.6592    0.7597    0.6782    0.0220    0.0189    0.0339    0.0334
+base_en [seed 100]                    0.7017    0.6419    0.7480    0.6631    0.0241    0.0237    0.0362    0.0356
+long_beto [seed 42]                   0.8192    0.7868    0.8674    0.8065    0.0203    0.0144    0.0237    0.0228
+long_en [seed 42]                     0.7198    0.6659    0.7631    0.6829    0.0250    0.0217    0.0343    0.0333
+long_es [seed 42]                     0.8703    0.8565    0.9251    0.8852    0.0141    0.0127    0.0171    0.0164
+long_es [seed 100]                    0.8738    0.8611    0.9259    0.8879    0.0141    0.0137    0.0169    0.0163
+base_en [2-seed avg]                  0.7346    0.6666    0.7886    0.7020    0.0148    0.0148    0.0305    0.0306
+long_es [2-seed avg]                  0.8807    0.8691    0.9356    0.8985    0.0112    0.0113    0.0151    0.0149
+ens_en(base+long)                     0.7462    0.6893    0.7965    0.7105    0.0135    0.0139    0.0296    0.0296
+hybrid(long_en+long_es)               0.8541    0.8311    0.9106    0.8718    0.0105    0.0116    0.0182    0.0183
+hybrid_all                            0.8013    0.7525    0.8960    0.8453    0.0110    0.0098    0.0200    0.0200
+es_pair(clin+general)                 0.8776    0.8602    0.9361    0.8972    0.0080    0.0096    0.0147    0.0149
+
+Paired bootstrap vs baseline (diff = model - baseline; * = 95% interval excludes 0)
+model                               dMicroF1              95% CI  dMacroF1              95% CI
+long_beto [seed 42]                 +0.1006*     [+0.084,+0.117]  +0.1276*     [+0.106,+0.150]   (vs base_en [seed 42])
+long_en [seed 42]                   +0.0012      [-0.011,+0.014]  +0.0067      [-0.011,+0.024]   (vs base_en [seed 42])
+long_es [seed 42]                   +0.1517*     [+0.138,+0.166]  +0.1972*     [+0.179,+0.217]   (vs base_en [seed 42])
+long_es [seed 100]                  +0.1721*     [+0.158,+0.186]  +0.2192*     [+0.202,+0.239]   (vs base_en [seed 100])
+long_es [2-seed avg]                +0.1461*     [+0.133,+0.159]  +0.2025*     [+0.186,+0.222]   (vs base_en [2-seed avg])
+ens_en(base+long)                   +0.0116*     [+0.002,+0.021]  +0.0227*     [+0.009,+0.036]   (vs base_en [2-seed avg])
+hybrid(long_en+long_es)             +0.1195*     [+0.107,+0.132]  +0.1645*     [+0.148,+0.182]   (vs base_en [2-seed avg])
+hybrid_all                          +0.0667*     [+0.058,+0.076]  +0.0859*     [+0.073,+0.100]   (vs base_en [2-seed avg])
+es_pair(clin+general)               +0.1429*     [+0.130,+0.156]  +0.1936*     [+0.176,+0.213]   (vs base_en [2-seed avg])
+
+Seed-to-seed spread (same config, different fold partitions / init):
+  base_en: micro-F1 0.719, 0.702 | macro-F1 0.659, 0.642
+  long_es: micro-F1 0.870, 0.874 | macro-F1 0.856, 0.861
+
+Best epoch per fold: base_en[42]=[6, 8, 8, 8, 8]; base_en[100]=[8, 7, 8, 8, 7]; long_beto[42]=[11, 13, 8, 11, 13]; long_en[42]=[14, 10, 14, 7, 9]; long_es[42]=[12, 10, 14, 15, 10]; long_es[100]=[12, 12, 10, 13, 11]
