@@ -1,0 +1,161 @@
+18:01:12 cache exists: /kaggle/working/icd_out/cache/data.pkl
+18:01:13 train stage finished
+Notes: 649  |  codes: 50  |  5-fold out-of-fold predictions, threshold 0.5
+
+model                               micro_F1  macro_F1  micro_AP  macro_AP       ECE    ECE_TS     Brier  Brier_TS
+base_en [seed 42]                     0.7186    0.6592    0.7597    0.6782    0.0220    0.0189    0.0339    0.0334
+base_en [seed 100]                    0.7017    0.6419    0.7480    0.6631    0.0241    0.0237    0.0362    0.0356
+long_beto [seed 42]                   0.8192    0.7868    0.8674    0.8065    0.0203    0.0144    0.0237    0.0228
+long_en [seed 42]                     0.7198    0.6659    0.7631    0.6829    0.0250    0.0217    0.0343    0.0333
+long_es [seed 42]                     0.8703    0.8565    0.9251    0.8852    0.0141    0.0127    0.0171    0.0164
+long_es [seed 100]                    0.8738    0.8611    0.9259    0.8879    0.0141    0.0137    0.0169    0.0163
+long_es_pw [seed 42]                  0.8677    0.8567    0.9267    0.8976    0.0147    0.0161    0.0174    0.0168
+long_xlmr_en [seed 42]                0.6444    0.5392    0.6663    0.5388    0.0365    0.0331    0.0444    0.0437
+long_xlmr_es [seed 42]                0.6948    0.6129    0.7404    0.6194    0.0292    0.0267    0.0376    0.0374
+tfidf_en [seed 42]                    0.2478    0.1623    0.4856    0.4820    0.0433    0.0166    0.0532    0.0523
+tfidf_en [seed 100]                   0.2351    0.1470    0.4761    0.4754    0.0430    0.0159    0.0536    0.0528
+tfidf_es [seed 42]                    0.2478    0.1525    0.4894    0.4807    0.0437    0.0168    0.0531    0.0523
+tfidf_es [seed 100]                   0.2265    0.1376    0.4797    0.4700    0.0434    0.0169    0.0535    0.0527
+base_en [2-seed avg]                  0.7346    0.6666    0.7886    0.7020    0.0148    0.0148    0.0305    0.0306
+long_es [2-seed avg]                  0.8807    0.8691    0.9356    0.8985    0.0112    0.0113    0.0151    0.0149
+tfidf_en [2-seed avg]                 0.2319    0.1443    0.4882    0.4900    0.0451    0.0165    0.0532    0.0523
+tfidf_es [2-seed avg]                 0.2317    0.1388    0.4933    0.4891    0.0450    0.0176    0.0531    0.0523
+ens_en(base+long)                     0.7462    0.6893    0.7965    0.7105    0.0135    0.0139    0.0296    0.0296
+hybrid(long_en+long_es)               0.8541    0.8311    0.9106    0.8718    0.0105    0.0116    0.0182    0.0183
+hybrid_all                            0.8013    0.7525    0.8960    0.8453    0.0110    0.0098    0.0200    0.0200
+es_pair(clin+general)                 0.8776    0.8602    0.9361    0.8972    0.0080    0.0096    0.0147    0.0149
+es+es_pw                              0.8830    0.8756    0.9393    0.9052    0.0105    0.0121    0.0150    0.0148
+
+F1 with one global threshold per model, chosen on the other folds (fair to models whose probabilities are not centred on 0.5)
+model                              threshold  micro_F1  macro_F1
+base_en [seed 42]                       0.55    0.7169    0.6529
+base_en [seed 100]                      0.59    0.7052    0.6404
+long_beto [seed 42]                     0.76    0.8227    0.7827
+long_en [seed 42]                       0.70    0.7235    0.6579
+long_es [seed 42]                       0.74    0.8748    0.8570
+long_es [seed 100]                      0.79    0.8801    0.8643
+long_es_pw [seed 42]                    0.78    0.8803    0.8700
+long_xlmr_en [seed 42]                  0.65    0.6492    0.5352
+long_xlmr_es [seed 42]                  0.61    0.6976    0.6083
+tfidf_en [seed 42]                      0.23    0.4730    0.4185
+tfidf_en [seed 100]                     0.24    0.4735    0.4012
+tfidf_es [seed 42]                      0.25    0.4854    0.4037
+tfidf_es [seed 100]                     0.24    0.4745    0.3966
+base_en [2-seed avg]                    0.45    0.7375    0.6812
+long_es [2-seed avg]                    0.72    0.8822    0.8632
+tfidf_en [2-seed avg]                   0.22    0.4796    0.4311
+tfidf_es [2-seed avg]                   0.25    0.4901    0.4072
+ens_en(base+long)                       0.51    0.7454    0.6861
+hybrid(long_en+long_es)                 0.49    0.8503    0.8279
+hybrid_all                              0.30    0.8159    0.8048
+es_pair(clin+general)                   0.45    0.8811    0.8711
+es+es_pw                                0.56    0.8816    0.8723
+
+Paired bootstrap vs baseline (diff = model - baseline; * = 95% interval excludes 0)
+model                               dMicroF1              95% CI  dMacroF1              95% CI
+long_beto [seed 42]                 +0.1006*     [+0.084,+0.117]  +0.1276*     [+0.106,+0.150]   (vs base_en [seed 42])
+long_en [seed 42]                   +0.0012      [-0.011,+0.014]  +0.0067      [-0.011,+0.024]   (vs base_en [seed 42])
+long_es [seed 42]                   +0.1517*     [+0.138,+0.166]  +0.1972*     [+0.179,+0.217]   (vs base_en [seed 42])
+long_es [seed 100]                  +0.1721*     [+0.158,+0.186]  +0.2192*     [+0.202,+0.239]   (vs base_en [seed 100])
+long_es_pw [seed 42]                +0.1491*     [+0.135,+0.163]  +0.1975*     [+0.179,+0.218]   (vs base_en [seed 42])
+long_xlmr_en [seed 42]              -0.0742*     [-0.091,-0.057]  -0.1200*     [-0.141,-0.100]   (vs base_en [seed 42])
+long_xlmr_es [seed 42]              -0.0238*     [-0.042,-0.006]  -0.0463*     [-0.068,-0.024]   (vs base_en [seed 42])
+tfidf_en [seed 42]                  -0.4709*     [-0.497,-0.445]  -0.4969*     [-0.521,-0.470]   (vs base_en [seed 42])
+tfidf_en [seed 100]                 -0.4667*     [-0.492,-0.441]  -0.4949*     [-0.516,-0.470]   (vs base_en [seed 100])
+tfidf_es [seed 42]                  -0.4709*     [-0.499,-0.444]  -0.5067*     [-0.532,-0.479]   (vs base_en [seed 42])
+tfidf_es [seed 100]                 -0.4753*     [-0.501,-0.451]  -0.5043*     [-0.526,-0.481]   (vs base_en [seed 100])
+long_es [2-seed avg]                +0.1461*     [+0.133,+0.159]  +0.2025*     [+0.186,+0.222]   (vs base_en [2-seed avg])
+tfidf_en [2-seed avg]               -0.5028*     [-0.528,-0.476]  -0.5223*     [-0.544,-0.498]   (vs base_en [2-seed avg])
+tfidf_es [2-seed avg]               -0.5029*     [-0.529,-0.478]  -0.5278*     [-0.550,-0.504]   (vs base_en [2-seed avg])
+ens_en(base+long)                   +0.0116*     [+0.002,+0.021]  +0.0227*     [+0.009,+0.036]   (vs base_en [2-seed avg])
+hybrid(long_en+long_es)             +0.1195*     [+0.107,+0.132]  +0.1645*     [+0.148,+0.182]   (vs base_en [2-seed avg])
+hybrid_all                          +0.0667*     [+0.058,+0.076]  +0.0859*     [+0.073,+0.100]   (vs base_en [2-seed avg])
+es_pair(clin+general)               +0.1429*     [+0.130,+0.156]  +0.1936*     [+0.176,+0.213]   (vs base_en [2-seed avg])
+es+es_pw                            +0.1484*     [+0.136,+0.161]  +0.2090*     [+0.192,+0.228]   (vs base_en [2-seed avg])
+
+Seed-to-seed spread (same config, different fold partitions / init):
+  base_en: micro-F1 0.719, 0.702 | macro-F1 0.659, 0.642
+  long_es: micro-F1 0.870, 0.874 | macro-F1 0.856, 0.861
+  tfidf_en: micro-F1 0.248, 0.235 | macro-F1 0.162, 0.147
+  tfidf_es: micro-F1 0.248, 0.226 | macro-F1 0.153, 0.138
+
+Best epoch per fold: base_en[42]=[6, 8, 8, 8, 8]; base_en[100]=[8, 7, 8, 8, 7]; long_beto[42]=[11, 13, 8, 11, 13]; long_en[42]=[14, 10, 14, 7, 9]; long_es[42]=[12, 10, 14, 15, 10]; long_es[100]=[12, 12, 10, 13, 11]; long_es_pw[42]=[12, 11, 11, 12, 13]; long_xlmr_en[42]=[15, 15, 14, 13, 14]; long_xlmr_es[42]=[12, 15, 14, 13, 11]; tfidf_en[42]=[0, 0, 0, 0, 0]; tfidf_en[100]=[0, 0, 0, 0, 0]; tfidf_es[42]=[0, 0, 0, 0, 0]; tfidf_es[100]=[0, 0, 0, 0, 0]
+18:01:25 report written to /kaggle/working/icd_out/report
+6 sibling pairs, 12 codes:
+  b19.10  b19.20   only b19.10:   2  only b19.20:  11  both:  23
+  n28.89  n28.9    only n28.89:  27  only n28.9:  33  both:   7
+  r59.0   r59.9    only r59.0:  12  only r59.9:  43  both:  52
+  r60.0   r60.9    only r60.0:   3  only r60.9:  70  both:  21
+  r63.0   r63.4    only r63.0:  14  only r63.4:  33  both:  12
+  t14.8   t14.90   only t14.8:  31  only t14.90:  31  both:   8
+
+model                          cases  correct  swapped   both  neither  F1(pair codes)
+base_en [seed 42]                310    0.516    0.026  0.174    0.284           0.672
+base_en [seed 100]               310    0.503    0.035  0.187    0.274           0.656
+base_en [2-seed avg]             310    0.529    0.026  0.165    0.281           0.675
+long_en [seed 42]                310    0.484    0.042  0.203    0.271           0.670
+long_es [seed 42]                310    0.671    0.016  0.206    0.106           0.811
+long_es [seed 100]               310    0.658    0.019  0.197    0.126           0.806
+long_es [2-seed avg]             310    0.665    0.016  0.203    0.116           0.816
+long_es_pw [seed 42]             310    0.639    0.019  0.248    0.094           0.799
+long_xlmr_en [seed 42]           310    0.484    0.029  0.132    0.355           0.576
+long_xlmr_es [seed 42]           310    0.474    0.029  0.129    0.368           0.581
+long_beto [seed 42]              310    0.555    0.016  0.145    0.284           0.708
+tfidf_en [seed 42]               310    0.132    0.019  0.016    0.832           0.201
+tfidf_en [seed 100]              310    0.129    0.013  0.019    0.839           0.187
+tfidf_en [2-seed avg]            310    0.119    0.016  0.016    0.848           0.184
+tfidf_es [seed 42]               310    0.142    0.019  0.010    0.829           0.201
+tfidf_es [seed 100]              310    0.123    0.029  0.006    0.842           0.171
+tfidf_es [2-seed avg]            310    0.126    0.026  0.010    0.839           0.187
+ens_en(base+long)                310    0.516    0.035  0.190    0.258           0.698
+hybrid(long_en+long_es)          310    0.626    0.029  0.190    0.155           0.785
+hybrid_all                       310    0.597    0.023  0.181    0.200           0.753
+es_pair(clin+general)            310    0.674    0.013  0.139    0.174           0.784
+es+es_pw                         310    0.661    0.019  0.229    0.090           0.818
+
+F1 over pair codes, model minus base_en [2-seed avg] (95% paired bootstrap; * excludes 0)
+  base_en [seed 42]             -0.003  [-0.031,+0.025]
+  base_en [seed 100]            -0.019  [-0.048,+0.011]
+  long_en [seed 42]             -0.004  [-0.038,+0.028]
+  long_es [seed 42]             +0.137  [+0.102,+0.174] *
+  long_es [seed 100]            +0.131  [+0.097,+0.169] *
+  long_es [2-seed avg]          +0.141  [+0.106,+0.179] *
+  long_es_pw [seed 42]          +0.124  [+0.089,+0.162] *
+  long_xlmr_en [seed 42]        -0.099  [-0.138,-0.061] *
+  long_xlmr_es [seed 42]        -0.094  [-0.137,-0.050] *
+  long_beto [seed 42]           +0.033  [-0.011,+0.078]
+  tfidf_en [seed 42]            -0.474  [-0.521,-0.423] *
+  tfidf_en [seed 100]           -0.487  [-0.534,-0.435] *
+  tfidf_en [2-seed avg]         -0.490  [-0.539,-0.439] *
+  tfidf_es [seed 42]            -0.474  [-0.523,-0.421] *
+  tfidf_es [seed 100]           -0.503  [-0.549,-0.453] *
+  tfidf_es [2-seed avg]         -0.488  [-0.535,-0.437] *
+  ens_en(base+long)             +0.024  [-0.002,+0.051]
+  hybrid(long_en+long_es)       +0.110  [+0.077,+0.143] *
+  hybrid_all                    +0.079  [+0.053,+0.107] *
+  es_pair(clin+general)         +0.109  [+0.071,+0.147] *
+  es+es_pw                      +0.143  [+0.110,+0.181] *
+
+Exclusion rule (pairs with co-occurrence < 0.15 on the training folds; keep the more probable sibling when both are predicted)
+model                          F1 before  F1 after    diff              95% CI  both before  after
+base_en [seed 42]                  0.672     0.662  -0.009  [-0.022,+0.002]          0.174  0.135
+base_en [seed 100]                 0.656     0.651  -0.005  [-0.017,+0.005]          0.187  0.148
+base_en [2-seed avg]               0.675     0.667  -0.008  [-0.020,+0.003]          0.165  0.132
+long_en [seed 42]                  0.670     0.665  -0.005  [-0.015,+0.005]          0.203  0.165
+long_es [seed 42]                  0.811     0.806  -0.005  [-0.014,+0.003]          0.206  0.171
+long_es [seed 100]                 0.806     0.796  -0.010  [-0.020,-0.002] *        0.197  0.177
+long_es [2-seed avg]               0.816     0.806  -0.010  [-0.019,-0.001] *        0.203  0.181
+long_es_pw [seed 42]               0.799     0.789  -0.010  [-0.020,+0.000]          0.248  0.210
+long_xlmr_en [seed 42]             0.576     0.565  -0.012  [-0.023,-0.001] *        0.132  0.106
+long_xlmr_es [seed 42]             0.581     0.565  -0.016  [-0.028,-0.005] *        0.129  0.103
+long_beto [seed 42]                0.708     0.699  -0.009  [-0.020,+0.000]          0.145  0.139
+tfidf_en [seed 42]                 0.201     0.198  -0.003  [-0.011,+0.000]          0.016  0.013
+ens_en(base+long)                  0.698     0.696  -0.003  [-0.013,+0.007]          0.190  0.155
+hybrid(long_en+long_es)            0.785     0.778  -0.007  [-0.017,+0.002]          0.190  0.171
+hybrid_all                         0.753     0.750  -0.003  [-0.013,+0.006]          0.181  0.152
+es_pair(clin+general)              0.784     0.775  -0.009  [-0.019,-0.002] *        0.139  0.132
+es+es_pw                           0.818     0.810  -0.008  [-0.018,+0.001]          0.229  0.194
+pairs the rule applied to (varies by fold): [('n28.89', 'n28.9'), ('t14.8', 't14.90')]
+
+saved /kaggle/working/icd_out/report/sibling_summary.csv
+-rw-r--r-- 1 root root 1.8M Dec 10 18:01 backup.zip
