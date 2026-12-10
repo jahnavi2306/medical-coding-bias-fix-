@@ -228,12 +228,34 @@ As a final check we trained the baseline and the clinical Spanish model on all 6
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
 \textbf{Model} & \textbf{Micro-F1} & \textbf{Macro-F1} & \textbf{Micro-AP} & \textbf{Macro-AP} & \textbf{ECE} & \textbf{Brier}\\
 \midrule
 PubMedBERT, EN (baseline) & 0.787 & 0.724 & 0.844 & 0.782 & 0.017 & 0.025\\
 Clin.\ RoBERTa, ES & \textbf{0.882} & \textbf{0.864} & 0.934 & 0.897 & 0.014 & 0.016\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Does translation quality matter? A pilot}
+\label{sec:transpilot}
+The English text of CodiEsp is a machine translation, which may disadvantage the English models. To probe this, an AI assistant (Claude) translated 30 official test notes from Spanish into English. A clinician or professional translator has not checked these translations. The 30 notes were not drawn at random: they were chosen because each carries a code from one of the sibling pairs (3.80 codes per note). We scored the same notes twice, on the distributed machine translation and on the new translation, with the two English models trained on the distributed text (one seed each; Table~\ref{tab:trans}). The new translation scored higher in all four comparisons: micro-F1 by $+0.013$ for the baseline and $+0.054$ for the 15-epoch model, macro-F1 by $+0.049$ and $+0.051$. Only one of the four 95\% intervals excludes zero (15-epoch micro-F1, $+0.017$ to $+0.100$); the others are $-0.047$ to $+0.074$ (baseline micro-F1), $-0.010$ to $+0.084$ (baseline macro-F1) and $-0.007$ to $+0.097$ (15-epoch macro-F1). With 30 notes and four comparisons, this is suggestive and not conclusive. The models never saw the new translation during training, so the gain does not come from fitting it. The result suggests that part of the English--Spanish gap reflects translation noise, but the effect is a few points. We did not score the Spanish model on these 30 notes, so we cannot say how much of the gap a better translation would close.
+
+\begin{table}[!t]
+\caption{Translation Pilot: 30 Official Test Notes Scored on the Distributed Machine Translation (MT) and on an Alternative Translation (ALT); One Seed, Threshold 0.5}
+\label{tab:trans}
+\centering
+\footnotesize
+\begin{tabular}{llccc}
+\toprule
+\textbf{Model} & \textbf{Text} & \textbf{Micro-F1} & \textbf{Macro-F1} & \textbf{Micro-AP}\\
+\midrule
+8 epochs (baseline) & MT  & 0.751 & 0.519 & 0.818\\
+                    & ALT & 0.764 & 0.568 & 0.833\\
+15 epochs           & MT  & 0.767 & 0.566 & 0.844\\
+                    & ALT & \textbf{0.821} & \textbf{0.616} & \textbf{0.907}\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -280,7 +302,7 @@ For context, MIMIC-III top-50 micro-F1 is about 75 with 8,066 training notes \ci
 A better encoder reduces both missed codes and calibration error, and averaging a few models improves calibration without extra tuning. Suggestions can be ranked by confidence, and because label-wise attention shows which words support each code, a reviewer can check a suggestion against the text. Pairs such as R59.0 and R59.9 are often annotated together, so an assistant should present both candidates and leave the choice to the coder. The system is intended as decision support, not a replacement for coders.
 
 \subsection{Limitations}
-The study uses one corpus, 649 notes and the 50 most frequent diagnosis codes, so the conclusions are scoped to CodiEsp; they are not comparable with MIMIC results and may not hold for other corpora. Encoder and text language are confounded except in the XLM-RoBERTa comparison, which is a single seed with a probably under-trained encoder, and the clinical Spanish model might have seen related text during pretraining. Spanish tokenisers produce more tokens per note and long notes are truncated at 1,280 tokens, which may affect the models differently. The bootstrap intervals reflect note sampling, and we trained only two seeds, so we may under-estimate retraining variance. The official test check uses one seed, and we did not evaluate on rare codes outside the top 50 or on a second dataset, and a different recipe may help the English baseline. Finally, the English text is a machine translation, so the English baseline is disadvantaged by construction.
+The study uses one corpus, 649 notes and the 50 most frequent diagnosis codes, so the conclusions are scoped to CodiEsp; they are not comparable with MIMIC results and may not hold for other corpora. Encoder and text language are confounded except in the XLM-RoBERTa comparison, which is a single seed with a probably under-trained encoder, and the clinical Spanish model might have seen related text during pretraining. Spanish tokenisers produce more tokens per note and long notes are truncated at 1,280 tokens, which may affect the models differently. The bootstrap intervals reflect note sampling, and we trained only two seeds, so we may under-estimate retraining variance. The official test check uses one seed, and we did not evaluate on rare codes outside the top 50 or on a second dataset, and a different recipe may help the English baseline. Finally, the English text is a machine translation, so the English baseline is disadvantaged by construction; a 30-note pilot with a different translation suggests this costs a few points (Section~\ref{sec:transpilot}).
 
 \subsection{Future Scope}
 Planned work is a multi-seed official-test evaluation and a full-code-set evaluation comparable with the shared task, a second dataset such as MIMIC with an English clinical encoder, initialising the attention queries from code descriptions, comparison with CAML-style baselines, and a coder-facing interface that shows calibrated confidence beside the supporting text.
