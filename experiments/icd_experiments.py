@@ -40,6 +40,10 @@ CONFIGS = {
     "long_xlmr_en": dict(lang="xlmr_en", epochs=15, sched="linear", warmup=0.06, clip=1.0, lr_enc=2e-5, lr_head=1e-3),
     "long_xlmr_es": dict(lang="xlmr_es", epochs=15, sched="linear", warmup=0.06, clip=1.0, lr_enc=2e-5, lr_head=1e-3),
     "long_beto": dict(lang="es_beto", epochs=15, sched="linear", warmup=0.06, clip=1.0, lr_enc=2e-5, lr_head=1e-3),
+    # CAML (Mullenbach et al., 2018): word-piece embeddings -> 1-D convolution -> label-wise attention, trained from scratch.
+    # Same tokens, same folds, same label set; only the encoder differs from PLM-ICD (here: no pretraining).
+    "caml_en": dict(lang="en", arch="caml", epochs=40, sched="linear", warmup=0.06, clip=1.0, lr_enc=1e-3, lr_head=1e-3),
+    "caml_es": dict(lang="es", arch="caml", epochs=40, sched="linear", warmup=0.06, clip=1.0, lr_enc=1e-3, lr_head=1e-3),
     # classical baseline, produced by tfidf_baseline.py (not trained by this script); listed so `report` includes it
     "tfidf_en": dict(kind="tfidf_lr"),
     "tfidf_es": dict(kind="tfidf_lr"),
@@ -173,9 +177,48 @@ def load(tiny=False):
 
 
 # ----------------------------------------------------------------------------------------------- model / training
-def make_model(lang, n_labels, pad_id, tiny):
+def make_caml(lang, n_labels, pad_id, tiny):
+    """CAML-style baseline: embedding(100) -> Conv1d(kernel 10, 50 filters) -> tanh -> label-wise attention (as in CAML, top-50 setting)."""
+    import torch, torch.nn as nn
+    from transformers import AutoConfig
+    vocab = 1000 if tiny else AutoConfig.from_pretrained(ENC[lang]).vocab_size
+
+    class Enc(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.emb = nn.Embedding(vocab, 100, padding_idx=pad_id)
+            self.drop = nn.Dropout(0.2)
+            self.conv = nn.Conv1d(100, 50, kernel_size=10, padding=5)
+            nn.init.xavier_uniform_(self.conv.weight)
+
+        def forward(self, flat):                              # flat: (B, T) token ids
+            e = self.drop(self.emb(flat)).transpose(1, 2)
+            return torch.tanh(self.conv(e))[:, :, : flat.shape[1]].transpose(1, 2)   # (B, T, 50)
+
+    class CAML(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.encoder = Enc()
+            self.attention = nn.Linear(50, n_labels, bias=False)
+            self.classifier = nn.Linear(50, n_labels)
+            nn.init.xavier_uniform_(self.attention.weight); nn.init.xavier_uniform_(self.classifier.weight)
+            self.pad = pad_id
+
+        def forward(self, ids):
+            B = ids.shape[0]; flat = ids.reshape(B, -1)
+            h = self.encoder(flat)
+            sc = self.attention(h).masked_fill((flat == self.pad).unsqueeze(-1), -1e4)
+            w = torch.softmax(sc.float(), dim=1).to(h.dtype)
+            rep = torch.einsum("btl,bth->blh", w, h)
+            return (self.classifier.weight.mul(rep).sum(2) + self.classifier.bias).float()
+    return CAML()
+
+
+def make_model(lang, n_labels, pad_id, tiny, arch="plm"):
     import torch, torch.nn as nn
     from transformers import AutoModel, BertConfig, BertModel
+    if arch == "caml":
+        return make_caml(lang, n_labels, pad_id, tiny)
 
     class PLM_ICD(nn.Module):
         def __init__(self):
@@ -212,7 +255,7 @@ def train_fold(cfg, seed, X, Y, fit, va, ho, pad_id, tiny):
     use_amp = dev.type == "cuda"
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
     epochs = 2 if tiny else cfg["epochs"]
-    model = make_model(cfg["lang"], Y.shape[1], pad_id, tiny).to(dev)
+    model = make_model(cfg["lang"], Y.shape[1], pad_id, tiny, cfg.get("arch", "plm")).to(dev)
     opt = torch.optim.AdamW([
         {"params": model.encoder.parameters(), "lr": cfg["lr_enc"]},
         {"params": list(model.attention.parameters()) + list(model.classifier.parameters()), "lr": cfg["lr_head"]}])
