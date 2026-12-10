@@ -44,6 +44,9 @@ CONFIGS = {
     # Same tokens, same folds, same label set; only the encoder differs from PLM-ICD (here: no pretraining).
     "caml_en": dict(lang="en", arch="caml", epochs=40, sched="linear", warmup=0.06, clip=1.0, lr_enc=1e-3, lr_head=1e-3),
     "caml_es": dict(lang="es", arch="caml", epochs=40, sched="linear", warmup=0.06, clip=1.0, lr_enc=1e-3, lr_head=1e-3),
+    # longer/higher-LR CAML: the first CAML run was still improving at epoch 40 (CAML was designed for ~50x more notes and far more training steps)
+    "caml2_en": dict(lang="en", arch="caml", epochs=100, sched="linear", warmup=0.06, clip=1.0, lr_enc=2e-3, lr_head=2e-3),
+    "caml2_es": dict(lang="es", arch="caml", epochs=100, sched="linear", warmup=0.06, clip=1.0, lr_enc=2e-3, lr_head=2e-3),
     # classical baseline, produced by tfidf_baseline.py (not trained by this script); listed so `report` includes it
     "tfidf_en": dict(kind="tfidf_lr"),
     "tfidf_es": dict(kind="tfidf_lr"),
