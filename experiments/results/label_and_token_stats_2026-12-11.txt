@@ -1,0 +1,30 @@
+# Output of label_stats.py and token_stats.py on the real CodiEsp train+dev data (pasted by the user from Kaggle, 2026-12-11)
+
+notes with at least one diagnosis code: 750 | distinct codes: 2194 | code assignments: 8344
+
+codes by number of notes that carry them
+  carried by >=   1 notes: 2194 codes
+  carried by >=   2 notes: 1020 codes
+  carried by >=   5 notes:  379 codes
+  carried by >=  10 notes:  162 codes
+  carried by >=  17 notes:   84 codes
+  carried by >=  25 notes:   46 codes
+  carried by >=  50 notes:   15 codes
+  carried by >= 100 notes:    4 codes
+
+coverage of the top-N codes (ranked on train counts)
+      N     share of assignments share of notes (>=1)     min notes for a code
+     10                    12.2%                70.3%                       58
+     25                    20.6%                80.9%                       34
+     50                    29.3%                86.5%                       17
+    100                    40.1%                91.6%                       11
+    200                    52.7%                95.1%                        6
+   1767                    94.3%                99.1%                        1
+
+tokens kept per note (max 1280), and share of notes that fill the whole window
+model / text                        mean  median       p90 at limit (%)
+PubMedBERT, English text             409     380       675         0.0%
+Clinical RoBERTa, Spanish text       473     432       780         0.2%
+BETO, Spanish text                   575     530       967         2.3%
+XLM-RoBERTa, English text            517     484       863         0.3%
+XLM-RoBERTa, Spanish text            611     566      1029         2.9%
