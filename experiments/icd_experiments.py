@@ -75,7 +75,8 @@ def log(*a):
 def find_root():
     hits = glob.glob("/kaggle/input/**/train/trainD.tsv", recursive=True) + \
            glob.glob("/content/**/train/trainD.tsv", recursive=True) + \
-           glob.glob(os.path.join(OUT, "raw", "**", "train", "trainD.tsv"), recursive=True)
+           glob.glob(os.path.join(OUT, "raw", "**", "train", "trainD.tsv"), recursive=True) + \
+           glob.glob(os.path.join(os.path.dirname(OUT), "icd_out", "raw", "**", "train", "trainD.tsv"), recursive=True)   # reuse the raw data of the main run
     return os.path.dirname(os.path.dirname(hits[0])) if hits else None
 
 
@@ -556,11 +557,16 @@ if __name__ == "__main__":
     ap.add_argument("--max_hours", type=float, default=0, help="stop starting new folds after this many hours (0 = no limit)")
     ap.add_argument("--fold_seed", type=int, default=None, help="fix the fold partition; --seeds then changes only the initialisation")
     ap.add_argument("--report_seeds", default="", help="report only these seed labels, e.g. 7,8 (written to its own report_seeds_* folder)")
+    ap.add_argument("--n_codes", type=int, default=None, help="number of most frequent train codes to model (default 50); use a separate --out folder")
     ap.add_argument("--tiny", action="store_true")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     if a.out:
         OUT = a.out
+    if a.n_codes:
+        if not a.out and not a.tiny:
+            sys.exit("--n_codes needs its own --out folder, otherwise it would clash with the 50-code cache.")
+        N_CODES = a.n_codes
     if a.tiny and not a.out:
         OUT = os.path.join(OUT, "tiny")
     os.makedirs(OUT, exist_ok=True)
