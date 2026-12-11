@@ -1,0 +1,14 @@
+Fixed-fold training-seed check (folds = seed-42 partition; seeds 42, 7, 8 change only initialisation and batch order), pasted by the authors from Kaggle 2026-12-11
+Notes: 649 | codes: 50 | 5-fold out-of-fold, threshold 0.5
+model              micro_F1 macro_F1
+base_en [seed 7]   0.7122   0.6564
+base_en [seed 8]   0.7213   0.6713
+base_en [seed 42]  0.7186   0.6592
+long_es [seed 7]   0.8607   0.8374
+long_es [seed 8]   0.8665   0.8515
+long_es [seed 42]  0.8703   0.8565
+base_en [3-seed avg, probabilities averaged] 0.7398 0.6791
+long_es [3-seed avg, probabilities averaged] 0.8801 0.8640
+Paired bootstrap long_es - base_en (same seed): seed 7 +0.1485 [+0.135,+0.162] micro, +0.1810 [+0.162,+0.201] macro; seed 8 +0.1451 [+0.131,+0.160], +0.1803 [+0.162,+0.199]; seed 42 +0.1517 [+0.138,+0.166], +0.1972 [+0.179,+0.217]
+Paired bootstrap long_es 3-seed avg - base_en 3-seed avg: +0.1403 [+0.127,+0.154] micro; +0.1850 [+0.167,+0.205] macro
+Best epochs: base_en[7]=[7,8,8,8,7] [8]=[6,8,8,7,6]; long_es[7]=[14,15,12,14,11] [8]=[11,13,11,13,10]
