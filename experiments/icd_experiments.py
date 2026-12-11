@@ -329,29 +329,30 @@ def cfg_tag(cfg, k, tiny):
     return hashlib.md5(json.dumps([cfg, k, tiny, MAX_CHUNKS, CHUNK], sort_keys=True).encode()).hexdigest()[:10]
 
 
-def train(names, seeds, k, tiny, max_hours):
+def train(names, seeds, k, tiny, max_hours, fold_seed=None):
     os.makedirs(os.path.join(OUT, "folds"), exist_ok=True)
     D = load(tiny); n = len(D["Y"]); t0 = time.time()
     for seed in seeds:
-        splits = folds_for(n, seed, k)
+        fs = seed if fold_seed is None else fold_seed       # fold_seed fixes the partition; seed then changes only the initialisation
+        splits = folds_for(n, fs, k)
         for name in names:
             cfg = CONFIGS[name]; tag = cfg_tag(cfg, k, tiny)
             for f, (tr, ho) in enumerate(splits):
                 path = fold_path(name, seed, f)
                 if os.path.exists(path):
                     r = pickle.load(open(path, "rb"))
-                    if r["tag"] != tag:
-                        sys.exit(f"{path} was made with different settings; delete it or rename the config.")
+                    if r["tag"] != tag or r.get("fold_seed", seed) != fs:
+                        sys.exit(f"{path} was made with different settings or folds; delete it or use another seed label.")
                     continue
                 if max_hours and (time.time() - t0) / 3600 > max_hours:
                     log(f"time budget of {max_hours} h reached - stopping cleanly. Save the notebook version, then re-run to resume.")
                     return
-                perm = np.random.RandomState(seed + f).permutation(tr)
+                perm = np.random.RandomState(fs + f).permutation(tr)
                 nv = max(int(len(perm) * 0.10), 2); va, fit = perm[:nv], perm[nv:]
                 log(f"[{name}] seed {seed} fold {f}: fit={len(fit)} inner-val={len(va)} held-out={len(ho)}")
                 t1 = time.time()
                 r = train_fold(cfg, seed + f, D["X"][cfg["lang"]], D["Y"], fit, va, ho, D["pad"][cfg["lang"]], tiny)
-                r.update(ho=ho, tag=tag)
+                r.update(ho=ho, tag=tag, fold_seed=fs)
                 pickle.dump(r, open(path, "wb"))
                 log(f"[{name}] seed {seed} fold {f} done in {(time.time()-t1)/60:.1f} min, best epoch {r['best_epoch']}")
     log("train stage finished")
@@ -434,12 +435,15 @@ def tuned_f1(Y, p, k=5, seed=0, grid=np.arange(0.05, 0.96, 0.05)):
     return mi, ma, float(np.mean(ts))
 
 
-def report(k, tiny):
+def report(k, tiny, only_seeds=None):
     import matplotlib; matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from sklearn.metrics import average_precision_score
     D = load(tiny); Y = D["Y"]; n, L = Y.shape
     seeds = sorted({int(os.path.basename(p).split("_seed")[1].split("_")[0]) for p in glob.glob(os.path.join(OUT, "folds", "*.pkl"))})
+    if only_seeds:
+        seeds = [s for s in seeds if s in only_seeds]
+    REP = "report" if not only_seeds else "report_seeds_" + "_".join(map(str, only_seeds))
     single = {}                                                    # (config, seed) -> oof
     for name in CONFIGS:
         for s in seeds:
@@ -510,9 +514,9 @@ def report(k, tiny):
                          " | macro-F1 " + ", ".join(f"{m['macro_F1']:.3f}" for m in v))
     lines += ["", "Best epoch per fold: " + "; ".join(f"{nm}[{s}]={single[(nm, s)][1]}" for (nm, s) in sorted(single))]
     text = "\n".join(lines); print(text)
-    os.makedirs(os.path.join(OUT, "report"), exist_ok=True)
-    open(os.path.join(OUT, "report", "results.txt"), "w").write(text)
-    json.dump(table, open(os.path.join(OUT, "report", "results.json"), "w"), indent=1)
+    os.makedirs(os.path.join(OUT, REP), exist_ok=True)
+    open(os.path.join(OUT, REP, "results.txt"), "w").write(text)
+    json.dump(table, open(os.path.join(OUT, REP, "results.json"), "w"), indent=1)
 
     # per-code F1 for best vs baseline
     top = D["top"]; base = next((p for lab, p in rows.items() if lab.startswith(BASELINE)), None)
@@ -521,7 +525,7 @@ def report(k, tiny):
         from sklearn.metrics import f1_score
         fb = f1_score(Y, (base > .5).astype(int), average=None, zero_division=0)
         fx = f1_score(Y, (bestp > .5).astype(int), average=None, zero_division=0)
-        with open(os.path.join(OUT, "report", "per_code_f1.csv"), "w") as fh:
+        with open(os.path.join(OUT, REP, "per_code_f1.csv"), "w") as fh:
             fh.write(f"code,support,F1_baseline,F1_{best_lab.replace(',', ' ')}\n")
             for j in range(L):
                 fh.write(f"{top[j]},{int(Y[:, j].sum())},{fb[j]:.4f},{fx[j]:.4f}\n")
@@ -531,15 +535,15 @@ def report(k, tiny):
     yy = np.arange(len(labs)); ax.barh(yy - 0.2, [table[l]["micro_F1"] for l in labs], 0.4, label="micro-F1")
     ax.barh(yy + 0.2, [table[l]["macro_F1"] for l in labs], 0.4, label="macro-F1")
     ax.set_yticks(yy); ax.set_yticklabels(labs, fontsize=8); ax.invert_yaxis(); ax.legend(); ax.set_xlabel("F1 (out-of-fold, 0.5 threshold)")
-    plt.tight_layout(); plt.savefig(os.path.join(OUT, "report", "fig_f1.png"), dpi=200); plt.close()
+    plt.tight_layout(); plt.savefig(os.path.join(OUT, REP, "fig_f1.png"), dpi=200); plt.close()
     fig, ax = plt.subplots(figsize=(4.8, 4.4)); ax.plot([0, 1], [0, 1], "k--", lw=1)
     for lab in {BASELINE + " [seed " + str(seeds[0]) + "]", best_lab} & set(rows):
         p, yv = rows[lab].ravel(), Y.ravel(); b = np.minimum((p * 10).astype(int), 9)
         ok = [i for i in range(10) if (b == i).any()]
         ax.plot([p[b == i].mean() for i in ok], [yv[b == i].mean() for i in ok], "o-", ms=4, label=lab)
     ax.set_xlabel("mean predicted probability"); ax.set_ylabel("observed fraction positive"); ax.legend(fontsize=7)
-    plt.tight_layout(); plt.savefig(os.path.join(OUT, "report", "fig_reliability.png"), dpi=200); plt.close()
-    log("report written to", os.path.join(OUT, "report"))
+    plt.tight_layout(); plt.savefig(os.path.join(OUT, REP, "fig_reliability.png"), dpi=200); plt.close()
+    log("report written to", os.path.join(OUT, REP))
 
 
 # ----------------------------------------------------------------------------------------------- main
@@ -550,6 +554,8 @@ if __name__ == "__main__":
     ap.add_argument("--seeds", default="42")
     ap.add_argument("--k", type=int, default=5)
     ap.add_argument("--max_hours", type=float, default=0, help="stop starting new folds after this many hours (0 = no limit)")
+    ap.add_argument("--fold_seed", type=int, default=None, help="fix the fold partition; --seeds then changes only the initialisation")
+    ap.add_argument("--report_seeds", default="", help="report only these seed labels, e.g. 7,8 (written to its own report_seeds_* folder)")
     ap.add_argument("--tiny", action="store_true")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
@@ -562,6 +568,6 @@ if __name__ == "__main__":
         prep(a.tiny)
     elif a.stage == "train":
         prep(a.tiny)
-        train([c for c in a.configs.split(",") if c], [int(s) for s in a.seeds.split(",")], a.k, a.tiny, a.max_hours)
+        train([c for c in a.configs.split(",") if c], [int(s) for s in a.seeds.split(",")], a.k, a.tiny, a.max_hours, a.fold_seed)
     else:
-        report(a.k, a.tiny)
+        report(a.k, a.tiny, [int(x) for x in a.report_seeds.split(",") if x] or None)
