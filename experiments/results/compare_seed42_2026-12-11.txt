@@ -1,0 +1,10 @@
+# Output of compare.py (seed 42, user-run on Kaggle, 2026-12-11)
+paired bootstrap (2000), seed 42, B minus A; * = 95% interval excludes 0
+A -> B                                          dMicro               95% CI    dMacro               95% CI
+x25_xlmr_en -> x25_xlmr_es                     +0.070*      [+0.052,+0.087]   +0.099*      [+0.078,+0.121]
+long_xlmr_en -> long_xlmr_es                   +0.050*      [+0.033,+0.068]   +0.074*      [+0.054,+0.094]
+base_en -> x25_xlmr_es                         +0.015       [-0.002,+0.032]   +0.015       [-0.007,+0.037]
+x25_xlmr_es -> long_beto                       +0.086*      [+0.072,+0.101]   +0.113*      [+0.094,+0.131]
+long_beto -> long_es                           +0.051*      [+0.039,+0.064]   +0.070*      [+0.054,+0.087]
+x25_xlmr_es -> long_es                         +0.137*      [+0.122,+0.151]   +0.182*      [+0.165,+0.200]
+base_en -> long_es                             +0.152*      [+0.138,+0.166]   +0.197*      [+0.179,+0.217]
