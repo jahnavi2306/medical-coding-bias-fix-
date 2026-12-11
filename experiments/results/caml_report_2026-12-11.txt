@@ -1,0 +1,2163 @@
+23:22:44 cache exists: /kaggle/working/icd_out/cache/data.pkl
+23:22:44 [caml2_en] seed 42 fold 0: fit=468 inner-val=51 held-out=130
+23:22:53     ep 1 loss=0.6067 val_macroF1=0.002
+23:22:53     ep 2 loss=0.3008 val_macroF1=0.000
+23:22:54     ep 3 loss=0.2554 val_macroF1=0.000
+23:22:54     ep 4 loss=0.2528 val_macroF1=0.000
+23:22:55     ep 5 loss=0.2478 val_macroF1=0.000
+23:22:56     ep 6 loss=0.2398 val_macroF1=0.000
+23:22:56     ep 7 loss=0.2255 val_macroF1=0.018
+23:22:57     ep 8 loss=0.2043 val_macroF1=0.025
+23:22:57     ep 9 loss=0.1825 val_macroF1=0.022
+23:22:58     ep10 loss=0.1609 val_macroF1=0.038
+23:22:58     ep11 loss=0.1397 val_macroF1=0.044
+23:22:59     ep12 loss=0.1205 val_macroF1=0.046
+23:22:59     ep13 loss=0.1053 val_macroF1=0.038
+23:23:00     ep14 loss=0.0914 val_macroF1=0.052
+23:23:00     ep15 loss=0.0804 val_macroF1=0.106
+23:23:01     ep16 loss=0.0694 val_macroF1=0.090
+23:23:01     ep17 loss=0.0625 val_macroF1=0.074
+23:23:02     ep18 loss=0.0559 val_macroF1=0.069
+23:23:03     ep19 loss=0.0478 val_macroF1=0.066
+23:23:03     ep20 loss=0.0410 val_macroF1=0.104
+23:23:04     ep21 loss=0.0356 val_macroF1=0.096
+23:23:04     ep22 loss=0.0331 val_macroF1=0.080
+23:23:05     ep23 loss=0.0288 val_macroF1=0.073
+23:23:05     ep24 loss=0.0257 val_macroF1=0.085
+23:23:06     ep25 loss=0.0230 val_macroF1=0.093
+23:23:06     ep26 loss=0.0205 val_macroF1=0.092
+23:23:07     ep27 loss=0.0202 val_macroF1=0.094
+23:23:07     ep28 loss=0.0172 val_macroF1=0.090
+23:23:08     ep29 loss=0.0163 val_macroF1=0.087
+23:23:08     ep30 loss=0.0142 val_macroF1=0.085
+23:23:09     ep31 loss=0.0134 val_macroF1=0.079
+23:23:10     ep32 loss=0.0127 val_macroF1=0.072
+23:23:10     ep33 loss=0.0121 val_macroF1=0.113
+23:23:11     ep34 loss=0.0109 val_macroF1=0.080
+23:23:11     ep35 loss=0.0098 val_macroF1=0.087
+23:23:12     ep36 loss=0.0091 val_macroF1=0.093
+23:23:12     ep37 loss=0.0089 val_macroF1=0.108
+23:23:13     ep38 loss=0.0081 val_macroF1=0.109
+23:23:13     ep39 loss=0.0090 val_macroF1=0.104
+23:23:14     ep40 loss=0.0084 val_macroF1=0.103
+23:23:14     ep41 loss=0.0077 val_macroF1=0.097
+23:23:15     ep42 loss=0.0067 val_macroF1=0.113
+23:23:16     ep43 loss=0.0068 val_macroF1=0.111
+23:23:16     ep44 loss=0.0061 val_macroF1=0.090
+23:23:17     ep45 loss=0.0057 val_macroF1=0.108
+23:23:17     ep46 loss=0.0065 val_macroF1=0.120
+23:23:18     ep47 loss=0.0062 val_macroF1=0.107
+23:23:18     ep48 loss=0.0053 val_macroF1=0.111
+23:23:19     ep49 loss=0.0059 val_macroF1=0.101
+23:23:19     ep50 loss=0.0050 val_macroF1=0.110
+23:23:20     ep51 loss=0.0039 val_macroF1=0.117
+23:23:20     ep52 loss=0.0048 val_macroF1=0.112
+23:23:21     ep53 loss=0.0054 val_macroF1=0.119
+23:23:21     ep54 loss=0.0051 val_macroF1=0.106
+23:23:22     ep55 loss=0.0040 val_macroF1=0.099
+23:23:22     ep56 loss=0.0042 val_macroF1=0.108
+23:23:23     ep57 loss=0.0032 val_macroF1=0.089
+23:23:24     ep58 loss=0.0035 val_macroF1=0.117
+23:23:24     ep59 loss=0.0037 val_macroF1=0.097
+23:23:25     ep60 loss=0.0037 val_macroF1=0.092
+23:23:25     ep61 loss=0.0036 val_macroF1=0.095
+23:23:26     ep62 loss=0.0036 val_macroF1=0.094
+23:23:26     ep63 loss=0.0037 val_macroF1=0.101
+23:23:27     ep64 loss=0.0038 val_macroF1=0.081
+23:23:27     ep65 loss=0.0030 val_macroF1=0.080
+23:23:28     ep66 loss=0.0038 val_macroF1=0.081
+23:23:28     ep67 loss=0.0031 val_macroF1=0.076
+23:23:29     ep68 loss=0.0027 val_macroF1=0.076
+23:23:29     ep69 loss=0.0028 val_macroF1=0.081
+23:23:30     ep70 loss=0.0029 val_macroF1=0.085
+23:23:30     ep71 loss=0.0025 val_macroF1=0.087
+23:23:31     ep72 loss=0.0035 val_macroF1=0.087
+23:23:32     ep73 loss=0.0031 val_macroF1=0.097
+23:23:32     ep74 loss=0.0030 val_macroF1=0.088
+23:23:33     ep75 loss=0.0023 val_macroF1=0.089
+23:23:33     ep76 loss=0.0022 val_macroF1=0.078
+23:23:34     ep77 loss=0.0015 val_macroF1=0.079
+23:23:34     ep78 loss=0.0024 val_macroF1=0.079
+23:23:35     ep79 loss=0.0017 val_macroF1=0.078
+23:23:35     ep80 loss=0.0023 val_macroF1=0.078
+23:23:36     ep81 loss=0.0020 val_macroF1=0.078
+23:23:36     ep82 loss=0.0018 val_macroF1=0.078
+23:23:37     ep83 loss=0.0024 val_macroF1=0.078
+23:23:37     ep84 loss=0.0017 val_macroF1=0.079
+23:23:38     ep85 loss=0.0023 val_macroF1=0.079
+23:23:38     ep86 loss=0.0015 val_macroF1=0.090
+23:23:39     ep87 loss=0.0019 val_macroF1=0.103
+23:23:40     ep88 loss=0.0015 val_macroF1=0.102
+23:23:40     ep89 loss=0.0015 val_macroF1=0.102
+23:23:41     ep90 loss=0.0017 val_macroF1=0.102
+23:23:41     ep91 loss=0.0018 val_macroF1=0.102
+23:23:42     ep92 loss=0.0017 val_macroF1=0.102
+23:23:42     ep93 loss=0.0019 val_macroF1=0.102
+23:23:43     ep94 loss=0.0012 val_macroF1=0.102
+23:23:43     ep95 loss=0.0016 val_macroF1=0.102
+23:23:44     ep96 loss=0.0015 val_macroF1=0.103
+23:23:44     ep97 loss=0.0022 val_macroF1=0.103
+23:23:45     ep98 loss=0.0016 val_macroF1=0.103
+23:23:45     ep99 loss=0.0018 val_macroF1=0.103
+23:23:46     ep100 loss=0.0013 val_macroF1=0.103
+23:23:46 [caml2_en] seed 42 fold 0 done in 1.0 min, best epoch 46
+23:23:46 [caml2_en] seed 42 fold 1: fit=468 inner-val=51 held-out=130
+23:23:47     ep 1 loss=0.5813 val_macroF1=0.000
+23:23:47     ep 2 loss=0.2959 val_macroF1=0.000
+23:23:48     ep 3 loss=0.2610 val_macroF1=0.000
+23:23:48     ep 4 loss=0.2583 val_macroF1=0.000
+23:23:49     ep 5 loss=0.2535 val_macroF1=0.000
+23:23:49     ep 6 loss=0.2439 val_macroF1=0.025
+23:23:50     ep 7 loss=0.2246 val_macroF1=0.038
+23:23:51     ep 8 loss=0.1984 val_macroF1=0.110
+23:23:51     ep 9 loss=0.1719 val_macroF1=0.174
+23:23:52     ep10 loss=0.1489 val_macroF1=0.185
+23:23:52     ep11 loss=0.1274 val_macroF1=0.210
+23:23:53     ep12 loss=0.1122 val_macroF1=0.250
+23:23:53     ep13 loss=0.0967 val_macroF1=0.264
+23:23:54     ep14 loss=0.0863 val_macroF1=0.242
+23:23:54     ep15 loss=0.0754 val_macroF1=0.221
+23:23:55     ep16 loss=0.0684 val_macroF1=0.248
+23:23:55     ep17 loss=0.0617 val_macroF1=0.245
+23:23:56     ep18 loss=0.0543 val_macroF1=0.234
+23:23:57     ep19 loss=0.0491 val_macroF1=0.267
+23:23:57     ep20 loss=0.0449 val_macroF1=0.272
+23:23:58     ep21 loss=0.0403 val_macroF1=0.259
+23:23:58     ep22 loss=0.0362 val_macroF1=0.244
+23:23:59     ep23 loss=0.0334 val_macroF1=0.274
+23:23:59     ep24 loss=0.0286 val_macroF1=0.265
+23:24:00     ep25 loss=0.0254 val_macroF1=0.251
+23:24:00     ep26 loss=0.0221 val_macroF1=0.262
+23:24:01     ep27 loss=0.0200 val_macroF1=0.256
+23:24:01     ep28 loss=0.0187 val_macroF1=0.231
+23:24:02     ep29 loss=0.0181 val_macroF1=0.248
+23:24:02     ep30 loss=0.0163 val_macroF1=0.259
+23:24:03     ep31 loss=0.0146 val_macroF1=0.235
+23:24:04     ep32 loss=0.0141 val_macroF1=0.234
+23:24:04     ep33 loss=0.0140 val_macroF1=0.249
+23:24:05     ep34 loss=0.0135 val_macroF1=0.252
+23:24:05     ep35 loss=0.0123 val_macroF1=0.249
+23:24:06     ep36 loss=0.0114 val_macroF1=0.232
+23:24:06     ep37 loss=0.0113 val_macroF1=0.235
+23:24:07     ep38 loss=0.0106 val_macroF1=0.238
+23:24:07     ep39 loss=0.0099 val_macroF1=0.235
+23:24:08     ep40 loss=0.0094 val_macroF1=0.240
+23:24:08     ep41 loss=0.0086 val_macroF1=0.246
+23:24:09     ep42 loss=0.0080 val_macroF1=0.239
+23:24:09     ep43 loss=0.0061 val_macroF1=0.233
+23:24:10     ep44 loss=0.0063 val_macroF1=0.242
+23:24:10     ep45 loss=0.0065 val_macroF1=0.227
+23:24:11     ep46 loss=0.0051 val_macroF1=0.239
+23:24:12     ep47 loss=0.0047 val_macroF1=0.223
+23:24:12     ep48 loss=0.0051 val_macroF1=0.221
+23:24:13     ep49 loss=0.0052 val_macroF1=0.251
+23:24:13     ep50 loss=0.0041 val_macroF1=0.266
+23:24:14     ep51 loss=0.0052 val_macroF1=0.269
+23:24:14     ep52 loss=0.0042 val_macroF1=0.252
+23:24:15     ep53 loss=0.0039 val_macroF1=0.227
+23:24:15     ep54 loss=0.0043 val_macroF1=0.253
+23:24:16     ep55 loss=0.0033 val_macroF1=0.234
+23:24:16     ep56 loss=0.0035 val_macroF1=0.254
+23:24:17     ep57 loss=0.0037 val_macroF1=0.238
+23:24:17     ep58 loss=0.0045 val_macroF1=0.241
+23:24:18     ep59 loss=0.0044 val_macroF1=0.249
+23:24:18     ep60 loss=0.0031 val_macroF1=0.243
+23:24:19     ep61 loss=0.0030 val_macroF1=0.238
+23:24:20     ep62 loss=0.0040 val_macroF1=0.230
+23:24:20     ep63 loss=0.0026 val_macroF1=0.242
+23:24:21     ep64 loss=0.0036 val_macroF1=0.251
+23:24:21     ep65 loss=0.0029 val_macroF1=0.223
+23:24:22     ep66 loss=0.0031 val_macroF1=0.237
+23:24:22     ep67 loss=0.0026 val_macroF1=0.237
+23:24:23     ep68 loss=0.0029 val_macroF1=0.240
+23:24:23     ep69 loss=0.0021 val_macroF1=0.252
+23:24:24     ep70 loss=0.0022 val_macroF1=0.235
+23:24:24     ep71 loss=0.0020 val_macroF1=0.238
+23:24:25     ep72 loss=0.0022 val_macroF1=0.234
+23:24:25     ep73 loss=0.0023 val_macroF1=0.230
+23:24:26     ep74 loss=0.0026 val_macroF1=0.233
+23:24:27     ep75 loss=0.0021 val_macroF1=0.242
+23:24:27     ep76 loss=0.0016 val_macroF1=0.227
+23:24:28     ep77 loss=0.0015 val_macroF1=0.225
+23:24:28     ep78 loss=0.0024 val_macroF1=0.221
+23:24:29     ep79 loss=0.0015 val_macroF1=0.213
+23:24:29     ep80 loss=0.0018 val_macroF1=0.223
+23:24:30     ep81 loss=0.0015 val_macroF1=0.227
+23:24:30     ep82 loss=0.0026 val_macroF1=0.223
+23:24:31     ep83 loss=0.0019 val_macroF1=0.226
+23:24:31     ep84 loss=0.0015 val_macroF1=0.222
+23:24:32     ep85 loss=0.0017 val_macroF1=0.213
+23:24:32     ep86 loss=0.0016 val_macroF1=0.219
+23:24:33     ep87 loss=0.0014 val_macroF1=0.222
+23:24:34     ep88 loss=0.0015 val_macroF1=0.221
+23:24:34     ep89 loss=0.0013 val_macroF1=0.226
+23:24:35     ep90 loss=0.0012 val_macroF1=0.226
+23:24:35     ep91 loss=0.0017 val_macroF1=0.226
+23:24:36     ep92 loss=0.0012 val_macroF1=0.220
+23:24:36     ep93 loss=0.0015 val_macroF1=0.222
+23:24:37     ep94 loss=0.0016 val_macroF1=0.222
+23:24:37     ep95 loss=0.0010 val_macroF1=0.222
+23:24:38     ep96 loss=0.0012 val_macroF1=0.215
+23:24:38     ep97 loss=0.0012 val_macroF1=0.215
+23:24:39     ep98 loss=0.0011 val_macroF1=0.215
+23:24:39     ep99 loss=0.0012 val_macroF1=0.215
+23:24:40     ep100 loss=0.0018 val_macroF1=0.215
+23:24:40 [caml2_en] seed 42 fold 1 done in 0.9 min, best epoch 23
+23:24:40 [caml2_en] seed 42 fold 2: fit=468 inner-val=51 held-out=130
+23:24:41     ep 1 loss=0.6171 val_macroF1=0.000
+23:24:41     ep 2 loss=0.2934 val_macroF1=0.000
+23:24:42     ep 3 loss=0.2535 val_macroF1=0.000
+23:24:42     ep 4 loss=0.2511 val_macroF1=0.000
+23:24:43     ep 5 loss=0.2456 val_macroF1=0.005
+23:24:43     ep 6 loss=0.2366 val_macroF1=0.009
+23:24:44     ep 7 loss=0.2211 val_macroF1=0.055
+23:24:45     ep 8 loss=0.1977 val_macroF1=0.121
+23:24:45     ep 9 loss=0.1721 val_macroF1=0.117
+23:24:46     ep10 loss=0.1498 val_macroF1=0.138
+23:24:46     ep11 loss=0.1268 val_macroF1=0.157
+23:24:47     ep12 loss=0.1084 val_macroF1=0.165
+23:24:47     ep13 loss=0.0931 val_macroF1=0.151
+23:24:48     ep14 loss=0.0809 val_macroF1=0.143
+23:24:48     ep15 loss=0.0697 val_macroF1=0.129
+23:24:49     ep16 loss=0.0635 val_macroF1=0.150
+23:24:49     ep17 loss=0.0570 val_macroF1=0.153
+23:24:50     ep18 loss=0.0512 val_macroF1=0.163
+23:24:50     ep19 loss=0.0459 val_macroF1=0.186
+23:24:51     ep20 loss=0.0419 val_macroF1=0.173
+23:24:52     ep21 loss=0.0375 val_macroF1=0.167
+23:24:52     ep22 loss=0.0346 val_macroF1=0.165
+23:24:53     ep23 loss=0.0315 val_macroF1=0.182
+23:24:53     ep24 loss=0.0302 val_macroF1=0.161
+23:24:54     ep25 loss=0.0260 val_macroF1=0.167
+23:24:54     ep26 loss=0.0246 val_macroF1=0.172
+23:24:55     ep27 loss=0.0224 val_macroF1=0.172
+23:24:55     ep28 loss=0.0219 val_macroF1=0.196
+23:24:56     ep29 loss=0.0200 val_macroF1=0.171
+23:24:56     ep30 loss=0.0183 val_macroF1=0.176
+23:24:57     ep31 loss=0.0179 val_macroF1=0.158
+23:24:58     ep32 loss=0.0157 val_macroF1=0.169
+23:24:58     ep33 loss=0.0144 val_macroF1=0.167
+23:24:59     ep34 loss=0.0144 val_macroF1=0.154
+23:24:59     ep35 loss=0.0134 val_macroF1=0.155
+23:25:00     ep36 loss=0.0123 val_macroF1=0.154
+23:25:00     ep37 loss=0.0106 val_macroF1=0.171
+23:25:01     ep38 loss=0.0105 val_macroF1=0.166
+23:25:01     ep39 loss=0.0108 val_macroF1=0.169
+23:25:02     ep40 loss=0.0096 val_macroF1=0.154
+23:25:02     ep41 loss=0.0096 val_macroF1=0.161
+23:25:03     ep42 loss=0.0084 val_macroF1=0.168
+23:25:03     ep43 loss=0.0086 val_macroF1=0.162
+23:25:04     ep44 loss=0.0081 val_macroF1=0.178
+23:25:05     ep45 loss=0.0067 val_macroF1=0.172
+23:25:05     ep46 loss=0.0063 val_macroF1=0.159
+23:25:06     ep47 loss=0.0060 val_macroF1=0.134
+23:25:06     ep48 loss=0.0057 val_macroF1=0.140
+23:25:07     ep49 loss=0.0052 val_macroF1=0.155
+23:25:07     ep50 loss=0.0049 val_macroF1=0.136
+23:25:08     ep51 loss=0.0044 val_macroF1=0.146
+23:25:08     ep52 loss=0.0046 val_macroF1=0.166
+23:25:09     ep53 loss=0.0036 val_macroF1=0.156
+23:25:09     ep54 loss=0.0049 val_macroF1=0.149
+23:25:10     ep55 loss=0.0036 val_macroF1=0.189
+23:25:10     ep56 loss=0.0045 val_macroF1=0.189
+23:25:11     ep57 loss=0.0033 val_macroF1=0.184
+23:25:12     ep58 loss=0.0041 val_macroF1=0.168
+23:25:12     ep59 loss=0.0038 val_macroF1=0.161
+23:25:13     ep60 loss=0.0036 val_macroF1=0.157
+23:25:13     ep61 loss=0.0023 val_macroF1=0.149
+23:25:14     ep62 loss=0.0026 val_macroF1=0.158
+23:25:14     ep63 loss=0.0026 val_macroF1=0.156
+23:25:15     ep64 loss=0.0033 val_macroF1=0.162
+23:25:15     ep65 loss=0.0032 val_macroF1=0.156
+23:25:16     ep66 loss=0.0029 val_macroF1=0.148
+23:25:16     ep67 loss=0.0028 val_macroF1=0.141
+23:25:17     ep68 loss=0.0023 val_macroF1=0.161
+23:25:17     ep69 loss=0.0032 val_macroF1=0.161
+23:25:18     ep70 loss=0.0023 val_macroF1=0.166
+23:25:19     ep71 loss=0.0022 val_macroF1=0.161
+23:25:19     ep72 loss=0.0027 val_macroF1=0.172
+23:25:20     ep73 loss=0.0018 val_macroF1=0.160
+23:25:20     ep74 loss=0.0019 val_macroF1=0.174
+23:25:21     ep75 loss=0.0018 val_macroF1=0.150
+23:25:21     ep76 loss=0.0026 val_macroF1=0.145
+23:25:22     ep77 loss=0.0025 val_macroF1=0.148
+23:25:22     ep78 loss=0.0017 val_macroF1=0.161
+23:25:23     ep79 loss=0.0018 val_macroF1=0.164
+23:25:23     ep80 loss=0.0021 val_macroF1=0.166
+23:25:24     ep81 loss=0.0021 val_macroF1=0.166
+23:25:24     ep82 loss=0.0013 val_macroF1=0.166
+23:25:25     ep83 loss=0.0018 val_macroF1=0.164
+23:25:25     ep84 loss=0.0022 val_macroF1=0.168
+23:25:26     ep85 loss=0.0018 val_macroF1=0.166
+23:25:27     ep86 loss=0.0020 val_macroF1=0.166
+23:25:27     ep87 loss=0.0020 val_macroF1=0.167
+23:25:28     ep88 loss=0.0016 val_macroF1=0.167
+23:25:28     ep89 loss=0.0013 val_macroF1=0.164
+23:25:29     ep90 loss=0.0015 val_macroF1=0.164
+23:25:29     ep91 loss=0.0014 val_macroF1=0.164
+23:25:30     ep92 loss=0.0013 val_macroF1=0.164
+23:25:30     ep93 loss=0.0013 val_macroF1=0.167
+23:25:31     ep94 loss=0.0013 val_macroF1=0.167
+23:25:31     ep95 loss=0.0010 val_macroF1=0.167
+23:25:32     ep96 loss=0.0019 val_macroF1=0.164
+23:25:32     ep97 loss=0.0011 val_macroF1=0.164
+23:25:33     ep98 loss=0.0010 val_macroF1=0.164
+23:25:34     ep99 loss=0.0014 val_macroF1=0.164
+23:25:34     ep100 loss=0.0018 val_macroF1=0.164
+23:25:34 [caml2_en] seed 42 fold 2 done in 0.9 min, best epoch 28
+23:25:34 [caml2_en] seed 42 fold 3: fit=468 inner-val=51 held-out=130
+23:25:35     ep 1 loss=0.6006 val_macroF1=0.000
+23:25:35     ep 2 loss=0.2841 val_macroF1=0.000
+23:25:36     ep 3 loss=0.2462 val_macroF1=0.000
+23:25:36     ep 4 loss=0.2441 val_macroF1=0.000
+23:25:37     ep 5 loss=0.2394 val_macroF1=0.006
+23:25:38     ep 6 loss=0.2289 val_macroF1=0.009
+23:25:38     ep 7 loss=0.2119 val_macroF1=0.017
+23:25:39     ep 8 loss=0.1911 val_macroF1=0.014
+23:25:39     ep 9 loss=0.1725 val_macroF1=0.039
+23:25:40     ep10 loss=0.1517 val_macroF1=0.042
+23:25:40     ep11 loss=0.1329 val_macroF1=0.055
+23:25:41     ep12 loss=0.1167 val_macroF1=0.068
+23:25:41     ep13 loss=0.1048 val_macroF1=0.057
+23:25:42     ep14 loss=0.0935 val_macroF1=0.074
+23:25:42     ep15 loss=0.0823 val_macroF1=0.081
+23:25:43     ep16 loss=0.0739 val_macroF1=0.094
+23:25:44     ep17 loss=0.0660 val_macroF1=0.080
+23:25:44     ep18 loss=0.0595 val_macroF1=0.055
+23:25:45     ep19 loss=0.0538 val_macroF1=0.073
+23:25:45     ep20 loss=0.0492 val_macroF1=0.052
+23:25:46     ep21 loss=0.0456 val_macroF1=0.060
+23:25:46     ep22 loss=0.0423 val_macroF1=0.080
+23:25:47     ep23 loss=0.0392 val_macroF1=0.071
+23:25:47     ep24 loss=0.0379 val_macroF1=0.061
+23:25:48     ep25 loss=0.0355 val_macroF1=0.069
+23:25:48     ep26 loss=0.0331 val_macroF1=0.061
+23:25:49     ep27 loss=0.0306 val_macroF1=0.063
+23:25:49     ep28 loss=0.0292 val_macroF1=0.078
+23:25:50     ep29 loss=0.0259 val_macroF1=0.079
+23:25:51     ep30 loss=0.0243 val_macroF1=0.103
+23:25:51     ep31 loss=0.0217 val_macroF1=0.085
+23:25:52     ep32 loss=0.0202 val_macroF1=0.087
+23:25:52     ep33 loss=0.0190 val_macroF1=0.075
+23:25:53     ep34 loss=0.0172 val_macroF1=0.074
+23:25:53     ep35 loss=0.0152 val_macroF1=0.094
+23:25:54     ep36 loss=0.0143 val_macroF1=0.114
+23:25:54     ep37 loss=0.0134 val_macroF1=0.114
+23:25:55     ep38 loss=0.0127 val_macroF1=0.101
+23:25:55     ep39 loss=0.0125 val_macroF1=0.086
+23:25:56     ep40 loss=0.0122 val_macroF1=0.091
+23:25:56     ep41 loss=0.0110 val_macroF1=0.090
+23:25:57     ep42 loss=0.0114 val_macroF1=0.071
+23:25:57     ep43 loss=0.0100 val_macroF1=0.085
+23:25:58     ep44 loss=0.0096 val_macroF1=0.109
+23:25:59     ep45 loss=0.0092 val_macroF1=0.087
+23:25:59     ep46 loss=0.0096 val_macroF1=0.068
+23:26:00     ep47 loss=0.0101 val_macroF1=0.087
+23:26:00     ep48 loss=0.0089 val_macroF1=0.066
+23:26:01     ep49 loss=0.0070 val_macroF1=0.089
+23:26:01     ep50 loss=0.0066 val_macroF1=0.109
+23:26:02     ep51 loss=0.0064 val_macroF1=0.086
+23:26:02     ep52 loss=0.0063 val_macroF1=0.087
+23:26:03     ep53 loss=0.0050 val_macroF1=0.087
+23:26:03     ep54 loss=0.0059 val_macroF1=0.094
+23:26:04     ep55 loss=0.0062 val_macroF1=0.106
+23:26:04     ep56 loss=0.0052 val_macroF1=0.096
+23:26:05     ep57 loss=0.0049 val_macroF1=0.093
+23:26:06     ep58 loss=0.0038 val_macroF1=0.078
+23:26:06     ep59 loss=0.0039 val_macroF1=0.107
+23:26:07     ep60 loss=0.0036 val_macroF1=0.107
+23:26:07     ep61 loss=0.0034 val_macroF1=0.093
+23:26:08     ep62 loss=0.0035 val_macroF1=0.090
+23:26:08     ep63 loss=0.0028 val_macroF1=0.085
+23:26:09     ep64 loss=0.0034 val_macroF1=0.124
+23:26:09     ep65 loss=0.0034 val_macroF1=0.103
+23:26:10     ep66 loss=0.0037 val_macroF1=0.113
+23:26:10     ep67 loss=0.0037 val_macroF1=0.101
+23:26:11     ep68 loss=0.0029 val_macroF1=0.093
+23:26:11     ep69 loss=0.0028 val_macroF1=0.111
+23:26:12     ep70 loss=0.0027 val_macroF1=0.093
+23:26:12     ep71 loss=0.0038 val_macroF1=0.099
+23:26:13     ep72 loss=0.0024 val_macroF1=0.099
+23:26:14     ep73 loss=0.0020 val_macroF1=0.126
+23:26:14     ep74 loss=0.0019 val_macroF1=0.138
+23:26:15     ep75 loss=0.0019 val_macroF1=0.138
+23:26:15     ep76 loss=0.0022 val_macroF1=0.144
+23:26:16     ep77 loss=0.0025 val_macroF1=0.133
+23:26:16     ep78 loss=0.0020 val_macroF1=0.144
+23:26:17     ep79 loss=0.0023 val_macroF1=0.138
+23:26:17     ep80 loss=0.0021 val_macroF1=0.117
+23:26:18     ep81 loss=0.0020 val_macroF1=0.137
+23:26:18     ep82 loss=0.0017 val_macroF1=0.115
+23:26:19     ep83 loss=0.0023 val_macroF1=0.137
+23:26:20     ep84 loss=0.0017 val_macroF1=0.117
+23:26:20     ep85 loss=0.0020 val_macroF1=0.116
+23:26:21     ep86 loss=0.0015 val_macroF1=0.100
+23:26:21     ep87 loss=0.0017 val_macroF1=0.110
+23:26:22     ep88 loss=0.0020 val_macroF1=0.117
+23:26:22     ep89 loss=0.0013 val_macroF1=0.117
+23:26:23     ep90 loss=0.0017 val_macroF1=0.115
+23:26:23     ep91 loss=0.0018 val_macroF1=0.117
+23:26:24     ep92 loss=0.0019 val_macroF1=0.117
+23:26:24     ep93 loss=0.0014 val_macroF1=0.117
+23:26:25     ep94 loss=0.0015 val_macroF1=0.117
+23:26:25     ep95 loss=0.0013 val_macroF1=0.117
+23:26:26     ep96 loss=0.0014 val_macroF1=0.117
+23:26:26     ep97 loss=0.0016 val_macroF1=0.117
+23:26:27     ep98 loss=0.0016 val_macroF1=0.117
+23:26:28     ep99 loss=0.0016 val_macroF1=0.117
+23:26:28     ep100 loss=0.0014 val_macroF1=0.117
+23:26:28 [caml2_en] seed 42 fold 3 done in 0.9 min, best epoch 76
+23:26:28 [caml2_en] seed 42 fold 4: fit=468 inner-val=52 held-out=129
+23:26:29     ep 1 loss=0.5830 val_macroF1=0.009
+23:26:29     ep 2 loss=0.2773 val_macroF1=0.000
+23:26:30     ep 3 loss=0.2470 val_macroF1=0.000
+23:26:30     ep 4 loss=0.2448 val_macroF1=0.000
+23:26:31     ep 5 loss=0.2400 val_macroF1=0.000
+23:26:32     ep 6 loss=0.2298 val_macroF1=0.015
+23:26:32     ep 7 loss=0.2126 val_macroF1=0.038
+23:26:33     ep 8 loss=0.1948 val_macroF1=0.064
+23:26:33     ep 9 loss=0.1735 val_macroF1=0.069
+23:26:34     ep10 loss=0.1545 val_macroF1=0.095
+23:26:34     ep11 loss=0.1326 val_macroF1=0.102
+23:26:35     ep12 loss=0.1149 val_macroF1=0.124
+23:26:35     ep13 loss=0.0994 val_macroF1=0.127
+23:26:36     ep14 loss=0.0839 val_macroF1=0.153
+23:26:36     ep15 loss=0.0741 val_macroF1=0.135
+23:26:37     ep16 loss=0.0648 val_macroF1=0.148
+23:26:37     ep17 loss=0.0600 val_macroF1=0.158
+23:26:38     ep18 loss=0.0559 val_macroF1=0.152
+23:26:39     ep19 loss=0.0490 val_macroF1=0.161
+23:26:39     ep20 loss=0.0457 val_macroF1=0.143
+23:26:40     ep21 loss=0.0424 val_macroF1=0.139
+23:26:40     ep22 loss=0.0396 val_macroF1=0.152
+23:26:41     ep23 loss=0.0353 val_macroF1=0.126
+23:26:41     ep24 loss=0.0334 val_macroF1=0.135
+23:26:42     ep25 loss=0.0301 val_macroF1=0.140
+23:26:42     ep26 loss=0.0297 val_macroF1=0.153
+23:26:43     ep27 loss=0.0273 val_macroF1=0.160
+23:26:43     ep28 loss=0.0265 val_macroF1=0.158
+23:26:44     ep29 loss=0.0244 val_macroF1=0.141
+23:26:44     ep30 loss=0.0218 val_macroF1=0.154
+23:26:45     ep31 loss=0.0198 val_macroF1=0.152
+23:26:46     ep32 loss=0.0195 val_macroF1=0.158
+23:26:46     ep33 loss=0.0163 val_macroF1=0.155
+23:26:47     ep34 loss=0.0161 val_macroF1=0.151
+23:26:47     ep35 loss=0.0127 val_macroF1=0.148
+23:26:48     ep36 loss=0.0112 val_macroF1=0.148
+23:26:48     ep37 loss=0.0109 val_macroF1=0.148
+23:26:49     ep38 loss=0.0099 val_macroF1=0.164
+23:26:49     ep39 loss=0.0077 val_macroF1=0.157
+23:26:50     ep40 loss=0.0081 val_macroF1=0.160
+23:26:50     ep41 loss=0.0077 val_macroF1=0.159
+23:26:51     ep42 loss=0.0061 val_macroF1=0.157
+23:26:51     ep43 loss=0.0063 val_macroF1=0.162
+23:26:52     ep44 loss=0.0052 val_macroF1=0.156
+23:26:53     ep45 loss=0.0048 val_macroF1=0.151
+23:26:53     ep46 loss=0.0057 val_macroF1=0.140
+23:26:54     ep47 loss=0.0053 val_macroF1=0.160
+23:26:54     ep48 loss=0.0055 val_macroF1=0.140
+23:26:55     ep49 loss=0.0050 val_macroF1=0.147
+23:26:55     ep50 loss=0.0048 val_macroF1=0.142
+23:26:56     ep51 loss=0.0039 val_macroF1=0.155
+23:26:56     ep52 loss=0.0038 val_macroF1=0.149
+23:26:57     ep53 loss=0.0044 val_macroF1=0.149
+23:26:57     ep54 loss=0.0042 val_macroF1=0.149
+23:26:58     ep55 loss=0.0037 val_macroF1=0.150
+23:26:58     ep56 loss=0.0035 val_macroF1=0.145
+23:26:59     ep57 loss=0.0031 val_macroF1=0.150
+23:27:00     ep58 loss=0.0029 val_macroF1=0.150
+23:27:00     ep59 loss=0.0034 val_macroF1=0.143
+23:27:01     ep60 loss=0.0028 val_macroF1=0.144
+23:27:01     ep61 loss=0.0034 val_macroF1=0.143
+23:27:02     ep62 loss=0.0029 val_macroF1=0.139
+23:27:02     ep63 loss=0.0024 val_macroF1=0.148
+23:27:03     ep64 loss=0.0027 val_macroF1=0.150
+23:27:03     ep65 loss=0.0027 val_macroF1=0.152
+23:27:04     ep66 loss=0.0027 val_macroF1=0.145
+23:27:04     ep67 loss=0.0028 val_macroF1=0.140
+23:27:05     ep68 loss=0.0027 val_macroF1=0.139
+23:27:05     ep69 loss=0.0020 val_macroF1=0.139
+23:27:06     ep70 loss=0.0015 val_macroF1=0.139
+23:27:06     ep71 loss=0.0020 val_macroF1=0.151
+23:27:07     ep72 loss=0.0021 val_macroF1=0.143
+23:27:08     ep73 loss=0.0017 val_macroF1=0.139
+23:27:08     ep74 loss=0.0018 val_macroF1=0.139
+23:27:09     ep75 loss=0.0024 val_macroF1=0.145
+23:27:09     ep76 loss=0.0024 val_macroF1=0.145
+23:27:10     ep77 loss=0.0021 val_macroF1=0.147
+23:27:10     ep78 loss=0.0016 val_macroF1=0.141
+23:27:11     ep79 loss=0.0018 val_macroF1=0.138
+23:27:11     ep80 loss=0.0016 val_macroF1=0.137
+23:27:12     ep81 loss=0.0012 val_macroF1=0.137
+23:27:12     ep82 loss=0.0015 val_macroF1=0.138
+23:27:13     ep83 loss=0.0016 val_macroF1=0.140
+23:27:14     ep84 loss=0.0014 val_macroF1=0.140
+23:27:14     ep85 loss=0.0015 val_macroF1=0.139
+23:27:15     ep86 loss=0.0012 val_macroF1=0.139
+23:27:15     ep87 loss=0.0013 val_macroF1=0.146
+23:27:16     ep88 loss=0.0010 val_macroF1=0.151
+23:27:16     ep89 loss=0.0011 val_macroF1=0.151
+23:27:17     ep90 loss=0.0017 val_macroF1=0.147
+23:27:17     ep91 loss=0.0010 val_macroF1=0.152
+23:27:18     ep92 loss=0.0013 val_macroF1=0.149
+23:27:18     ep93 loss=0.0011 val_macroF1=0.149
+23:27:19     ep94 loss=0.0013 val_macroF1=0.149
+23:27:20     ep95 loss=0.0012 val_macroF1=0.149
+23:27:20     ep96 loss=0.0012 val_macroF1=0.149
+23:27:21     ep97 loss=0.0012 val_macroF1=0.149
+23:27:21     ep98 loss=0.0009 val_macroF1=0.149
+23:27:22     ep99 loss=0.0009 val_macroF1=0.149
+23:27:22     ep100 loss=0.0011 val_macroF1=0.143
+23:27:22 [caml2_en] seed 42 fold 4 done in 0.9 min, best epoch 38
+23:27:22 [caml2_es] seed 42 fold 0: fit=468 inner-val=51 held-out=130
+23:27:23     ep 1 loss=0.5961 val_macroF1=0.002
+23:27:24     ep 2 loss=0.2939 val_macroF1=0.000
+23:27:24     ep 3 loss=0.2558 val_macroF1=0.000
+23:27:25     ep 4 loss=0.2535 val_macroF1=0.000
+23:27:26     ep 5 loss=0.2489 val_macroF1=0.000
+23:27:26     ep 6 loss=0.2404 val_macroF1=0.002
+23:27:27     ep 7 loss=0.2256 val_macroF1=0.007
+23:27:28     ep 8 loss=0.2028 val_macroF1=0.018
+23:27:28     ep 9 loss=0.1825 val_macroF1=0.021
+23:27:29     ep10 loss=0.1630 val_macroF1=0.029
+23:27:30     ep11 loss=0.1439 val_macroF1=0.027
+23:27:30     ep12 loss=0.1264 val_macroF1=0.035
+23:27:31     ep13 loss=0.1114 val_macroF1=0.028
+23:27:31     ep14 loss=0.0998 val_macroF1=0.035
+23:27:32     ep15 loss=0.0892 val_macroF1=0.049
+23:27:33     ep16 loss=0.0798 val_macroF1=0.053
+23:27:33     ep17 loss=0.0708 val_macroF1=0.057
+23:27:34     ep18 loss=0.0625 val_macroF1=0.049
+23:27:35     ep19 loss=0.0563 val_macroF1=0.044
+23:27:35     ep20 loss=0.0494 val_macroF1=0.040
+23:27:36     ep21 loss=0.0447 val_macroF1=0.053
+23:27:37     ep22 loss=0.0390 val_macroF1=0.051
+23:27:37     ep23 loss=0.0345 val_macroF1=0.054
+23:27:38     ep24 loss=0.0303 val_macroF1=0.051
+23:27:39     ep25 loss=0.0265 val_macroF1=0.053
+23:27:39     ep26 loss=0.0235 val_macroF1=0.059
+23:27:40     ep27 loss=0.0211 val_macroF1=0.060
+23:27:41     ep28 loss=0.0198 val_macroF1=0.067
+23:27:41     ep29 loss=0.0168 val_macroF1=0.062
+23:27:42     ep30 loss=0.0156 val_macroF1=0.058
+23:27:42     ep31 loss=0.0125 val_macroF1=0.057
+23:27:43     ep32 loss=0.0120 val_macroF1=0.058
+23:27:44     ep33 loss=0.0105 val_macroF1=0.068
+23:27:44     ep34 loss=0.0093 val_macroF1=0.061
+23:27:45     ep35 loss=0.0085 val_macroF1=0.062
+23:27:46     ep36 loss=0.0068 val_macroF1=0.054
+23:27:46     ep37 loss=0.0070 val_macroF1=0.060
+23:27:47     ep38 loss=0.0078 val_macroF1=0.062
+23:27:48     ep39 loss=0.0063 val_macroF1=0.060
+23:27:48     ep40 loss=0.0059 val_macroF1=0.057
+23:27:49     ep41 loss=0.0055 val_macroF1=0.055
+23:27:49     ep42 loss=0.0056 val_macroF1=0.055
+23:27:50     ep43 loss=0.0053 val_macroF1=0.054
+23:27:51     ep44 loss=0.0052 val_macroF1=0.061
+23:27:51     ep45 loss=0.0056 val_macroF1=0.062
+23:27:52     ep46 loss=0.0048 val_macroF1=0.057
+23:27:53     ep47 loss=0.0049 val_macroF1=0.056
+23:27:53     ep48 loss=0.0043 val_macroF1=0.056
+23:27:54     ep49 loss=0.0045 val_macroF1=0.057
+23:27:55     ep50 loss=0.0036 val_macroF1=0.057
+23:27:55     ep51 loss=0.0034 val_macroF1=0.057
+23:27:56     ep52 loss=0.0040 val_macroF1=0.057
+23:27:57     ep53 loss=0.0046 val_macroF1=0.058
+23:27:57     ep54 loss=0.0034 val_macroF1=0.058
+23:27:58     ep55 loss=0.0025 val_macroF1=0.056
+23:27:58     ep56 loss=0.0032 val_macroF1=0.058
+23:27:59     ep57 loss=0.0029 val_macroF1=0.062
+23:28:00     ep58 loss=0.0027 val_macroF1=0.060
+23:28:00     ep59 loss=0.0026 val_macroF1=0.060
+23:28:01     ep60 loss=0.0031 val_macroF1=0.060
+23:28:02     ep61 loss=0.0025 val_macroF1=0.060
+23:28:02     ep62 loss=0.0024 val_macroF1=0.060
+23:28:03     ep63 loss=0.0026 val_macroF1=0.060
+23:28:04     ep64 loss=0.0024 val_macroF1=0.060
+23:28:04     ep65 loss=0.0022 val_macroF1=0.060
+23:28:05     ep66 loss=0.0020 val_macroF1=0.061
+23:28:05     ep67 loss=0.0017 val_macroF1=0.061
+23:28:06     ep68 loss=0.0020 val_macroF1=0.061
+23:28:07     ep69 loss=0.0022 val_macroF1=0.059
+23:28:07     ep70 loss=0.0018 val_macroF1=0.059
+23:28:08     ep71 loss=0.0016 val_macroF1=0.059
+23:28:09     ep72 loss=0.0015 val_macroF1=0.059
+23:28:09     ep73 loss=0.0021 val_macroF1=0.059
+23:28:10     ep74 loss=0.0016 val_macroF1=0.059
+23:28:11     ep75 loss=0.0012 val_macroF1=0.059
+23:28:11     ep76 loss=0.0017 val_macroF1=0.061
+23:28:12     ep77 loss=0.0012 val_macroF1=0.061
+23:28:12     ep78 loss=0.0014 val_macroF1=0.061
+23:28:13     ep79 loss=0.0018 val_macroF1=0.061
+23:28:14     ep80 loss=0.0019 val_macroF1=0.061
+23:28:14     ep81 loss=0.0017 val_macroF1=0.059
+23:28:15     ep82 loss=0.0012 val_macroF1=0.059
+23:28:16     ep83 loss=0.0012 val_macroF1=0.059
+23:28:16     ep84 loss=0.0014 val_macroF1=0.059
+23:28:17     ep85 loss=0.0009 val_macroF1=0.059
+23:28:18     ep86 loss=0.0013 val_macroF1=0.059
+23:28:18     ep87 loss=0.0015 val_macroF1=0.059
+23:28:19     ep88 loss=0.0017 val_macroF1=0.059
+23:28:19     ep89 loss=0.0014 val_macroF1=0.059
+23:28:20     ep90 loss=0.0016 val_macroF1=0.059
+23:28:21     ep91 loss=0.0008 val_macroF1=0.059
+23:28:21     ep92 loss=0.0010 val_macroF1=0.059
+23:28:22     ep93 loss=0.0011 val_macroF1=0.059
+23:28:23     ep94 loss=0.0012 val_macroF1=0.059
+23:28:23     ep95 loss=0.0011 val_macroF1=0.059
+23:28:24     ep96 loss=0.0011 val_macroF1=0.059
+23:28:25     ep97 loss=0.0010 val_macroF1=0.059
+23:28:25     ep98 loss=0.0012 val_macroF1=0.059
+23:28:26     ep99 loss=0.0012 val_macroF1=0.059
+23:28:27     ep100 loss=0.0009 val_macroF1=0.059
+23:28:27 [caml2_es] seed 42 fold 0 done in 1.1 min, best epoch 33
+23:28:27 [caml2_es] seed 42 fold 1: fit=468 inner-val=51 held-out=130
+23:28:27     ep 1 loss=0.5977 val_macroF1=0.000
+23:28:28     ep 2 loss=0.3007 val_macroF1=0.000
+23:28:29     ep 3 loss=0.2622 val_macroF1=0.000
+23:28:29     ep 4 loss=0.2601 val_macroF1=0.000
+23:28:30     ep 5 loss=0.2555 val_macroF1=0.000
+23:28:31     ep 6 loss=0.2458 val_macroF1=0.003
+23:28:31     ep 7 loss=0.2310 val_macroF1=0.005
+23:28:32     ep 8 loss=0.2109 val_macroF1=0.003
+23:28:33     ep 9 loss=0.1896 val_macroF1=0.007
+23:28:33     ep10 loss=0.1704 val_macroF1=0.012
+23:28:34     ep11 loss=0.1531 val_macroF1=0.044
+23:28:35     ep12 loss=0.1381 val_macroF1=0.051
+23:28:35     ep13 loss=0.1217 val_macroF1=0.047
+23:28:36     ep14 loss=0.1081 val_macroF1=0.079
+23:28:36     ep15 loss=0.0941 val_macroF1=0.072
+23:28:37     ep16 loss=0.0843 val_macroF1=0.061
+23:28:38     ep17 loss=0.0758 val_macroF1=0.098
+23:28:38     ep18 loss=0.0665 val_macroF1=0.048
+23:28:39     ep19 loss=0.0597 val_macroF1=0.045
+23:28:40     ep20 loss=0.0555 val_macroF1=0.075
+23:28:40     ep21 loss=0.0508 val_macroF1=0.081
+23:28:41     ep22 loss=0.0459 val_macroF1=0.083
+23:28:42     ep23 loss=0.0409 val_macroF1=0.108
+23:28:42     ep24 loss=0.0364 val_macroF1=0.065
+23:28:43     ep25 loss=0.0347 val_macroF1=0.055
+23:28:44     ep26 loss=0.0305 val_macroF1=0.048
+23:28:44     ep27 loss=0.0283 val_macroF1=0.057
+23:28:45     ep28 loss=0.0255 val_macroF1=0.068
+23:28:45     ep29 loss=0.0220 val_macroF1=0.059
+23:28:46     ep30 loss=0.0208 val_macroF1=0.065
+23:28:47     ep31 loss=0.0190 val_macroF1=0.059
+23:28:47     ep32 loss=0.0193 val_macroF1=0.057
+23:28:48     ep33 loss=0.0173 val_macroF1=0.076
+23:28:49     ep34 loss=0.0156 val_macroF1=0.057
+23:28:49     ep35 loss=0.0149 val_macroF1=0.068
+23:28:50     ep36 loss=0.0137 val_macroF1=0.085
+23:28:51     ep37 loss=0.0124 val_macroF1=0.075
+23:28:51     ep38 loss=0.0113 val_macroF1=0.084
+23:28:52     ep39 loss=0.0118 val_macroF1=0.088
+23:28:52     ep40 loss=0.0097 val_macroF1=0.072
+23:28:53     ep41 loss=0.0089 val_macroF1=0.069
+23:28:54     ep42 loss=0.0087 val_macroF1=0.077
+23:28:54     ep43 loss=0.0089 val_macroF1=0.071
+23:28:55     ep44 loss=0.0070 val_macroF1=0.064
+23:28:56     ep45 loss=0.0067 val_macroF1=0.071
+23:28:56     ep46 loss=0.0065 val_macroF1=0.070
+23:28:57     ep47 loss=0.0058 val_macroF1=0.061
+23:28:58     ep48 loss=0.0059 val_macroF1=0.078
+23:28:58     ep49 loss=0.0053 val_macroF1=0.087
+23:28:59     ep50 loss=0.0050 val_macroF1=0.083
+23:28:59     ep51 loss=0.0046 val_macroF1=0.083
+23:29:00     ep52 loss=0.0052 val_macroF1=0.083
+23:29:01     ep53 loss=0.0049 val_macroF1=0.098
+23:29:01     ep54 loss=0.0042 val_macroF1=0.091
+23:29:02     ep55 loss=0.0042 val_macroF1=0.072
+23:29:03     ep56 loss=0.0047 val_macroF1=0.072
+23:29:03     ep57 loss=0.0039 val_macroF1=0.060
+23:29:04     ep58 loss=0.0039 val_macroF1=0.073
+23:29:05     ep59 loss=0.0034 val_macroF1=0.080
+23:29:05     ep60 loss=0.0032 val_macroF1=0.079
+23:29:06     ep61 loss=0.0027 val_macroF1=0.085
+23:29:07     ep62 loss=0.0033 val_macroF1=0.089
+23:29:07     ep63 loss=0.0034 val_macroF1=0.089
+23:29:08     ep64 loss=0.0031 val_macroF1=0.085
+23:29:08     ep65 loss=0.0035 val_macroF1=0.099
+23:29:09     ep66 loss=0.0043 val_macroF1=0.106
+23:29:10     ep67 loss=0.0027 val_macroF1=0.096
+23:29:10     ep68 loss=0.0026 val_macroF1=0.093
+23:29:11     ep69 loss=0.0025 val_macroF1=0.103
+23:29:12     ep70 loss=0.0021 val_macroF1=0.091
+23:29:12     ep71 loss=0.0022 val_macroF1=0.104
+23:29:13     ep72 loss=0.0028 val_macroF1=0.097
+23:29:14     ep73 loss=0.0030 val_macroF1=0.105
+23:29:14     ep74 loss=0.0025 val_macroF1=0.105
+23:29:15     ep75 loss=0.0026 val_macroF1=0.109
+23:29:15     ep76 loss=0.0020 val_macroF1=0.109
+23:29:16     ep77 loss=0.0025 val_macroF1=0.105
+23:29:17     ep78 loss=0.0019 val_macroF1=0.105
+23:29:17     ep79 loss=0.0020 val_macroF1=0.105
+23:29:18     ep80 loss=0.0018 val_macroF1=0.109
+23:29:19     ep81 loss=0.0015 val_macroF1=0.098
+23:29:19     ep82 loss=0.0023 val_macroF1=0.105
+23:29:20     ep83 loss=0.0019 val_macroF1=0.104
+23:29:21     ep84 loss=0.0018 val_macroF1=0.105
+23:29:21     ep85 loss=0.0018 val_macroF1=0.105
+23:29:22     ep86 loss=0.0019 val_macroF1=0.118
+23:29:22     ep87 loss=0.0019 val_macroF1=0.105
+23:29:23     ep88 loss=0.0019 val_macroF1=0.105
+23:29:24     ep89 loss=0.0016 val_macroF1=0.105
+23:29:24     ep90 loss=0.0013 val_macroF1=0.105
+23:29:25     ep91 loss=0.0011 val_macroF1=0.105
+23:29:26     ep92 loss=0.0015 val_macroF1=0.105
+23:29:26     ep93 loss=0.0014 val_macroF1=0.105
+23:29:27     ep94 loss=0.0014 val_macroF1=0.105
+23:29:28     ep95 loss=0.0013 val_macroF1=0.105
+23:29:28     ep96 loss=0.0015 val_macroF1=0.105
+23:29:29     ep97 loss=0.0010 val_macroF1=0.105
+23:29:30     ep98 loss=0.0013 val_macroF1=0.105
+23:29:30     ep99 loss=0.0021 val_macroF1=0.105
+23:29:31     ep100 loss=0.0022 val_macroF1=0.105
+23:29:31 [caml2_es] seed 42 fold 1 done in 1.1 min, best epoch 86
+23:29:31 [caml2_es] seed 42 fold 2: fit=468 inner-val=51 held-out=130
+23:29:32     ep 1 loss=0.6041 val_macroF1=0.001
+23:29:32     ep 2 loss=0.2935 val_macroF1=0.000
+23:29:33     ep 3 loss=0.2544 val_macroF1=0.000
+23:29:34     ep 4 loss=0.2524 val_macroF1=0.000
+23:29:34     ep 5 loss=0.2478 val_macroF1=0.000
+23:29:35     ep 6 loss=0.2392 val_macroF1=0.003
+23:29:36     ep 7 loss=0.2216 val_macroF1=0.031
+23:29:36     ep 8 loss=0.1958 val_macroF1=0.063
+23:29:37     ep 9 loss=0.1673 val_macroF1=0.138
+23:29:37     ep10 loss=0.1447 val_macroF1=0.097
+23:29:38     ep11 loss=0.1241 val_macroF1=0.119
+23:29:39     ep12 loss=0.1105 val_macroF1=0.132
+23:29:39     ep13 loss=0.0980 val_macroF1=0.122
+23:29:40     ep14 loss=0.0870 val_macroF1=0.163
+23:29:41     ep15 loss=0.0771 val_macroF1=0.146
+23:29:41     ep16 loss=0.0697 val_macroF1=0.172
+23:29:42     ep17 loss=0.0621 val_macroF1=0.136
+23:29:43     ep18 loss=0.0546 val_macroF1=0.145
+23:29:43     ep19 loss=0.0484 val_macroF1=0.148
+23:29:44     ep20 loss=0.0435 val_macroF1=0.132
+23:29:45     ep21 loss=0.0384 val_macroF1=0.134
+23:29:45     ep22 loss=0.0353 val_macroF1=0.168
+23:29:46     ep23 loss=0.0324 val_macroF1=0.163
+23:29:46     ep24 loss=0.0293 val_macroF1=0.171
+23:29:47     ep25 loss=0.0268 val_macroF1=0.143
+23:29:48     ep26 loss=0.0238 val_macroF1=0.154
+23:29:48     ep27 loss=0.0218 val_macroF1=0.147
+23:29:49     ep28 loss=0.0209 val_macroF1=0.135
+23:29:50     ep29 loss=0.0188 val_macroF1=0.152
+23:29:50     ep30 loss=0.0177 val_macroF1=0.172
+23:29:51     ep31 loss=0.0165 val_macroF1=0.165
+23:29:52     ep32 loss=0.0144 val_macroF1=0.153
+23:29:52     ep33 loss=0.0146 val_macroF1=0.157
+23:29:53     ep34 loss=0.0131 val_macroF1=0.161
+23:29:54     ep35 loss=0.0119 val_macroF1=0.147
+23:29:54     ep36 loss=0.0114 val_macroF1=0.166
+23:29:55     ep37 loss=0.0095 val_macroF1=0.142
+23:29:55     ep38 loss=0.0092 val_macroF1=0.138
+23:29:56     ep39 loss=0.0087 val_macroF1=0.133
+23:29:57     ep40 loss=0.0081 val_macroF1=0.163
+23:29:57     ep41 loss=0.0076 val_macroF1=0.161
+23:29:58     ep42 loss=0.0070 val_macroF1=0.166
+23:29:59     ep43 loss=0.0069 val_macroF1=0.166
+23:29:59     ep44 loss=0.0060 val_macroF1=0.173
+23:30:00     ep45 loss=0.0059 val_macroF1=0.161
+23:30:01     ep46 loss=0.0061 val_macroF1=0.166
+23:30:01     ep47 loss=0.0056 val_macroF1=0.168
+23:30:02     ep48 loss=0.0054 val_macroF1=0.157
+23:30:02     ep49 loss=0.0051 val_macroF1=0.166
+23:30:03     ep50 loss=0.0049 val_macroF1=0.157
+23:30:04     ep51 loss=0.0044 val_macroF1=0.145
+23:30:04     ep52 loss=0.0037 val_macroF1=0.146
+23:30:05     ep53 loss=0.0040 val_macroF1=0.157
+23:30:06     ep54 loss=0.0044 val_macroF1=0.160
+23:30:06     ep55 loss=0.0041 val_macroF1=0.158
+23:30:07     ep56 loss=0.0032 val_macroF1=0.164
+23:30:08     ep57 loss=0.0037 val_macroF1=0.154
+23:30:08     ep58 loss=0.0032 val_macroF1=0.150
+23:30:09     ep59 loss=0.0029 val_macroF1=0.182
+23:30:10     ep60 loss=0.0035 val_macroF1=0.174
+23:30:10     ep61 loss=0.0033 val_macroF1=0.170
+23:30:11     ep62 loss=0.0039 val_macroF1=0.167
+23:30:11     ep63 loss=0.0032 val_macroF1=0.166
+23:30:12     ep64 loss=0.0033 val_macroF1=0.181
+23:30:13     ep65 loss=0.0030 val_macroF1=0.180
+23:30:13     ep66 loss=0.0025 val_macroF1=0.172
+23:30:14     ep67 loss=0.0025 val_macroF1=0.170
+23:30:15     ep68 loss=0.0022 val_macroF1=0.170
+23:30:15     ep69 loss=0.0021 val_macroF1=0.170
+23:30:16     ep70 loss=0.0020 val_macroF1=0.156
+23:30:17     ep71 loss=0.0024 val_macroF1=0.161
+23:30:17     ep72 loss=0.0018 val_macroF1=0.164
+23:30:18     ep73 loss=0.0017 val_macroF1=0.156
+23:30:19     ep74 loss=0.0021 val_macroF1=0.158
+23:30:19     ep75 loss=0.0014 val_macroF1=0.172
+23:30:20     ep76 loss=0.0015 val_macroF1=0.158
+23:30:20     ep77 loss=0.0011 val_macroF1=0.158
+23:30:21     ep78 loss=0.0013 val_macroF1=0.158
+23:30:22     ep79 loss=0.0018 val_macroF1=0.166
+23:30:22     ep80 loss=0.0020 val_macroF1=0.152
+23:30:23     ep81 loss=0.0012 val_macroF1=0.152
+23:30:24     ep82 loss=0.0014 val_macroF1=0.150
+23:30:24     ep83 loss=0.0019 val_macroF1=0.158
+23:30:25     ep84 loss=0.0015 val_macroF1=0.150
+23:30:25     ep85 loss=0.0011 val_macroF1=0.150
+23:30:26     ep86 loss=0.0015 val_macroF1=0.152
+23:30:27     ep87 loss=0.0013 val_macroF1=0.152
+23:30:27     ep88 loss=0.0012 val_macroF1=0.152
+23:30:28     ep89 loss=0.0013 val_macroF1=0.151
+23:30:29     ep90 loss=0.0009 val_macroF1=0.152
+23:30:29     ep91 loss=0.0010 val_macroF1=0.152
+23:30:30     ep92 loss=0.0010 val_macroF1=0.152
+23:30:31     ep93 loss=0.0014 val_macroF1=0.152
+23:30:31     ep94 loss=0.0007 val_macroF1=0.152
+23:30:32     ep95 loss=0.0008 val_macroF1=0.152
+23:30:33     ep96 loss=0.0007 val_macroF1=0.152
+23:30:33     ep97 loss=0.0014 val_macroF1=0.152
+23:30:34     ep98 loss=0.0008 val_macroF1=0.152
+23:30:35     ep99 loss=0.0010 val_macroF1=0.152
+23:30:35     ep100 loss=0.0011 val_macroF1=0.152
+23:30:35 [caml2_es] seed 42 fold 2 done in 1.1 min, best epoch 59
+23:30:35 [caml2_es] seed 42 fold 3: fit=468 inner-val=51 held-out=130
+23:30:36     ep 1 loss=0.5852 val_macroF1=0.003
+23:30:37     ep 2 loss=0.2833 val_macroF1=0.000
+23:30:37     ep 3 loss=0.2460 val_macroF1=0.000
+23:30:38     ep 4 loss=0.2440 val_macroF1=0.000
+23:30:39     ep 5 loss=0.2404 val_macroF1=0.000
+23:30:39     ep 6 loss=0.2320 val_macroF1=0.000
+23:30:40     ep 7 loss=0.2165 val_macroF1=0.008
+23:30:40     ep 8 loss=0.1969 val_macroF1=0.009
+23:30:41     ep 9 loss=0.1772 val_macroF1=0.019
+23:30:42     ep10 loss=0.1602 val_macroF1=0.020
+23:30:42     ep11 loss=0.1425 val_macroF1=0.038
+23:30:43     ep12 loss=0.1253 val_macroF1=0.049
+23:30:44     ep13 loss=0.1106 val_macroF1=0.057
+23:30:44     ep14 loss=0.0994 val_macroF1=0.050
+23:30:45     ep15 loss=0.0878 val_macroF1=0.051
+23:30:46     ep16 loss=0.0799 val_macroF1=0.070
+23:30:46     ep17 loss=0.0725 val_macroF1=0.069
+23:30:47     ep18 loss=0.0641 val_macroF1=0.065
+23:30:48     ep19 loss=0.0579 val_macroF1=0.068
+23:30:48     ep20 loss=0.0514 val_macroF1=0.069
+23:30:49     ep21 loss=0.0465 val_macroF1=0.071
+23:30:50     ep22 loss=0.0402 val_macroF1=0.074
+23:30:50     ep23 loss=0.0373 val_macroF1=0.057
+23:30:51     ep24 loss=0.0334 val_macroF1=0.066
+23:30:52     ep25 loss=0.0308 val_macroF1=0.063
+23:30:52     ep26 loss=0.0284 val_macroF1=0.063
+23:30:53     ep27 loss=0.0257 val_macroF1=0.061
+23:30:53     ep28 loss=0.0239 val_macroF1=0.070
+23:30:54     ep29 loss=0.0211 val_macroF1=0.062
+23:30:55     ep30 loss=0.0202 val_macroF1=0.073
+23:30:55     ep31 loss=0.0194 val_macroF1=0.071
+23:30:56     ep32 loss=0.0177 val_macroF1=0.082
+23:30:57     ep33 loss=0.0184 val_macroF1=0.070
+23:30:57     ep34 loss=0.0177 val_macroF1=0.062
+23:30:58     ep35 loss=0.0152 val_macroF1=0.061
+23:30:59     ep36 loss=0.0152 val_macroF1=0.066
+23:30:59     ep37 loss=0.0140 val_macroF1=0.051
+23:31:00     ep38 loss=0.0118 val_macroF1=0.058
+23:31:00     ep39 loss=0.0121 val_macroF1=0.072
+23:31:01     ep40 loss=0.0121 val_macroF1=0.075
+23:31:02     ep41 loss=0.0114 val_macroF1=0.049
+23:31:02     ep42 loss=0.0106 val_macroF1=0.071
+23:31:03     ep43 loss=0.0100 val_macroF1=0.070
+23:31:04     ep44 loss=0.0085 val_macroF1=0.062
+23:31:04     ep45 loss=0.0074 val_macroF1=0.053
+23:31:05     ep46 loss=0.0071 val_macroF1=0.059
+23:31:06     ep47 loss=0.0069 val_macroF1=0.067
+23:31:06     ep48 loss=0.0070 val_macroF1=0.061
+23:31:07     ep49 loss=0.0060 val_macroF1=0.061
+23:31:08     ep50 loss=0.0054 val_macroF1=0.060
+23:31:08     ep51 loss=0.0045 val_macroF1=0.059
+23:31:09     ep52 loss=0.0042 val_macroF1=0.058
+23:31:09     ep53 loss=0.0040 val_macroF1=0.062
+23:31:10     ep54 loss=0.0047 val_macroF1=0.059
+23:31:11     ep55 loss=0.0038 val_macroF1=0.066
+23:31:11     ep56 loss=0.0032 val_macroF1=0.060
+23:31:12     ep57 loss=0.0030 val_macroF1=0.058
+23:31:13     ep58 loss=0.0030 val_macroF1=0.057
+23:31:13     ep59 loss=0.0030 val_macroF1=0.063
+23:31:14     ep60 loss=0.0028 val_macroF1=0.059
+23:31:15     ep61 loss=0.0027 val_macroF1=0.059
+23:31:15     ep62 loss=0.0031 val_macroF1=0.065
+23:31:16     ep63 loss=0.0023 val_macroF1=0.065
+23:31:16     ep64 loss=0.0029 val_macroF1=0.060
+23:31:17     ep65 loss=0.0029 val_macroF1=0.059
+23:31:18     ep66 loss=0.0025 val_macroF1=0.056
+23:31:18     ep67 loss=0.0025 val_macroF1=0.055
+23:31:19     ep68 loss=0.0027 val_macroF1=0.055
+23:31:20     ep69 loss=0.0025 val_macroF1=0.056
+23:31:20     ep70 loss=0.0024 val_macroF1=0.057
+23:31:21     ep71 loss=0.0025 val_macroF1=0.057
+23:31:22     ep72 loss=0.0020 val_macroF1=0.057
+23:31:22     ep73 loss=0.0017 val_macroF1=0.058
+23:31:23     ep74 loss=0.0020 val_macroF1=0.057
+23:31:23     ep75 loss=0.0021 val_macroF1=0.059
+23:31:24     ep76 loss=0.0016 val_macroF1=0.059
+23:31:25     ep77 loss=0.0021 val_macroF1=0.057
+23:31:25     ep78 loss=0.0016 val_macroF1=0.057
+23:31:26     ep79 loss=0.0018 val_macroF1=0.057
+23:31:27     ep80 loss=0.0013 val_macroF1=0.061
+23:31:27     ep81 loss=0.0016 val_macroF1=0.057
+23:31:28     ep82 loss=0.0015 val_macroF1=0.057
+23:31:29     ep83 loss=0.0011 val_macroF1=0.057
+23:31:29     ep84 loss=0.0012 val_macroF1=0.057
+23:31:30     ep85 loss=0.0013 val_macroF1=0.057
+23:31:30     ep86 loss=0.0015 val_macroF1=0.057
+23:31:31     ep87 loss=0.0016 val_macroF1=0.057
+23:31:32     ep88 loss=0.0012 val_macroF1=0.057
+23:31:32     ep89 loss=0.0012 val_macroF1=0.062
+23:31:33     ep90 loss=0.0011 val_macroF1=0.062
+23:31:34     ep91 loss=0.0016 val_macroF1=0.062
+23:31:34     ep92 loss=0.0013 val_macroF1=0.057
+23:31:35     ep93 loss=0.0012 val_macroF1=0.057
+23:31:36     ep94 loss=0.0014 val_macroF1=0.057
+23:31:36     ep95 loss=0.0015 val_macroF1=0.057
+23:31:37     ep96 loss=0.0013 val_macroF1=0.057
+23:31:38     ep97 loss=0.0013 val_macroF1=0.057
+23:31:38     ep98 loss=0.0008 val_macroF1=0.057
+23:31:39     ep99 loss=0.0008 val_macroF1=0.057
+23:31:39     ep100 loss=0.0014 val_macroF1=0.057
+23:31:39 [caml2_es] seed 42 fold 3 done in 1.1 min, best epoch 32
+23:31:39 [caml2_es] seed 42 fold 4: fit=468 inner-val=52 held-out=129
+23:31:40     ep 1 loss=0.5924 val_macroF1=0.002
+23:31:41     ep 2 loss=0.2858 val_macroF1=0.000
+23:31:42     ep 3 loss=0.2477 val_macroF1=0.000
+23:31:42     ep 4 loss=0.2456 val_macroF1=0.000
+23:31:43     ep 5 loss=0.2412 val_macroF1=0.003
+23:31:44     ep 6 loss=0.2332 val_macroF1=0.007
+23:31:44     ep 7 loss=0.2192 val_macroF1=0.003
+23:31:45     ep 8 loss=0.2002 val_macroF1=0.020
+23:31:45     ep 9 loss=0.1796 val_macroF1=0.046
+23:31:46     ep10 loss=0.1585 val_macroF1=0.067
+23:31:47     ep11 loss=0.1389 val_macroF1=0.090
+23:31:47     ep12 loss=0.1216 val_macroF1=0.074
+23:31:48     ep13 loss=0.1037 val_macroF1=0.099
+23:31:49     ep14 loss=0.0869 val_macroF1=0.091
+23:31:49     ep15 loss=0.0734 val_macroF1=0.073
+23:31:50     ep16 loss=0.0636 val_macroF1=0.112
+23:31:51     ep17 loss=0.0548 val_macroF1=0.086
+23:31:51     ep18 loss=0.0480 val_macroF1=0.103
+23:31:52     ep19 loss=0.0423 val_macroF1=0.107
+23:31:53     ep20 loss=0.0383 val_macroF1=0.108
+23:31:53     ep21 loss=0.0368 val_macroF1=0.098
+23:31:54     ep22 loss=0.0344 val_macroF1=0.094
+23:31:55     ep23 loss=0.0313 val_macroF1=0.100
+23:31:55     ep24 loss=0.0294 val_macroF1=0.111
+23:31:56     ep25 loss=0.0279 val_macroF1=0.103
+23:31:56     ep26 loss=0.0269 val_macroF1=0.103
+23:31:57     ep27 loss=0.0235 val_macroF1=0.096
+23:31:58     ep28 loss=0.0217 val_macroF1=0.093
+23:31:58     ep29 loss=0.0194 val_macroF1=0.091
+23:31:59     ep30 loss=0.0179 val_macroF1=0.087
+23:32:00     ep31 loss=0.0166 val_macroF1=0.092
+23:32:00     ep32 loss=0.0155 val_macroF1=0.092
+23:32:01     ep33 loss=0.0145 val_macroF1=0.088
+23:32:02     ep34 loss=0.0129 val_macroF1=0.108
+23:32:02     ep35 loss=0.0134 val_macroF1=0.105
+23:32:03     ep36 loss=0.0117 val_macroF1=0.093
+23:32:04     ep37 loss=0.0109 val_macroF1=0.094
+23:32:04     ep38 loss=0.0100 val_macroF1=0.085
+23:32:05     ep39 loss=0.0101 val_macroF1=0.076
+23:32:05     ep40 loss=0.0094 val_macroF1=0.082
+23:32:06     ep41 loss=0.0084 val_macroF1=0.087
+23:32:07     ep42 loss=0.0071 val_macroF1=0.090
+23:32:07     ep43 loss=0.0076 val_macroF1=0.094
+23:32:08     ep44 loss=0.0070 val_macroF1=0.093
+23:32:09     ep45 loss=0.0066 val_macroF1=0.089
+23:32:09     ep46 loss=0.0063 val_macroF1=0.102
+23:32:10     ep47 loss=0.0049 val_macroF1=0.111
+23:32:11     ep48 loss=0.0047 val_macroF1=0.092
+23:32:11     ep49 loss=0.0044 val_macroF1=0.097
+23:32:12     ep50 loss=0.0037 val_macroF1=0.094
+23:32:12     ep51 loss=0.0039 val_macroF1=0.101
+23:32:13     ep52 loss=0.0035 val_macroF1=0.099
+23:32:14     ep53 loss=0.0037 val_macroF1=0.100
+23:32:14     ep54 loss=0.0029 val_macroF1=0.107
+23:32:15     ep55 loss=0.0031 val_macroF1=0.099
+23:32:16     ep56 loss=0.0030 val_macroF1=0.100
+23:32:16     ep57 loss=0.0031 val_macroF1=0.113
+23:32:17     ep58 loss=0.0022 val_macroF1=0.107
+23:32:18     ep59 loss=0.0029 val_macroF1=0.110
+23:32:18     ep60 loss=0.0029 val_macroF1=0.096
+23:32:19     ep61 loss=0.0026 val_macroF1=0.099
+23:32:19     ep62 loss=0.0025 val_macroF1=0.100
+23:32:20     ep63 loss=0.0025 val_macroF1=0.099
+23:32:21     ep64 loss=0.0024 val_macroF1=0.097
+23:32:21     ep65 loss=0.0025 val_macroF1=0.097
+23:32:22     ep66 loss=0.0018 val_macroF1=0.106
+23:32:23     ep67 loss=0.0019 val_macroF1=0.093
+23:32:23     ep68 loss=0.0018 val_macroF1=0.100
+23:32:24     ep69 loss=0.0021 val_macroF1=0.103
+23:32:25     ep70 loss=0.0018 val_macroF1=0.100
+23:32:25     ep71 loss=0.0018 val_macroF1=0.098
+23:32:26     ep72 loss=0.0015 val_macroF1=0.099
+23:32:27     ep73 loss=0.0016 val_macroF1=0.111
+23:32:27     ep74 loss=0.0017 val_macroF1=0.096
+23:32:28     ep75 loss=0.0014 val_macroF1=0.103
+23:32:28     ep76 loss=0.0016 val_macroF1=0.103
+23:32:29     ep77 loss=0.0012 val_macroF1=0.103
+23:32:30     ep78 loss=0.0017 val_macroF1=0.096
+23:32:30     ep79 loss=0.0015 val_macroF1=0.096
+23:32:31     ep80 loss=0.0014 val_macroF1=0.096
+23:32:32     ep81 loss=0.0023 val_macroF1=0.112
+23:32:32     ep82 loss=0.0012 val_macroF1=0.119
+23:32:33     ep83 loss=0.0010 val_macroF1=0.112
+23:32:34     ep84 loss=0.0014 val_macroF1=0.106
+23:32:34     ep85 loss=0.0013 val_macroF1=0.104
+23:32:35     ep86 loss=0.0010 val_macroF1=0.107
+23:32:36     ep87 loss=0.0016 val_macroF1=0.107
+23:32:36     ep88 loss=0.0014 val_macroF1=0.106
+23:32:37     ep89 loss=0.0013 val_macroF1=0.107
+23:32:37     ep90 loss=0.0009 val_macroF1=0.106
+23:32:38     ep91 loss=0.0008 val_macroF1=0.106
+23:32:39     ep92 loss=0.0011 val_macroF1=0.106
+23:32:39     ep93 loss=0.0010 val_macroF1=0.107
+23:32:40     ep94 loss=0.0009 val_macroF1=0.106
+23:32:41     ep95 loss=0.0010 val_macroF1=0.106
+23:32:41     ep96 loss=0.0008 val_macroF1=0.106
+23:32:42     ep97 loss=0.0008 val_macroF1=0.106
+23:32:43     ep98 loss=0.0008 val_macroF1=0.106
+23:32:43     ep99 loss=0.0008 val_macroF1=0.106
+23:32:44     ep100 loss=0.0007 val_macroF1=0.106
+23:32:44 [caml2_es] seed 42 fold 4 done in 1.1 min, best epoch 82
+23:32:44 [caml2_en] seed 100 fold 0: fit=468 inner-val=51 held-out=130
+23:32:45     ep 1 loss=0.6139 val_macroF1=0.003
+23:32:45     ep 2 loss=0.3026 val_macroF1=0.000
+23:32:46     ep 3 loss=0.2527 val_macroF1=0.000
+23:32:46     ep 4 loss=0.2504 val_macroF1=0.000
+23:32:47     ep 5 loss=0.2468 val_macroF1=0.000
+23:32:47     ep 6 loss=0.2384 val_macroF1=0.009
+23:32:48     ep 7 loss=0.2198 val_macroF1=0.057
+23:32:48     ep 8 loss=0.1935 val_macroF1=0.095
+23:32:49     ep 9 loss=0.1676 val_macroF1=0.127
+23:32:50     ep10 loss=0.1464 val_macroF1=0.173
+23:32:50     ep11 loss=0.1264 val_macroF1=0.170
+23:32:51     ep12 loss=0.1104 val_macroF1=0.150
+23:32:51     ep13 loss=0.0975 val_macroF1=0.203
+23:32:52     ep14 loss=0.0868 val_macroF1=0.187
+23:32:52     ep15 loss=0.0765 val_macroF1=0.174
+23:32:53     ep16 loss=0.0686 val_macroF1=0.170
+23:32:53     ep17 loss=0.0609 val_macroF1=0.176
+23:32:54     ep18 loss=0.0557 val_macroF1=0.219
+23:32:54     ep19 loss=0.0507 val_macroF1=0.177
+23:32:55     ep20 loss=0.0460 val_macroF1=0.179
+23:32:55     ep21 loss=0.0406 val_macroF1=0.200
+23:32:56     ep22 loss=0.0391 val_macroF1=0.191
+23:32:57     ep23 loss=0.0333 val_macroF1=0.202
+23:32:57     ep24 loss=0.0300 val_macroF1=0.193
+23:32:58     ep25 loss=0.0280 val_macroF1=0.185
+23:32:58     ep26 loss=0.0272 val_macroF1=0.196
+23:32:59     ep27 loss=0.0240 val_macroF1=0.195
+23:32:59     ep28 loss=0.0214 val_macroF1=0.186
+23:33:00     ep29 loss=0.0188 val_macroF1=0.170
+23:33:00     ep30 loss=0.0180 val_macroF1=0.191
+23:33:01     ep31 loss=0.0174 val_macroF1=0.160
+23:33:01     ep32 loss=0.0153 val_macroF1=0.170
+23:33:02     ep33 loss=0.0129 val_macroF1=0.161
+23:33:03     ep34 loss=0.0123 val_macroF1=0.183
+23:33:03     ep35 loss=0.0114 val_macroF1=0.185
+23:33:04     ep36 loss=0.0103 val_macroF1=0.176
+23:33:04     ep37 loss=0.0090 val_macroF1=0.184
+23:33:05     ep38 loss=0.0090 val_macroF1=0.182
+23:33:05     ep39 loss=0.0084 val_macroF1=0.196
+23:33:06     ep40 loss=0.0076 val_macroF1=0.191
+23:33:06     ep41 loss=0.0078 val_macroF1=0.187
+23:33:07     ep42 loss=0.0072 val_macroF1=0.183
+23:33:07     ep43 loss=0.0064 val_macroF1=0.186
+23:33:08     ep44 loss=0.0067 val_macroF1=0.192
+23:33:08     ep45 loss=0.0061 val_macroF1=0.165
+23:33:09     ep46 loss=0.0053 val_macroF1=0.164
+23:33:10     ep47 loss=0.0048 val_macroF1=0.165
+23:33:10     ep48 loss=0.0046 val_macroF1=0.188
+23:33:11     ep49 loss=0.0050 val_macroF1=0.187
+23:33:11     ep50 loss=0.0041 val_macroF1=0.175
+23:33:12     ep51 loss=0.0041 val_macroF1=0.178
+23:33:12     ep52 loss=0.0035 val_macroF1=0.173
+23:33:13     ep53 loss=0.0040 val_macroF1=0.186
+23:33:13     ep54 loss=0.0040 val_macroF1=0.188
+23:33:14     ep55 loss=0.0034 val_macroF1=0.183
+23:33:14     ep56 loss=0.0031 val_macroF1=0.181
+23:33:15     ep57 loss=0.0033 val_macroF1=0.181
+23:33:15     ep58 loss=0.0032 val_macroF1=0.187
+23:33:16     ep59 loss=0.0036 val_macroF1=0.176
+23:33:17     ep60 loss=0.0027 val_macroF1=0.161
+23:33:17     ep61 loss=0.0023 val_macroF1=0.183
+23:33:18     ep62 loss=0.0027 val_macroF1=0.176
+23:33:18     ep63 loss=0.0029 val_macroF1=0.166
+23:33:19     ep64 loss=0.0030 val_macroF1=0.181
+23:33:19     ep65 loss=0.0024 val_macroF1=0.171
+23:33:20     ep66 loss=0.0026 val_macroF1=0.169
+23:33:20     ep67 loss=0.0019 val_macroF1=0.157
+23:33:21     ep68 loss=0.0026 val_macroF1=0.175
+23:33:21     ep69 loss=0.0025 val_macroF1=0.193
+23:33:22     ep70 loss=0.0026 val_macroF1=0.181
+23:33:22     ep71 loss=0.0020 val_macroF1=0.183
+23:33:23     ep72 loss=0.0017 val_macroF1=0.169
+23:33:23     ep73 loss=0.0023 val_macroF1=0.169
+23:33:24     ep74 loss=0.0021 val_macroF1=0.166
+23:33:25     ep75 loss=0.0019 val_macroF1=0.168
+23:33:25     ep76 loss=0.0018 val_macroF1=0.179
+23:33:26     ep77 loss=0.0013 val_macroF1=0.168
+23:33:26     ep78 loss=0.0014 val_macroF1=0.161
+23:33:27     ep79 loss=0.0017 val_macroF1=0.159
+23:33:27     ep80 loss=0.0019 val_macroF1=0.175
+23:33:28     ep81 loss=0.0013 val_macroF1=0.169
+23:33:28     ep82 loss=0.0014 val_macroF1=0.159
+23:33:29     ep83 loss=0.0015 val_macroF1=0.159
+23:33:29     ep84 loss=0.0014 val_macroF1=0.177
+23:33:30     ep85 loss=0.0010 val_macroF1=0.177
+23:33:30     ep86 loss=0.0013 val_macroF1=0.167
+23:33:31     ep87 loss=0.0018 val_macroF1=0.177
+23:33:31     ep88 loss=0.0015 val_macroF1=0.177
+23:33:32     ep89 loss=0.0017 val_macroF1=0.177
+23:33:32     ep90 loss=0.0011 val_macroF1=0.169
+23:33:33     ep91 loss=0.0016 val_macroF1=0.186
+23:33:34     ep92 loss=0.0012 val_macroF1=0.186
+23:33:34     ep93 loss=0.0015 val_macroF1=0.183
+23:33:35     ep94 loss=0.0008 val_macroF1=0.183
+23:33:35     ep95 loss=0.0011 val_macroF1=0.183
+23:33:36     ep96 loss=0.0011 val_macroF1=0.183
+23:33:36     ep97 loss=0.0011 val_macroF1=0.177
+23:33:37     ep98 loss=0.0012 val_macroF1=0.169
+23:33:37     ep99 loss=0.0016 val_macroF1=0.175
+23:33:38     ep100 loss=0.0009 val_macroF1=0.175
+23:33:38 [caml2_en] seed 100 fold 0 done in 0.9 min, best epoch 18
+23:33:38 [caml2_en] seed 100 fold 1: fit=468 inner-val=51 held-out=130
+23:33:39     ep 1 loss=0.5870 val_macroF1=0.000
+23:33:39     ep 2 loss=0.2836 val_macroF1=0.000
+23:33:40     ep 3 loss=0.2522 val_macroF1=0.000
+23:33:40     ep 4 loss=0.2506 val_macroF1=0.000
+23:33:41     ep 5 loss=0.2461 val_macroF1=0.000
+23:33:41     ep 6 loss=0.2379 val_macroF1=0.023
+23:33:42     ep 7 loss=0.2199 val_macroF1=0.055
+23:33:42     ep 8 loss=0.2037 val_macroF1=0.070
+23:33:43     ep 9 loss=0.1843 val_macroF1=0.114
+23:33:44     ep10 loss=0.1642 val_macroF1=0.113
+23:33:44     ep11 loss=0.1463 val_macroF1=0.129
+23:33:45     ep12 loss=0.1303 val_macroF1=0.115
+23:33:45     ep13 loss=0.1142 val_macroF1=0.128
+23:33:46     ep14 loss=0.1026 val_macroF1=0.129
+23:33:46     ep15 loss=0.0908 val_macroF1=0.154
+23:33:47     ep16 loss=0.0807 val_macroF1=0.159
+23:33:47     ep17 loss=0.0741 val_macroF1=0.177
+23:33:48     ep18 loss=0.0651 val_macroF1=0.174
+23:33:48     ep19 loss=0.0598 val_macroF1=0.135
+23:33:49     ep20 loss=0.0537 val_macroF1=0.147
+23:33:49     ep21 loss=0.0481 val_macroF1=0.162
+23:33:50     ep22 loss=0.0444 val_macroF1=0.188
+23:33:51     ep23 loss=0.0392 val_macroF1=0.134
+23:33:51     ep24 loss=0.0372 val_macroF1=0.186
+23:33:52     ep25 loss=0.0336 val_macroF1=0.132
+23:33:52     ep26 loss=0.0328 val_macroF1=0.143
+23:33:53     ep27 loss=0.0307 val_macroF1=0.151
+23:33:53     ep28 loss=0.0285 val_macroF1=0.159
+23:33:54     ep29 loss=0.0263 val_macroF1=0.174
+23:33:54     ep30 loss=0.0250 val_macroF1=0.161
+23:33:55     ep31 loss=0.0228 val_macroF1=0.178
+23:33:55     ep32 loss=0.0206 val_macroF1=0.158
+23:33:56     ep33 loss=0.0180 val_macroF1=0.173
+23:33:56     ep34 loss=0.0160 val_macroF1=0.184
+23:33:57     ep35 loss=0.0145 val_macroF1=0.171
+23:33:57     ep36 loss=0.0146 val_macroF1=0.188
+23:33:58     ep37 loss=0.0116 val_macroF1=0.174
+23:33:59     ep38 loss=0.0109 val_macroF1=0.176
+23:33:59     ep39 loss=0.0099 val_macroF1=0.183
+23:34:00     ep40 loss=0.0095 val_macroF1=0.173
+23:34:00     ep41 loss=0.0080 val_macroF1=0.164
+23:34:01     ep42 loss=0.0077 val_macroF1=0.180
+23:34:01     ep43 loss=0.0073 val_macroF1=0.173
+23:34:02     ep44 loss=0.0069 val_macroF1=0.178
+23:34:02     ep45 loss=0.0068 val_macroF1=0.176
+23:34:03     ep46 loss=0.0069 val_macroF1=0.166
+23:34:04     ep47 loss=0.0046 val_macroF1=0.178
+23:34:04     ep48 loss=0.0050 val_macroF1=0.174
+23:34:05     ep49 loss=0.0049 val_macroF1=0.186
+23:34:05     ep50 loss=0.0046 val_macroF1=0.177
+23:34:06     ep51 loss=0.0042 val_macroF1=0.170
+23:34:06     ep52 loss=0.0053 val_macroF1=0.180
+23:34:07     ep53 loss=0.0043 val_macroF1=0.185
+23:34:07     ep54 loss=0.0039 val_macroF1=0.166
+23:34:08     ep55 loss=0.0044 val_macroF1=0.171
+23:34:08     ep56 loss=0.0029 val_macroF1=0.166
+23:34:09     ep57 loss=0.0052 val_macroF1=0.163
+23:34:09     ep58 loss=0.0034 val_macroF1=0.182
+23:34:10     ep59 loss=0.0032 val_macroF1=0.180
+23:34:10     ep60 loss=0.0028 val_macroF1=0.180
+23:34:11     ep61 loss=0.0024 val_macroF1=0.170
+23:34:12     ep62 loss=0.0030 val_macroF1=0.174
+23:34:12     ep63 loss=0.0027 val_macroF1=0.180
+23:34:13     ep64 loss=0.0031 val_macroF1=0.180
+23:34:13     ep65 loss=0.0027 val_macroF1=0.178
+23:34:14     ep66 loss=0.0028 val_macroF1=0.186
+23:34:14     ep67 loss=0.0018 val_macroF1=0.202
+23:34:15     ep68 loss=0.0025 val_macroF1=0.190
+23:34:15     ep69 loss=0.0020 val_macroF1=0.194
+23:34:16     ep70 loss=0.0027 val_macroF1=0.191
+23:34:16     ep71 loss=0.0021 val_macroF1=0.179
+23:34:17     ep72 loss=0.0026 val_macroF1=0.194
+23:34:17     ep73 loss=0.0018 val_macroF1=0.195
+23:34:18     ep74 loss=0.0020 val_macroF1=0.184
+23:34:19     ep75 loss=0.0026 val_macroF1=0.191
+23:34:19     ep76 loss=0.0019 val_macroF1=0.197
+23:34:20     ep77 loss=0.0019 val_macroF1=0.178
+23:34:20     ep78 loss=0.0018 val_macroF1=0.174
+23:34:21     ep79 loss=0.0015 val_macroF1=0.178
+23:34:21     ep80 loss=0.0019 val_macroF1=0.193
+23:34:22     ep81 loss=0.0013 val_macroF1=0.164
+23:34:22     ep82 loss=0.0015 val_macroF1=0.172
+23:34:23     ep83 loss=0.0017 val_macroF1=0.165
+23:34:23     ep84 loss=0.0016 val_macroF1=0.170
+23:34:24     ep85 loss=0.0012 val_macroF1=0.170
+23:34:24     ep86 loss=0.0016 val_macroF1=0.174
+23:34:25     ep87 loss=0.0016 val_macroF1=0.177
+23:34:26     ep88 loss=0.0013 val_macroF1=0.174
+23:34:26     ep89 loss=0.0013 val_macroF1=0.176
+23:34:27     ep90 loss=0.0015 val_macroF1=0.189
+23:34:27     ep91 loss=0.0015 val_macroF1=0.184
+23:34:28     ep92 loss=0.0012 val_macroF1=0.186
+23:34:28     ep93 loss=0.0015 val_macroF1=0.173
+23:34:29     ep94 loss=0.0012 val_macroF1=0.176
+23:34:29     ep95 loss=0.0012 val_macroF1=0.168
+23:34:30     ep96 loss=0.0013 val_macroF1=0.173
+23:34:30     ep97 loss=0.0012 val_macroF1=0.168
+23:34:31     ep98 loss=0.0012 val_macroF1=0.168
+23:34:31     ep99 loss=0.0010 val_macroF1=0.168
+23:34:32     ep100 loss=0.0011 val_macroF1=0.168
+23:34:32 [caml2_en] seed 100 fold 1 done in 0.9 min, best epoch 67
+23:34:32 [caml2_en] seed 100 fold 2: fit=468 inner-val=51 held-out=130
+23:34:33     ep 1 loss=0.5951 val_macroF1=0.000
+23:34:33     ep 2 loss=0.2925 val_macroF1=0.000
+23:34:34     ep 3 loss=0.2539 val_macroF1=0.000
+23:34:34     ep 4 loss=0.2518 val_macroF1=0.000
+23:34:35     ep 5 loss=0.2478 val_macroF1=0.000
+23:34:35     ep 6 loss=0.2391 val_macroF1=0.007
+23:34:36     ep 7 loss=0.2246 val_macroF1=0.006
+23:34:37     ep 8 loss=0.2053 val_macroF1=0.030
+23:34:37     ep 9 loss=0.1858 val_macroF1=0.024
+23:34:38     ep10 loss=0.1650 val_macroF1=0.029
+23:34:38     ep11 loss=0.1447 val_macroF1=0.069
+23:34:39     ep12 loss=0.1277 val_macroF1=0.071
+23:34:39     ep13 loss=0.1131 val_macroF1=0.098
+23:34:40     ep14 loss=0.1021 val_macroF1=0.106
+23:34:40     ep15 loss=0.0918 val_macroF1=0.095
+23:34:41     ep16 loss=0.0828 val_macroF1=0.117
+23:34:41     ep17 loss=0.0727 val_macroF1=0.117
+23:34:42     ep18 loss=0.0655 val_macroF1=0.125
+23:34:42     ep19 loss=0.0616 val_macroF1=0.120
+23:34:43     ep20 loss=0.0540 val_macroF1=0.126
+23:34:44     ep21 loss=0.0490 val_macroF1=0.130
+23:34:44     ep22 loss=0.0436 val_macroF1=0.130
+23:34:45     ep23 loss=0.0366 val_macroF1=0.130
+23:34:45     ep24 loss=0.0327 val_macroF1=0.110
+23:34:46     ep25 loss=0.0295 val_macroF1=0.117
+23:34:46     ep26 loss=0.0250 val_macroF1=0.152
+23:34:47     ep27 loss=0.0242 val_macroF1=0.121
+23:34:47     ep28 loss=0.0215 val_macroF1=0.149
+23:34:48     ep29 loss=0.0188 val_macroF1=0.130
+23:34:48     ep30 loss=0.0184 val_macroF1=0.103
+23:34:49     ep31 loss=0.0154 val_macroF1=0.120
+23:34:50     ep32 loss=0.0149 val_macroF1=0.119
+23:34:50     ep33 loss=0.0145 val_macroF1=0.118
+23:34:51     ep34 loss=0.0133 val_macroF1=0.132
+23:34:51     ep35 loss=0.0107 val_macroF1=0.148
+23:34:52     ep36 loss=0.0101 val_macroF1=0.150
+23:34:52     ep37 loss=0.0088 val_macroF1=0.145
+23:34:53     ep38 loss=0.0082 val_macroF1=0.134
+23:34:53     ep39 loss=0.0076 val_macroF1=0.134
+23:34:54     ep40 loss=0.0062 val_macroF1=0.122
+23:34:54     ep41 loss=0.0065 val_macroF1=0.134
+23:34:55     ep42 loss=0.0060 val_macroF1=0.131
+23:34:55     ep43 loss=0.0051 val_macroF1=0.119
+23:34:56     ep44 loss=0.0055 val_macroF1=0.119
+23:34:57     ep45 loss=0.0050 val_macroF1=0.127
+23:34:57     ep46 loss=0.0051 val_macroF1=0.127
+23:34:58     ep47 loss=0.0052 val_macroF1=0.123
+23:34:58     ep48 loss=0.0042 val_macroF1=0.128
+23:34:59     ep49 loss=0.0050 val_macroF1=0.125
+23:34:59     ep50 loss=0.0043 val_macroF1=0.141
+23:35:00     ep51 loss=0.0038 val_macroF1=0.118
+23:35:00     ep52 loss=0.0049 val_macroF1=0.131
+23:35:01     ep53 loss=0.0039 val_macroF1=0.137
+23:35:01     ep54 loss=0.0035 val_macroF1=0.124
+23:35:02     ep55 loss=0.0042 val_macroF1=0.119
+23:35:02     ep56 loss=0.0028 val_macroF1=0.141
+23:35:03     ep57 loss=0.0034 val_macroF1=0.138
+23:35:04     ep58 loss=0.0030 val_macroF1=0.132
+23:35:04     ep59 loss=0.0034 val_macroF1=0.140
+23:35:05     ep60 loss=0.0033 val_macroF1=0.127
+23:35:05     ep61 loss=0.0029 val_macroF1=0.130
+23:35:06     ep62 loss=0.0030 val_macroF1=0.136
+23:35:06     ep63 loss=0.0029 val_macroF1=0.135
+23:35:07     ep64 loss=0.0022 val_macroF1=0.132
+23:35:07     ep65 loss=0.0028 val_macroF1=0.121
+23:35:08     ep66 loss=0.0027 val_macroF1=0.131
+23:35:08     ep67 loss=0.0027 val_macroF1=0.113
+23:35:09     ep68 loss=0.0021 val_macroF1=0.099
+23:35:09     ep69 loss=0.0030 val_macroF1=0.097
+23:35:10     ep70 loss=0.0029 val_macroF1=0.125
+23:35:11     ep71 loss=0.0022 val_macroF1=0.119
+23:35:11     ep72 loss=0.0028 val_macroF1=0.117
+23:35:12     ep73 loss=0.0018 val_macroF1=0.121
+23:35:12     ep74 loss=0.0020 val_macroF1=0.122
+23:35:13     ep75 loss=0.0026 val_macroF1=0.106
+23:35:13     ep76 loss=0.0020 val_macroF1=0.101
+23:35:14     ep77 loss=0.0021 val_macroF1=0.125
+23:35:14     ep78 loss=0.0019 val_macroF1=0.107
+23:35:15     ep79 loss=0.0018 val_macroF1=0.116
+23:35:15     ep80 loss=0.0016 val_macroF1=0.113
+23:35:16     ep81 loss=0.0020 val_macroF1=0.109
+23:35:16     ep82 loss=0.0011 val_macroF1=0.122
+23:35:17     ep83 loss=0.0012 val_macroF1=0.113
+23:35:18     ep84 loss=0.0015 val_macroF1=0.105
+23:35:18     ep85 loss=0.0015 val_macroF1=0.115
+23:35:19     ep86 loss=0.0015 val_macroF1=0.126
+23:35:19     ep87 loss=0.0012 val_macroF1=0.107
+23:35:20     ep88 loss=0.0011 val_macroF1=0.117
+23:35:20     ep89 loss=0.0011 val_macroF1=0.117
+23:35:21     ep90 loss=0.0014 val_macroF1=0.117
+23:35:21     ep91 loss=0.0013 val_macroF1=0.117
+23:35:22     ep92 loss=0.0012 val_macroF1=0.117
+23:35:22     ep93 loss=0.0014 val_macroF1=0.117
+23:35:23     ep94 loss=0.0009 val_macroF1=0.117
+23:35:23     ep95 loss=0.0011 val_macroF1=0.117
+23:35:24     ep96 loss=0.0010 val_macroF1=0.117
+23:35:25     ep97 loss=0.0010 val_macroF1=0.117
+23:35:25     ep98 loss=0.0017 val_macroF1=0.117
+23:35:26     ep99 loss=0.0013 val_macroF1=0.117
+23:35:26     ep100 loss=0.0009 val_macroF1=0.117
+23:35:26 [caml2_en] seed 100 fold 2 done in 0.9 min, best epoch 26
+23:35:26 [caml2_en] seed 100 fold 3: fit=468 inner-val=51 held-out=130
+23:35:27     ep 1 loss=0.5832 val_macroF1=0.000
+23:35:27     ep 2 loss=0.2840 val_macroF1=0.000
+23:35:28     ep 3 loss=0.2511 val_macroF1=0.000
+23:35:29     ep 4 loss=0.2489 val_macroF1=0.000
+23:35:29     ep 5 loss=0.2447 val_macroF1=0.003
+23:35:30     ep 6 loss=0.2335 val_macroF1=0.059
+23:35:30     ep 7 loss=0.2158 val_macroF1=0.034
+23:35:31     ep 8 loss=0.1933 val_macroF1=0.081
+23:35:31     ep 9 loss=0.1709 val_macroF1=0.080
+23:35:32     ep10 loss=0.1525 val_macroF1=0.112
+23:35:32     ep11 loss=0.1348 val_macroF1=0.103
+23:35:33     ep12 loss=0.1210 val_macroF1=0.113
+23:35:33     ep13 loss=0.1067 val_macroF1=0.114
+23:35:34     ep14 loss=0.0935 val_macroF1=0.131
+23:35:35     ep15 loss=0.0841 val_macroF1=0.119
+23:35:35     ep16 loss=0.0743 val_macroF1=0.117
+23:35:36     ep17 loss=0.0650 val_macroF1=0.123
+23:35:36     ep18 loss=0.0579 val_macroF1=0.129
+23:35:37     ep19 loss=0.0513 val_macroF1=0.134
+23:35:37     ep20 loss=0.0452 val_macroF1=0.127
+23:35:38     ep21 loss=0.0395 val_macroF1=0.119
+23:35:38     ep22 loss=0.0375 val_macroF1=0.129
+23:35:39     ep23 loss=0.0331 val_macroF1=0.142
+23:35:39     ep24 loss=0.0296 val_macroF1=0.163
+23:35:40     ep25 loss=0.0260 val_macroF1=0.133
+23:35:40     ep26 loss=0.0226 val_macroF1=0.133
+23:35:41     ep27 loss=0.0201 val_macroF1=0.149
+23:35:41     ep28 loss=0.0171 val_macroF1=0.154
+23:35:42     ep29 loss=0.0174 val_macroF1=0.124
+23:35:43     ep30 loss=0.0160 val_macroF1=0.157
+23:35:43     ep31 loss=0.0152 val_macroF1=0.146
+23:35:44     ep32 loss=0.0141 val_macroF1=0.168
+23:35:44     ep33 loss=0.0117 val_macroF1=0.113
+23:35:45     ep34 loss=0.0118 val_macroF1=0.124
+23:35:45     ep35 loss=0.0116 val_macroF1=0.153
+23:35:46     ep36 loss=0.0105 val_macroF1=0.121
+23:35:46     ep37 loss=0.0098 val_macroF1=0.126
+23:35:47     ep38 loss=0.0086 val_macroF1=0.145
+23:35:47     ep39 loss=0.0074 val_macroF1=0.127
+23:35:48     ep40 loss=0.0069 val_macroF1=0.139
+23:35:48     ep41 loss=0.0067 val_macroF1=0.151
+23:35:49     ep42 loss=0.0067 val_macroF1=0.173
+23:35:50     ep43 loss=0.0063 val_macroF1=0.144
+23:35:50     ep44 loss=0.0059 val_macroF1=0.174
+23:35:51     ep45 loss=0.0053 val_macroF1=0.173
+23:35:51     ep46 loss=0.0056 val_macroF1=0.130
+23:35:52     ep47 loss=0.0053 val_macroF1=0.137
+23:35:52     ep48 loss=0.0059 val_macroF1=0.128
+23:35:53     ep49 loss=0.0057 val_macroF1=0.145
+23:35:53     ep50 loss=0.0048 val_macroF1=0.133
+23:35:54     ep51 loss=0.0052 val_macroF1=0.152
+23:35:54     ep52 loss=0.0037 val_macroF1=0.140
+23:35:55     ep53 loss=0.0047 val_macroF1=0.140
+23:35:55     ep54 loss=0.0032 val_macroF1=0.147
+23:35:56     ep55 loss=0.0038 val_macroF1=0.143
+23:35:57     ep56 loss=0.0033 val_macroF1=0.145
+23:35:57     ep57 loss=0.0035 val_macroF1=0.144
+23:35:58     ep58 loss=0.0034 val_macroF1=0.140
+23:35:58     ep59 loss=0.0038 val_macroF1=0.147
+23:35:59     ep60 loss=0.0033 val_macroF1=0.154
+23:35:59     ep61 loss=0.0031 val_macroF1=0.117
+23:36:00     ep62 loss=0.0028 val_macroF1=0.121
+23:36:00     ep63 loss=0.0027 val_macroF1=0.118
+23:36:01     ep64 loss=0.0022 val_macroF1=0.113
+23:36:01     ep65 loss=0.0026 val_macroF1=0.114
+23:36:02     ep66 loss=0.0029 val_macroF1=0.120
+23:36:02     ep67 loss=0.0019 val_macroF1=0.139
+23:36:03     ep68 loss=0.0019 val_macroF1=0.147
+23:36:04     ep69 loss=0.0027 val_macroF1=0.135
+23:36:04     ep70 loss=0.0017 val_macroF1=0.136
+23:36:05     ep71 loss=0.0021 val_macroF1=0.118
+23:36:05     ep72 loss=0.0019 val_macroF1=0.119
+23:36:06     ep73 loss=0.0022 val_macroF1=0.119
+23:36:06     ep74 loss=0.0021 val_macroF1=0.122
+23:36:07     ep75 loss=0.0021 val_macroF1=0.131
+23:36:07     ep76 loss=0.0019 val_macroF1=0.150
+23:36:08     ep77 loss=0.0017 val_macroF1=0.145
+23:36:08     ep78 loss=0.0018 val_macroF1=0.159
+23:36:09     ep79 loss=0.0018 val_macroF1=0.131
+23:36:09     ep80 loss=0.0017 val_macroF1=0.145
+23:36:10     ep81 loss=0.0021 val_macroF1=0.145
+23:36:11     ep82 loss=0.0017 val_macroF1=0.146
+23:36:11     ep83 loss=0.0019 val_macroF1=0.142
+23:36:12     ep84 loss=0.0017 val_macroF1=0.161
+23:36:12     ep85 loss=0.0014 val_macroF1=0.147
+23:36:13     ep86 loss=0.0014 val_macroF1=0.153
+23:36:13     ep87 loss=0.0015 val_macroF1=0.166
+23:36:14     ep88 loss=0.0014 val_macroF1=0.152
+23:36:14     ep89 loss=0.0019 val_macroF1=0.160
+23:36:15     ep90 loss=0.0015 val_macroF1=0.160
+23:36:15     ep91 loss=0.0012 val_macroF1=0.146
+23:36:16     ep92 loss=0.0013 val_macroF1=0.142
+23:36:16     ep93 loss=0.0014 val_macroF1=0.149
+23:36:17     ep94 loss=0.0015 val_macroF1=0.143
+23:36:18     ep95 loss=0.0017 val_macroF1=0.137
+23:36:18     ep96 loss=0.0012 val_macroF1=0.142
+23:36:19     ep97 loss=0.0014 val_macroF1=0.142
+23:36:19     ep98 loss=0.0013 val_macroF1=0.142
+23:36:20     ep99 loss=0.0016 val_macroF1=0.142
+23:36:20     ep100 loss=0.0011 val_macroF1=0.142
+23:36:20 [caml2_en] seed 100 fold 3 done in 0.9 min, best epoch 44
+23:36:20 [caml2_en] seed 100 fold 4: fit=468 inner-val=52 held-out=129
+23:36:21     ep 1 loss=0.6039 val_macroF1=0.000
+23:36:21     ep 2 loss=0.2896 val_macroF1=0.000
+23:36:22     ep 3 loss=0.2503 val_macroF1=0.000
+23:36:23     ep 4 loss=0.2477 val_macroF1=0.000
+23:36:23     ep 5 loss=0.2428 val_macroF1=0.003
+23:36:24     ep 6 loss=0.2317 val_macroF1=0.012
+23:36:24     ep 7 loss=0.2128 val_macroF1=0.034
+23:36:25     ep 8 loss=0.1909 val_macroF1=0.031
+23:36:25     ep 9 loss=0.1672 val_macroF1=0.075
+23:36:26     ep10 loss=0.1455 val_macroF1=0.063
+23:36:26     ep11 loss=0.1269 val_macroF1=0.071
+23:36:27     ep12 loss=0.1119 val_macroF1=0.097
+23:36:27     ep13 loss=0.0985 val_macroF1=0.086
+23:36:28     ep14 loss=0.0885 val_macroF1=0.095
+23:36:29     ep15 loss=0.0785 val_macroF1=0.073
+23:36:29     ep16 loss=0.0724 val_macroF1=0.099
+23:36:30     ep17 loss=0.0664 val_macroF1=0.091
+23:36:30     ep18 loss=0.0614 val_macroF1=0.082
+23:36:31     ep19 loss=0.0565 val_macroF1=0.105
+23:36:31     ep20 loss=0.0539 val_macroF1=0.111
+23:36:32     ep21 loss=0.0507 val_macroF1=0.084
+23:36:32     ep22 loss=0.0457 val_macroF1=0.089
+23:36:33     ep23 loss=0.0434 val_macroF1=0.053
+23:36:33     ep24 loss=0.0411 val_macroF1=0.090
+23:36:34     ep25 loss=0.0379 val_macroF1=0.091
+23:36:34     ep26 loss=0.0359 val_macroF1=0.057
+23:36:35     ep27 loss=0.0330 val_macroF1=0.071
+23:36:36     ep28 loss=0.0302 val_macroF1=0.058
+23:36:36     ep29 loss=0.0291 val_macroF1=0.068
+23:36:37     ep30 loss=0.0258 val_macroF1=0.058
+23:36:37     ep31 loss=0.0239 val_macroF1=0.070
+23:36:38     ep32 loss=0.0201 val_macroF1=0.083
+23:36:38     ep33 loss=0.0190 val_macroF1=0.082
+23:36:39     ep34 loss=0.0169 val_macroF1=0.070
+23:36:39     ep35 loss=0.0147 val_macroF1=0.062
+23:36:40     ep36 loss=0.0142 val_macroF1=0.065
+23:36:40     ep37 loss=0.0116 val_macroF1=0.076
+23:36:41     ep38 loss=0.0118 val_macroF1=0.062
+23:36:42     ep39 loss=0.0098 val_macroF1=0.081
+23:36:42     ep40 loss=0.0094 val_macroF1=0.066
+23:36:43     ep41 loss=0.0085 val_macroF1=0.071
+23:36:43     ep42 loss=0.0076 val_macroF1=0.077
+23:36:44     ep43 loss=0.0083 val_macroF1=0.075
+23:36:44     ep44 loss=0.0063 val_macroF1=0.080
+23:36:45     ep45 loss=0.0070 val_macroF1=0.074
+23:36:45     ep46 loss=0.0057 val_macroF1=0.088
+23:36:46     ep47 loss=0.0051 val_macroF1=0.079
+23:36:46     ep48 loss=0.0053 val_macroF1=0.075
+23:36:47     ep49 loss=0.0054 val_macroF1=0.075
+23:36:47     ep50 loss=0.0047 val_macroF1=0.070
+23:36:48     ep51 loss=0.0053 val_macroF1=0.075
+23:36:48     ep52 loss=0.0037 val_macroF1=0.076
+23:36:49     ep53 loss=0.0047 val_macroF1=0.073
+23:36:50     ep54 loss=0.0050 val_macroF1=0.077
+23:36:50     ep55 loss=0.0040 val_macroF1=0.077
+23:36:51     ep56 loss=0.0035 val_macroF1=0.079
+23:36:51     ep57 loss=0.0037 val_macroF1=0.075
+23:36:52     ep58 loss=0.0043 val_macroF1=0.087
+23:36:52     ep59 loss=0.0039 val_macroF1=0.078
+23:36:53     ep60 loss=0.0040 val_macroF1=0.072
+23:36:53     ep61 loss=0.0039 val_macroF1=0.076
+23:36:54     ep62 loss=0.0038 val_macroF1=0.076
+23:36:54     ep63 loss=0.0042 val_macroF1=0.075
+23:36:55     ep64 loss=0.0038 val_macroF1=0.076
+23:36:55     ep65 loss=0.0026 val_macroF1=0.078
+23:36:56     ep66 loss=0.0027 val_macroF1=0.076
+23:36:57     ep67 loss=0.0025 val_macroF1=0.076
+23:36:57     ep68 loss=0.0028 val_macroF1=0.084
+23:36:58     ep69 loss=0.0032 val_macroF1=0.078
+23:36:58     ep70 loss=0.0026 val_macroF1=0.082
+23:36:59     ep71 loss=0.0029 val_macroF1=0.082
+23:36:59     ep72 loss=0.0021 val_macroF1=0.082
+23:37:00     ep73 loss=0.0025 val_macroF1=0.082
+23:37:00     ep74 loss=0.0023 val_macroF1=0.076
+23:37:01     ep75 loss=0.0024 val_macroF1=0.078
+23:37:01     ep76 loss=0.0023 val_macroF1=0.078
+23:37:02     ep77 loss=0.0025 val_macroF1=0.079
+23:37:02     ep78 loss=0.0022 val_macroF1=0.079
+23:37:03     ep79 loss=0.0020 val_macroF1=0.079
+23:37:04     ep80 loss=0.0017 val_macroF1=0.079
+23:37:04     ep81 loss=0.0017 val_macroF1=0.079
+23:37:05     ep82 loss=0.0013 val_macroF1=0.079
+23:37:05     ep83 loss=0.0017 val_macroF1=0.079
+23:37:06     ep84 loss=0.0020 val_macroF1=0.077
+23:37:06     ep85 loss=0.0017 val_macroF1=0.077
+23:37:07     ep86 loss=0.0017 val_macroF1=0.077
+23:37:07     ep87 loss=0.0014 val_macroF1=0.077
+23:37:08     ep88 loss=0.0018 val_macroF1=0.077
+23:37:08     ep89 loss=0.0012 val_macroF1=0.077
+23:37:09     ep90 loss=0.0016 val_macroF1=0.077
+23:37:09     ep91 loss=0.0017 val_macroF1=0.077
+23:37:10     ep92 loss=0.0015 val_macroF1=0.079
+23:37:11     ep93 loss=0.0012 val_macroF1=0.074
+23:37:11     ep94 loss=0.0018 val_macroF1=0.074
+23:37:12     ep95 loss=0.0011 val_macroF1=0.074
+23:37:12     ep96 loss=0.0014 val_macroF1=0.074
+23:37:13     ep97 loss=0.0014 val_macroF1=0.074
+23:37:13     ep98 loss=0.0010 val_macroF1=0.074
+23:37:14     ep99 loss=0.0013 val_macroF1=0.074
+23:37:14     ep100 loss=0.0010 val_macroF1=0.074
+23:37:14 [caml2_en] seed 100 fold 4 done in 0.9 min, best epoch 20
+23:37:14 [caml2_es] seed 100 fold 0: fit=468 inner-val=51 held-out=130
+23:37:15     ep 1 loss=0.5894 val_macroF1=0.003
+23:37:16     ep 2 loss=0.2905 val_macroF1=0.000
+23:37:16     ep 3 loss=0.2529 val_macroF1=0.000
+23:37:17     ep 4 loss=0.2507 val_macroF1=0.000
+23:37:18     ep 5 loss=0.2464 val_macroF1=0.014
+23:37:18     ep 6 loss=0.2376 val_macroF1=0.000
+23:37:19     ep 7 loss=0.2226 val_macroF1=0.007
+23:37:20     ep 8 loss=0.2030 val_macroF1=0.008
+23:37:20     ep 9 loss=0.1857 val_macroF1=0.014
+23:37:21     ep10 loss=0.1659 val_macroF1=0.010
+23:37:22     ep11 loss=0.1470 val_macroF1=0.015
+23:37:22     ep12 loss=0.1290 val_macroF1=0.033
+23:37:23     ep13 loss=0.1137 val_macroF1=0.044
+23:37:23     ep14 loss=0.0995 val_macroF1=0.056
+23:37:24     ep15 loss=0.0868 val_macroF1=0.065
+23:37:25     ep16 loss=0.0789 val_macroF1=0.052
+23:37:25     ep17 loss=0.0697 val_macroF1=0.062
+23:37:26     ep18 loss=0.0615 val_macroF1=0.070
+23:37:27     ep19 loss=0.0537 val_macroF1=0.086
+23:37:27     ep20 loss=0.0484 val_macroF1=0.086
+23:37:28     ep21 loss=0.0435 val_macroF1=0.066
+23:37:29     ep22 loss=0.0381 val_macroF1=0.089
+23:37:29     ep23 loss=0.0370 val_macroF1=0.082
+23:37:30     ep24 loss=0.0327 val_macroF1=0.076
+23:37:31     ep25 loss=0.0302 val_macroF1=0.082
+23:37:31     ep26 loss=0.0274 val_macroF1=0.079
+23:37:32     ep27 loss=0.0239 val_macroF1=0.065
+23:37:33     ep28 loss=0.0219 val_macroF1=0.070
+23:37:33     ep29 loss=0.0219 val_macroF1=0.082
+23:37:34     ep30 loss=0.0192 val_macroF1=0.077
+23:37:34     ep31 loss=0.0167 val_macroF1=0.070
+23:37:35     ep32 loss=0.0168 val_macroF1=0.073
+23:37:36     ep33 loss=0.0163 val_macroF1=0.061
+23:37:36     ep34 loss=0.0152 val_macroF1=0.053
+23:37:37     ep35 loss=0.0150 val_macroF1=0.051
+23:37:38     ep36 loss=0.0141 val_macroF1=0.062
+23:37:38     ep37 loss=0.0137 val_macroF1=0.069
+23:37:39     ep38 loss=0.0141 val_macroF1=0.051
+23:37:40     ep39 loss=0.0120 val_macroF1=0.057
+23:37:40     ep40 loss=0.0111 val_macroF1=0.082
+23:37:41     ep41 loss=0.0111 val_macroF1=0.075
+23:37:42     ep42 loss=0.0098 val_macroF1=0.080
+23:37:42     ep43 loss=0.0093 val_macroF1=0.090
+23:37:43     ep44 loss=0.0088 val_macroF1=0.096
+23:37:44     ep45 loss=0.0075 val_macroF1=0.092
+23:37:44     ep46 loss=0.0079 val_macroF1=0.083
+23:37:45     ep47 loss=0.0060 val_macroF1=0.085
+23:37:46     ep48 loss=0.0061 val_macroF1=0.092
+23:37:46     ep49 loss=0.0068 val_macroF1=0.094
+23:37:47     ep50 loss=0.0044 val_macroF1=0.083
+23:37:47     ep51 loss=0.0044 val_macroF1=0.086
+23:37:48     ep52 loss=0.0045 val_macroF1=0.078
+23:37:49     ep53 loss=0.0048 val_macroF1=0.065
+23:37:49     ep54 loss=0.0037 val_macroF1=0.053
+23:37:50     ep55 loss=0.0040 val_macroF1=0.065
+23:37:51     ep56 loss=0.0041 val_macroF1=0.066
+23:37:51     ep57 loss=0.0036 val_macroF1=0.057
+23:37:52     ep58 loss=0.0038 val_macroF1=0.055
+23:37:53     ep59 loss=0.0031 val_macroF1=0.060
+23:37:53     ep60 loss=0.0028 val_macroF1=0.071
+23:37:54     ep61 loss=0.0034 val_macroF1=0.056
+23:37:54     ep62 loss=0.0031 val_macroF1=0.072
+23:37:55     ep63 loss=0.0021 val_macroF1=0.076
+23:37:56     ep64 loss=0.0032 val_macroF1=0.076
+23:37:56     ep65 loss=0.0027 val_macroF1=0.065
+23:37:57     ep66 loss=0.0025 val_macroF1=0.064
+23:37:58     ep67 loss=0.0018 val_macroF1=0.074
+23:37:58     ep68 loss=0.0018 val_macroF1=0.067
+23:37:59     ep69 loss=0.0024 val_macroF1=0.063
+23:38:00     ep70 loss=0.0022 val_macroF1=0.067
+23:38:00     ep71 loss=0.0017 val_macroF1=0.073
+23:38:01     ep72 loss=0.0022 val_macroF1=0.073
+23:38:01     ep73 loss=0.0017 val_macroF1=0.062
+23:38:02     ep74 loss=0.0014 val_macroF1=0.063
+23:38:03     ep75 loss=0.0017 val_macroF1=0.061
+23:38:03     ep76 loss=0.0017 val_macroF1=0.061
+23:38:04     ep77 loss=0.0018 val_macroF1=0.061
+23:38:05     ep78 loss=0.0016 val_macroF1=0.055
+23:38:05     ep79 loss=0.0011 val_macroF1=0.061
+23:38:06     ep80 loss=0.0018 val_macroF1=0.062
+23:38:07     ep81 loss=0.0012 val_macroF1=0.063
+23:38:07     ep82 loss=0.0014 val_macroF1=0.063
+23:38:08     ep83 loss=0.0018 val_macroF1=0.062
+23:38:09     ep84 loss=0.0018 val_macroF1=0.062
+23:38:09     ep85 loss=0.0013 val_macroF1=0.062
+23:38:10     ep86 loss=0.0019 val_macroF1=0.063
+23:38:10     ep87 loss=0.0016 val_macroF1=0.063
+23:38:11     ep88 loss=0.0011 val_macroF1=0.063
+23:38:12     ep89 loss=0.0012 val_macroF1=0.063
+23:38:12     ep90 loss=0.0012 val_macroF1=0.063
+23:38:13     ep91 loss=0.0012 val_macroF1=0.063
+23:38:14     ep92 loss=0.0012 val_macroF1=0.063
+23:38:14     ep93 loss=0.0011 val_macroF1=0.063
+23:38:15     ep94 loss=0.0014 val_macroF1=0.063
+23:38:16     ep95 loss=0.0018 val_macroF1=0.063
+23:38:16     ep96 loss=0.0009 val_macroF1=0.063
+23:38:17     ep97 loss=0.0009 val_macroF1=0.063
+23:38:17     ep98 loss=0.0011 val_macroF1=0.063
+23:38:18     ep99 loss=0.0008 val_macroF1=0.063
+23:38:19     ep100 loss=0.0014 val_macroF1=0.063
+23:38:19 [caml2_es] seed 100 fold 0 done in 1.1 min, best epoch 44
+23:38:19 [caml2_es] seed 100 fold 1: fit=468 inner-val=51 held-out=130
+23:38:20     ep 1 loss=0.5686 val_macroF1=0.007
+23:38:20     ep 2 loss=0.2846 val_macroF1=0.000
+23:38:21     ep 3 loss=0.2517 val_macroF1=0.000
+23:38:21     ep 4 loss=0.2495 val_macroF1=0.000
+23:38:22     ep 5 loss=0.2448 val_macroF1=0.000
+23:38:23     ep 6 loss=0.2360 val_macroF1=0.000
+23:38:23     ep 7 loss=0.2187 val_macroF1=0.021
+23:38:24     ep 8 loss=0.1990 val_macroF1=0.030
+23:38:25     ep 9 loss=0.1712 val_macroF1=0.076
+23:38:25     ep10 loss=0.1476 val_macroF1=0.078
+23:38:26     ep11 loss=0.1246 val_macroF1=0.088
+23:38:27     ep12 loss=0.1088 val_macroF1=0.076
+23:38:27     ep13 loss=0.0947 val_macroF1=0.088
+23:38:28     ep14 loss=0.0842 val_macroF1=0.102
+23:38:29     ep15 loss=0.0732 val_macroF1=0.099
+23:38:29     ep16 loss=0.0647 val_macroF1=0.095
+23:38:30     ep17 loss=0.0557 val_macroF1=0.105
+23:38:31     ep18 loss=0.0504 val_macroF1=0.096
+23:38:31     ep19 loss=0.0438 val_macroF1=0.111
+23:38:32     ep20 loss=0.0386 val_macroF1=0.127
+23:38:32     ep21 loss=0.0350 val_macroF1=0.103
+23:38:33     ep22 loss=0.0321 val_macroF1=0.104
+23:38:34     ep23 loss=0.0305 val_macroF1=0.113
+23:38:34     ep24 loss=0.0279 val_macroF1=0.095
+23:38:35     ep25 loss=0.0257 val_macroF1=0.115
+23:38:36     ep26 loss=0.0231 val_macroF1=0.119
+23:38:36     ep27 loss=0.0229 val_macroF1=0.106
+23:38:37     ep28 loss=0.0210 val_macroF1=0.107
+23:38:38     ep29 loss=0.0206 val_macroF1=0.107
+23:38:38     ep30 loss=0.0198 val_macroF1=0.092
+23:38:39     ep31 loss=0.0182 val_macroF1=0.109
+23:38:40     ep32 loss=0.0184 val_macroF1=0.125
+23:38:40     ep33 loss=0.0175 val_macroF1=0.125
+23:38:41     ep34 loss=0.0156 val_macroF1=0.116
+23:38:41     ep35 loss=0.0158 val_macroF1=0.088
+23:38:42     ep36 loss=0.0140 val_macroF1=0.112
+23:38:43     ep37 loss=0.0120 val_macroF1=0.108
+23:38:43     ep38 loss=0.0105 val_macroF1=0.090
+23:38:44     ep39 loss=0.0090 val_macroF1=0.094
+23:38:45     ep40 loss=0.0082 val_macroF1=0.109
+23:38:45     ep41 loss=0.0080 val_macroF1=0.099
+23:38:46     ep42 loss=0.0065 val_macroF1=0.095
+23:38:47     ep43 loss=0.0068 val_macroF1=0.104
+23:38:47     ep44 loss=0.0059 val_macroF1=0.112
+23:38:48     ep45 loss=0.0054 val_macroF1=0.117
+23:38:48     ep46 loss=0.0052 val_macroF1=0.118
+23:38:49     ep47 loss=0.0043 val_macroF1=0.117
+23:38:50     ep48 loss=0.0051 val_macroF1=0.141
+23:38:50     ep49 loss=0.0047 val_macroF1=0.119
+23:38:51     ep50 loss=0.0041 val_macroF1=0.131
+23:38:52     ep51 loss=0.0042 val_macroF1=0.112
+23:38:52     ep52 loss=0.0037 val_macroF1=0.119
+23:38:53     ep53 loss=0.0035 val_macroF1=0.112
+23:38:54     ep54 loss=0.0033 val_macroF1=0.114
+23:38:54     ep55 loss=0.0036 val_macroF1=0.112
+23:38:55     ep56 loss=0.0034 val_macroF1=0.118
+23:38:56     ep57 loss=0.0031 val_macroF1=0.112
+23:38:56     ep58 loss=0.0025 val_macroF1=0.122
+23:38:57     ep59 loss=0.0025 val_macroF1=0.127
+23:38:57     ep60 loss=0.0021 val_macroF1=0.117
+23:38:58     ep61 loss=0.0028 val_macroF1=0.126
+23:38:59     ep62 loss=0.0023 val_macroF1=0.122
+23:38:59     ep63 loss=0.0025 val_macroF1=0.123
+23:39:00     ep64 loss=0.0023 val_macroF1=0.123
+23:39:01     ep65 loss=0.0017 val_macroF1=0.123
+23:39:01     ep66 loss=0.0018 val_macroF1=0.131
+23:39:02     ep67 loss=0.0015 val_macroF1=0.121
+23:39:03     ep68 loss=0.0018 val_macroF1=0.121
+23:39:03     ep69 loss=0.0022 val_macroF1=0.117
+23:39:04     ep70 loss=0.0024 val_macroF1=0.118
+23:39:04     ep71 loss=0.0017 val_macroF1=0.117
+23:39:05     ep72 loss=0.0017 val_macroF1=0.120
+23:39:06     ep73 loss=0.0017 val_macroF1=0.120
+23:39:06     ep74 loss=0.0016 val_macroF1=0.134
+23:39:07     ep75 loss=0.0020 val_macroF1=0.120
+23:39:08     ep76 loss=0.0015 val_macroF1=0.120
+23:39:08     ep77 loss=0.0014 val_macroF1=0.120
+23:39:09     ep78 loss=0.0018 val_macroF1=0.135
+23:39:10     ep79 loss=0.0012 val_macroF1=0.122
+23:39:10     ep80 loss=0.0014 val_macroF1=0.122
+23:39:11     ep81 loss=0.0010 val_macroF1=0.121
+23:39:11     ep82 loss=0.0013 val_macroF1=0.121
+23:39:12     ep83 loss=0.0014 val_macroF1=0.122
+23:39:13     ep84 loss=0.0012 val_macroF1=0.121
+23:39:13     ep85 loss=0.0013 val_macroF1=0.124
+23:39:14     ep86 loss=0.0012 val_macroF1=0.109
+23:39:15     ep87 loss=0.0010 val_macroF1=0.119
+23:39:15     ep88 loss=0.0008 val_macroF1=0.119
+23:39:16     ep89 loss=0.0007 val_macroF1=0.118
+23:39:17     ep90 loss=0.0011 val_macroF1=0.122
+23:39:17     ep91 loss=0.0011 val_macroF1=0.125
+23:39:18     ep92 loss=0.0013 val_macroF1=0.113
+23:39:19     ep93 loss=0.0007 val_macroF1=0.123
+23:39:19     ep94 loss=0.0009 val_macroF1=0.113
+23:39:20     ep95 loss=0.0009 val_macroF1=0.125
+23:39:20     ep96 loss=0.0010 val_macroF1=0.125
+23:39:21     ep97 loss=0.0011 val_macroF1=0.115
+23:39:22     ep98 loss=0.0007 val_macroF1=0.115
+23:39:22     ep99 loss=0.0007 val_macroF1=0.115
+23:39:23     ep100 loss=0.0007 val_macroF1=0.115
+23:39:23 [caml2_es] seed 100 fold 1 done in 1.1 min, best epoch 48
+23:39:23 [caml2_es] seed 100 fold 2: fit=468 inner-val=51 held-out=130
+23:39:24     ep 1 loss=0.5869 val_macroF1=0.000
+23:39:24     ep 2 loss=0.2874 val_macroF1=0.000
+23:39:25     ep 3 loss=0.2544 val_macroF1=0.000
+23:39:26     ep 4 loss=0.2526 val_macroF1=0.000
+23:39:26     ep 5 loss=0.2492 val_macroF1=0.000
+23:39:27     ep 6 loss=0.2412 val_macroF1=0.000
+23:39:28     ep 7 loss=0.2275 val_macroF1=0.014
+23:39:28     ep 8 loss=0.2081 val_macroF1=0.022
+23:39:29     ep 9 loss=0.1907 val_macroF1=0.022
+23:39:30     ep10 loss=0.1708 val_macroF1=0.065
+23:39:30     ep11 loss=0.1520 val_macroF1=0.061
+23:39:31     ep12 loss=0.1358 val_macroF1=0.072
+23:39:32     ep13 loss=0.1202 val_macroF1=0.070
+23:39:32     ep14 loss=0.1070 val_macroF1=0.075
+23:39:33     ep15 loss=0.0941 val_macroF1=0.075
+23:39:34     ep16 loss=0.0846 val_macroF1=0.080
+23:39:34     ep17 loss=0.0738 val_macroF1=0.079
+23:39:35     ep18 loss=0.0667 val_macroF1=0.073
+23:39:35     ep19 loss=0.0580 val_macroF1=0.080
+23:39:36     ep20 loss=0.0520 val_macroF1=0.090
+23:39:37     ep21 loss=0.0454 val_macroF1=0.084
+23:39:37     ep22 loss=0.0418 val_macroF1=0.082
+23:39:38     ep23 loss=0.0365 val_macroF1=0.084
+23:39:39     ep24 loss=0.0329 val_macroF1=0.084
+23:39:39     ep25 loss=0.0304 val_macroF1=0.081
+23:39:40     ep26 loss=0.0279 val_macroF1=0.087
+23:39:41     ep27 loss=0.0260 val_macroF1=0.081
+23:39:41     ep28 loss=0.0234 val_macroF1=0.078
+23:39:42     ep29 loss=0.0228 val_macroF1=0.075
+23:39:43     ep30 loss=0.0194 val_macroF1=0.088
+23:39:43     ep31 loss=0.0177 val_macroF1=0.078
+23:39:44     ep32 loss=0.0185 val_macroF1=0.078
+23:39:44     ep33 loss=0.0166 val_macroF1=0.083
+23:39:45     ep34 loss=0.0149 val_macroF1=0.080
+23:39:46     ep35 loss=0.0144 val_macroF1=0.077
+23:39:46     ep36 loss=0.0136 val_macroF1=0.075
+23:39:47     ep37 loss=0.0124 val_macroF1=0.078
+23:39:48     ep38 loss=0.0126 val_macroF1=0.079
+23:39:48     ep39 loss=0.0110 val_macroF1=0.077
+23:39:49     ep40 loss=0.0101 val_macroF1=0.080
+23:39:50     ep41 loss=0.0083 val_macroF1=0.079
+23:39:50     ep42 loss=0.0079 val_macroF1=0.084
+23:39:51     ep43 loss=0.0072 val_macroF1=0.082
+23:39:51     ep44 loss=0.0066 val_macroF1=0.084
+23:39:52     ep45 loss=0.0058 val_macroF1=0.081
+23:39:53     ep46 loss=0.0059 val_macroF1=0.076
+23:39:53     ep47 loss=0.0045 val_macroF1=0.079
+23:39:54     ep48 loss=0.0040 val_macroF1=0.087
+23:39:55     ep49 loss=0.0044 val_macroF1=0.081
+23:39:55     ep50 loss=0.0039 val_macroF1=0.078
+23:39:56     ep51 loss=0.0038 val_macroF1=0.081
+23:39:57     ep52 loss=0.0044 val_macroF1=0.080
+23:39:57     ep53 loss=0.0036 val_macroF1=0.078
+23:39:58     ep54 loss=0.0037 val_macroF1=0.082
+23:39:58     ep55 loss=0.0038 val_macroF1=0.080
+23:39:59     ep56 loss=0.0035 val_macroF1=0.079
+23:40:00     ep57 loss=0.0038 val_macroF1=0.082
+23:40:00     ep58 loss=0.0029 val_macroF1=0.081
+23:40:01     ep59 loss=0.0041 val_macroF1=0.080
+23:40:02     ep60 loss=0.0039 val_macroF1=0.078
+23:40:02     ep61 loss=0.0030 val_macroF1=0.079
+23:40:03     ep62 loss=0.0032 val_macroF1=0.077
+23:40:04     ep63 loss=0.0031 val_macroF1=0.080
+23:40:04     ep64 loss=0.0035 val_macroF1=0.081
+23:40:05     ep65 loss=0.0031 val_macroF1=0.082
+23:40:05     ep66 loss=0.0026 val_macroF1=0.081
+23:40:06     ep67 loss=0.0026 val_macroF1=0.083
+23:40:07     ep68 loss=0.0025 val_macroF1=0.081
+23:40:07     ep69 loss=0.0024 val_macroF1=0.081
+23:40:08     ep70 loss=0.0026 val_macroF1=0.081
+23:40:09     ep71 loss=0.0020 val_macroF1=0.081
+23:40:09     ep72 loss=0.0024 val_macroF1=0.081
+23:40:10     ep73 loss=0.0017 val_macroF1=0.081
+23:40:11     ep74 loss=0.0015 val_macroF1=0.081
+23:40:11     ep75 loss=0.0017 val_macroF1=0.081
+23:40:12     ep76 loss=0.0017 val_macroF1=0.081
+23:40:12     ep77 loss=0.0018 val_macroF1=0.078
+23:40:13     ep78 loss=0.0019 val_macroF1=0.081
+23:40:14     ep79 loss=0.0019 val_macroF1=0.078
+23:40:14     ep80 loss=0.0015 val_macroF1=0.078
+23:40:15     ep81 loss=0.0014 val_macroF1=0.078
+23:40:16     ep82 loss=0.0020 val_macroF1=0.078
+23:40:16     ep83 loss=0.0012 val_macroF1=0.078
+23:40:17     ep84 loss=0.0014 val_macroF1=0.083
+23:40:18     ep85 loss=0.0011 val_macroF1=0.081
+23:40:18     ep86 loss=0.0015 val_macroF1=0.080
+23:40:19     ep87 loss=0.0013 val_macroF1=0.077
+23:40:20     ep88 loss=0.0015 val_macroF1=0.080
+23:40:20     ep89 loss=0.0014 val_macroF1=0.080
+23:40:21     ep90 loss=0.0013 val_macroF1=0.081
+23:40:21     ep91 loss=0.0010 val_macroF1=0.081
+23:40:22     ep92 loss=0.0012 val_macroF1=0.080
+23:40:23     ep93 loss=0.0011 val_macroF1=0.080
+23:40:23     ep94 loss=0.0010 val_macroF1=0.080
+23:40:24     ep95 loss=0.0010 val_macroF1=0.080
+23:40:25     ep96 loss=0.0013 val_macroF1=0.077
+23:40:25     ep97 loss=0.0010 val_macroF1=0.078
+23:40:26     ep98 loss=0.0009 val_macroF1=0.078
+23:40:27     ep99 loss=0.0009 val_macroF1=0.078
+23:40:27     ep100 loss=0.0014 val_macroF1=0.078
+23:40:27 [caml2_es] seed 100 fold 2 done in 1.1 min, best epoch 20
+23:40:27 [caml2_es] seed 100 fold 3: fit=468 inner-val=51 held-out=130
+23:40:28     ep 1 loss=0.5963 val_macroF1=0.005
+23:40:29     ep 2 loss=0.2932 val_macroF1=0.000
+23:40:29     ep 3 loss=0.2515 val_macroF1=0.000
+23:40:30     ep 4 loss=0.2489 val_macroF1=0.000
+23:40:31     ep 5 loss=0.2451 val_macroF1=0.000
+23:40:31     ep 6 loss=0.2347 val_macroF1=0.009
+23:40:32     ep 7 loss=0.2202 val_macroF1=0.010
+23:40:33     ep 8 loss=0.1998 val_macroF1=0.012
+23:40:33     ep 9 loss=0.1791 val_macroF1=0.040
+23:40:34     ep10 loss=0.1577 val_macroF1=0.048
+23:40:35     ep11 loss=0.1389 val_macroF1=0.073
+23:40:35     ep12 loss=0.1229 val_macroF1=0.066
+23:40:36     ep13 loss=0.1076 val_macroF1=0.051
+23:40:36     ep14 loss=0.0954 val_macroF1=0.049
+23:40:37     ep15 loss=0.0848 val_macroF1=0.049
+23:40:38     ep16 loss=0.0744 val_macroF1=0.069
+23:40:38     ep17 loss=0.0657 val_macroF1=0.065
+23:40:39     ep18 loss=0.0565 val_macroF1=0.062
+23:40:40     ep19 loss=0.0504 val_macroF1=0.079
+23:40:40     ep20 loss=0.0464 val_macroF1=0.076
+23:40:41     ep21 loss=0.0434 val_macroF1=0.078
+23:40:42     ep22 loss=0.0409 val_macroF1=0.080
+23:40:42     ep23 loss=0.0380 val_macroF1=0.071
+23:40:43     ep24 loss=0.0360 val_macroF1=0.070
+23:40:43     ep25 loss=0.0331 val_macroF1=0.076
+23:40:44     ep26 loss=0.0323 val_macroF1=0.073
+23:40:45     ep27 loss=0.0296 val_macroF1=0.065
+23:40:45     ep28 loss=0.0268 val_macroF1=0.092
+23:40:46     ep29 loss=0.0239 val_macroF1=0.072
+23:40:47     ep30 loss=0.0224 val_macroF1=0.077
+23:40:47     ep31 loss=0.0211 val_macroF1=0.092
+23:40:48     ep32 loss=0.0206 val_macroF1=0.073
+23:40:49     ep33 loss=0.0184 val_macroF1=0.075
+23:40:49     ep34 loss=0.0174 val_macroF1=0.077
+23:40:50     ep35 loss=0.0158 val_macroF1=0.076
+23:40:51     ep36 loss=0.0151 val_macroF1=0.073
+23:40:51     ep37 loss=0.0142 val_macroF1=0.084
+23:40:52     ep38 loss=0.0127 val_macroF1=0.086
+23:40:52     ep39 loss=0.0124 val_macroF1=0.074
+23:40:53     ep40 loss=0.0120 val_macroF1=0.074
+23:40:54     ep41 loss=0.0107 val_macroF1=0.074
+23:40:54     ep42 loss=0.0096 val_macroF1=0.074
+23:40:55     ep43 loss=0.0086 val_macroF1=0.079
+23:40:56     ep44 loss=0.0088 val_macroF1=0.079
+23:40:56     ep45 loss=0.0086 val_macroF1=0.077
+23:40:57     ep46 loss=0.0081 val_macroF1=0.077
+23:40:58     ep47 loss=0.0079 val_macroF1=0.073
+23:40:58     ep48 loss=0.0068 val_macroF1=0.075
+23:40:59     ep49 loss=0.0069 val_macroF1=0.075
+23:40:59     ep50 loss=0.0083 val_macroF1=0.072
+23:41:00     ep51 loss=0.0059 val_macroF1=0.074
+23:41:01     ep52 loss=0.0061 val_macroF1=0.084
+23:41:01     ep53 loss=0.0059 val_macroF1=0.079
+23:41:02     ep54 loss=0.0067 val_macroF1=0.070
+23:41:03     ep55 loss=0.0058 val_macroF1=0.080
+23:41:03     ep56 loss=0.0049 val_macroF1=0.077
+23:41:04     ep57 loss=0.0053 val_macroF1=0.061
+23:41:05     ep58 loss=0.0041 val_macroF1=0.061
+23:41:05     ep59 loss=0.0043 val_macroF1=0.074
+23:41:06     ep60 loss=0.0051 val_macroF1=0.077
+23:41:07     ep61 loss=0.0042 val_macroF1=0.072
+23:41:07     ep62 loss=0.0048 val_macroF1=0.072
+23:41:08     ep63 loss=0.0037 val_macroF1=0.063
+23:41:09     ep64 loss=0.0045 val_macroF1=0.072
+23:41:09     ep65 loss=0.0036 val_macroF1=0.072
+23:41:10     ep66 loss=0.0036 val_macroF1=0.072
+23:41:10     ep67 loss=0.0030 val_macroF1=0.072
+23:41:11     ep68 loss=0.0033 val_macroF1=0.064
+23:41:12     ep69 loss=0.0036 val_macroF1=0.068
+23:41:12     ep70 loss=0.0036 val_macroF1=0.071
+23:41:13     ep71 loss=0.0032 val_macroF1=0.062
+23:41:14     ep72 loss=0.0027 val_macroF1=0.065
+23:41:14     ep73 loss=0.0029 val_macroF1=0.065
+23:41:15     ep74 loss=0.0033 val_macroF1=0.065
+23:41:16     ep75 loss=0.0023 val_macroF1=0.064
+23:41:16     ep76 loss=0.0019 val_macroF1=0.064
+23:41:17     ep77 loss=0.0024 val_macroF1=0.064
+23:41:17     ep78 loss=0.0020 val_macroF1=0.063
+23:41:18     ep79 loss=0.0020 val_macroF1=0.064
+23:41:19     ep80 loss=0.0023 val_macroF1=0.077
+23:41:19     ep81 loss=0.0022 val_macroF1=0.063
+23:41:20     ep82 loss=0.0016 val_macroF1=0.067
+23:41:21     ep83 loss=0.0022 val_macroF1=0.063
+23:41:21     ep84 loss=0.0018 val_macroF1=0.064
+23:41:22     ep85 loss=0.0019 val_macroF1=0.054
+23:41:22     ep86 loss=0.0016 val_macroF1=0.068
+23:41:23     ep87 loss=0.0023 val_macroF1=0.077
+23:41:24     ep88 loss=0.0016 val_macroF1=0.077
+23:41:24     ep89 loss=0.0019 val_macroF1=0.070
+23:41:25     ep90 loss=0.0013 val_macroF1=0.070
+23:41:26     ep91 loss=0.0015 val_macroF1=0.070
+23:41:26     ep92 loss=0.0016 val_macroF1=0.070
+23:41:27     ep93 loss=0.0017 val_macroF1=0.070
+23:41:28     ep94 loss=0.0015 val_macroF1=0.070
+23:41:28     ep95 loss=0.0019 val_macroF1=0.070
+23:41:29     ep96 loss=0.0013 val_macroF1=0.070
+23:41:29     ep97 loss=0.0016 val_macroF1=0.068
+23:41:30     ep98 loss=0.0011 val_macroF1=0.068
+23:41:31     ep99 loss=0.0016 val_macroF1=0.068
+23:41:31     ep100 loss=0.0016 val_macroF1=0.068
+23:41:31 [caml2_es] seed 100 fold 3 done in 1.1 min, best epoch 28
+23:41:31 [caml2_es] seed 100 fold 4: fit=468 inner-val=52 held-out=129
+23:41:32     ep 1 loss=0.6037 val_macroF1=0.000
+23:41:33     ep 2 loss=0.2993 val_macroF1=0.000
+23:41:33     ep 3 loss=0.2512 val_macroF1=0.000
+23:41:34     ep 4 loss=0.2486 val_macroF1=0.000
+23:41:35     ep 5 loss=0.2443 val_macroF1=0.000
+23:41:35     ep 6 loss=0.2338 val_macroF1=0.006
+23:41:36     ep 7 loss=0.2173 val_macroF1=0.037
+23:41:37     ep 8 loss=0.1969 val_macroF1=0.077
+23:41:37     ep 9 loss=0.1743 val_macroF1=0.096
+23:41:38     ep10 loss=0.1506 val_macroF1=0.086
+23:41:39     ep11 loss=0.1310 val_macroF1=0.126
+23:41:39     ep12 loss=0.1128 val_macroF1=0.120
+23:41:40     ep13 loss=0.1009 val_macroF1=0.123
+23:41:41     ep14 loss=0.0875 val_macroF1=0.123
+23:41:41     ep15 loss=0.0768 val_macroF1=0.133
+23:41:42     ep16 loss=0.0684 val_macroF1=0.136
+23:41:43     ep17 loss=0.0609 val_macroF1=0.134
+23:41:43     ep18 loss=0.0541 val_macroF1=0.145
+23:41:44     ep19 loss=0.0482 val_macroF1=0.162
+23:41:44     ep20 loss=0.0437 val_macroF1=0.143
+23:41:45     ep21 loss=0.0380 val_macroF1=0.138
+23:41:46     ep22 loss=0.0344 val_macroF1=0.166
+23:41:46     ep23 loss=0.0307 val_macroF1=0.172
+23:41:47     ep24 loss=0.0278 val_macroF1=0.178
+23:41:48     ep25 loss=0.0247 val_macroF1=0.151
+23:41:48     ep26 loss=0.0227 val_macroF1=0.151
+23:41:49     ep27 loss=0.0209 val_macroF1=0.155
+23:41:50     ep28 loss=0.0207 val_macroF1=0.159
+23:41:50     ep29 loss=0.0177 val_macroF1=0.137
+23:41:51     ep30 loss=0.0177 val_macroF1=0.158
+23:41:52     ep31 loss=0.0148 val_macroF1=0.145
+23:41:52     ep32 loss=0.0135 val_macroF1=0.146
+23:41:53     ep33 loss=0.0125 val_macroF1=0.165
+23:41:53     ep34 loss=0.0111 val_macroF1=0.161
+23:41:54     ep35 loss=0.0115 val_macroF1=0.136
+23:41:55     ep36 loss=0.0113 val_macroF1=0.138
+23:41:55     ep37 loss=0.0102 val_macroF1=0.142
+23:41:56     ep38 loss=0.0086 val_macroF1=0.133
+23:41:57     ep39 loss=0.0096 val_macroF1=0.152
+23:41:57     ep40 loss=0.0079 val_macroF1=0.160
+23:41:58     ep41 loss=0.0071 val_macroF1=0.153
+23:41:59     ep42 loss=0.0070 val_macroF1=0.140
+23:41:59     ep43 loss=0.0064 val_macroF1=0.141
+23:42:00     ep44 loss=0.0060 val_macroF1=0.145
+23:42:01     ep45 loss=0.0060 val_macroF1=0.150
+23:42:01     ep46 loss=0.0044 val_macroF1=0.148
+23:42:02     ep47 loss=0.0040 val_macroF1=0.135
+23:42:02     ep48 loss=0.0044 val_macroF1=0.147
+23:42:03     ep49 loss=0.0046 val_macroF1=0.147
+23:42:04     ep50 loss=0.0043 val_macroF1=0.139
+23:42:04     ep51 loss=0.0048 val_macroF1=0.150
+23:42:05     ep52 loss=0.0041 val_macroF1=0.158
+23:42:06     ep53 loss=0.0031 val_macroF1=0.162
+23:42:06     ep54 loss=0.0040 val_macroF1=0.161
+23:42:07     ep55 loss=0.0039 val_macroF1=0.146
+23:42:08     ep56 loss=0.0031 val_macroF1=0.142
+23:42:08     ep57 loss=0.0030 val_macroF1=0.155
+23:42:09     ep58 loss=0.0027 val_macroF1=0.141
+23:42:09     ep59 loss=0.0029 val_macroF1=0.154
+23:42:10     ep60 loss=0.0028 val_macroF1=0.151
+23:42:11     ep61 loss=0.0024 val_macroF1=0.137
+23:42:11     ep62 loss=0.0022 val_macroF1=0.136
+23:42:12     ep63 loss=0.0023 val_macroF1=0.147
+23:42:13     ep64 loss=0.0021 val_macroF1=0.152
+23:42:13     ep65 loss=0.0020 val_macroF1=0.139
+23:42:14     ep66 loss=0.0024 val_macroF1=0.150
+23:42:15     ep67 loss=0.0026 val_macroF1=0.152
+23:42:15     ep68 loss=0.0021 val_macroF1=0.145
+23:42:16     ep69 loss=0.0026 val_macroF1=0.130
+23:42:16     ep70 loss=0.0021 val_macroF1=0.133
+23:42:17     ep71 loss=0.0017 val_macroF1=0.154
+23:42:18     ep72 loss=0.0018 val_macroF1=0.155
+23:42:18     ep73 loss=0.0015 val_macroF1=0.147
+23:42:19     ep74 loss=0.0014 val_macroF1=0.134
+23:42:20     ep75 loss=0.0016 val_macroF1=0.137
+23:42:20     ep76 loss=0.0021 val_macroF1=0.144
+23:42:21     ep77 loss=0.0013 val_macroF1=0.143
+23:42:22     ep78 loss=0.0016 val_macroF1=0.147
+23:42:22     ep79 loss=0.0015 val_macroF1=0.155
+23:42:23     ep80 loss=0.0015 val_macroF1=0.152
+23:42:23     ep81 loss=0.0011 val_macroF1=0.145
+23:42:24     ep82 loss=0.0016 val_macroF1=0.148
+23:42:25     ep83 loss=0.0015 val_macroF1=0.144
+23:42:25     ep84 loss=0.0013 val_macroF1=0.133
+23:42:26     ep85 loss=0.0017 val_macroF1=0.129
+23:42:27     ep86 loss=0.0014 val_macroF1=0.136
+23:42:27     ep87 loss=0.0014 val_macroF1=0.133
+23:42:28     ep88 loss=0.0013 val_macroF1=0.138
+23:42:29     ep89 loss=0.0017 val_macroF1=0.138
+23:42:29     ep90 loss=0.0013 val_macroF1=0.136
+23:42:30     ep91 loss=0.0010 val_macroF1=0.133
+23:42:30     ep92 loss=0.0014 val_macroF1=0.133
+23:42:31     ep93 loss=0.0010 val_macroF1=0.133
+23:42:32     ep94 loss=0.0010 val_macroF1=0.133
+23:42:32     ep95 loss=0.0006 val_macroF1=0.133
+23:42:33     ep96 loss=0.0011 val_macroF1=0.133
+23:42:34     ep97 loss=0.0010 val_macroF1=0.133
+23:42:34     ep98 loss=0.0012 val_macroF1=0.133
+23:42:35     ep99 loss=0.0012 val_macroF1=0.133
+23:42:36     ep100 loss=0.0009 val_macroF1=0.133
+23:42:36 [caml2_es] seed 100 fold 4 done in 1.1 min, best epoch 24
+23:42:36 train stage finished
+Notes: 649  |  codes: 50  |  5-fold out-of-fold predictions, threshold 0.5
+
+model                               micro_F1  macro_F1  micro_AP  macro_AP       ECE    ECE_TS     Brier  Brier_TS
+base_en [seed 42]                     0.7186    0.6592    0.7597    0.6782    0.0220    0.0189    0.0339    0.0334
+base_en [seed 100]                    0.7017    0.6419    0.7480    0.6631    0.0241    0.0237    0.0362    0.0356
+caml2_en [seed 42]                    0.2551    0.1735    0.2822    0.2352    0.0623    0.0277    0.0678    0.0647
+caml2_en [seed 100]                   0.2440    0.1601    0.2568    0.2193    0.0584    0.0402    0.0677    0.0673
+caml2_es [seed 42]                    0.1958    0.1205    0.2317    0.1906    0.0677    0.0252    0.0709    0.0668
+caml2_es [seed 100]                   0.1553    0.1000    0.2130    0.1859    0.0623    0.0351    0.0706    0.0689
+caml_en [seed 42]                     0.1587    0.1148    0.2058    0.1876    0.0490    0.0382    0.0689    0.0687
+caml_en [seed 100]                    0.1592    0.1103    0.2044    0.1868    0.0512    0.0466    0.0697    0.0697
+caml_es [seed 42]                     0.1228    0.0698    0.1804    0.1534    0.0481    0.0440    0.0702    0.0702
+caml_es [seed 100]                    0.0924    0.0598    0.1647    0.1505    0.0538    0.0419    0.0717    0.0710
+long_beto [seed 42]                   0.8192    0.7868    0.8674    0.8065    0.0203    0.0144    0.0237    0.0228
+long_en [seed 42]                     0.7198    0.6659    0.7631    0.6829    0.0250    0.0217    0.0343    0.0333
+long_es [seed 42]                     0.8703    0.8565    0.9251    0.8852    0.0141    0.0127    0.0171    0.0164
+long_es [seed 100]                    0.8738    0.8611    0.9259    0.8879    0.0141    0.0137    0.0169    0.0163
+long_es_pw [seed 42]                  0.8677    0.8567    0.9267    0.8976    0.0147    0.0161    0.0174    0.0168
+long_xlmr_en [seed 42]                0.6444    0.5392    0.6663    0.5388    0.0365    0.0331    0.0444    0.0437
+long_xlmr_es [seed 42]                0.6948    0.6129    0.7404    0.6194    0.0292    0.0267    0.0376    0.0374
+tfidf_en [seed 42]                    0.2478    0.1623    0.4856    0.4820    0.0433    0.0166    0.0532    0.0523
+tfidf_en [seed 100]                   0.2351    0.1470    0.4761    0.4754    0.0430    0.0159    0.0536    0.0528
+tfidf_es [seed 42]                    0.2478    0.1525    0.4894    0.4807    0.0437    0.0168    0.0531    0.0523
+tfidf_es [seed 100]                   0.2265    0.1376    0.4797    0.4700    0.0434    0.0169    0.0535    0.0527
+base_en [2-seed avg]                  0.7346    0.6666    0.7886    0.7020    0.0148    0.0148    0.0305    0.0306
+long_es [2-seed avg]                  0.8807    0.8691    0.9356    0.8985    0.0112    0.0113    0.0151    0.0149
+caml_en [2-seed avg]                  0.1378    0.0897    0.2453    0.2150    0.0402    0.0274    0.0654    0.0649
+caml_es [2-seed avg]                  0.0851    0.0471    0.2012    0.1727    0.0433    0.0247    0.0676    0.0669
+caml2_en [2-seed avg]                 0.2406    0.1457    0.3276    0.2648    0.0495    0.0301    0.0623    0.0618
+caml2_es [2-seed avg]                 0.1676    0.0942    0.2716    0.2193    0.0569    0.0281    0.0661    0.0647
+tfidf_en [2-seed avg]                 0.2319    0.1443    0.4882    0.4900    0.0451    0.0165    0.0532    0.0523
+tfidf_es [2-seed avg]                 0.2317    0.1388    0.4933    0.4891    0.0450    0.0176    0.0531    0.0523
+ens_en(base+long)                     0.7462    0.6893    0.7965    0.7105    0.0135    0.0139    0.0296    0.0296
+hybrid(long_en+long_es)               0.8541    0.8311    0.9106    0.8718    0.0105    0.0116    0.0182    0.0183
+hybrid_all                            0.8013    0.7525    0.8960    0.8453    0.0110    0.0098    0.0200    0.0200
+es_pair(clin+general)                 0.8776    0.8602    0.9361    0.8972    0.0080    0.0096    0.0147    0.0149
+es+es_pw                              0.8830    0.8756    0.9393    0.9052    0.0105    0.0121    0.0150    0.0148
+
+F1 with one global threshold per model, chosen on the other folds (fair to models whose probabilities are not centred on 0.5)
+model                              threshold  micro_F1  macro_F1
+base_en [seed 42]                       0.55    0.7169    0.6529
+base_en [seed 100]                      0.59    0.7052    0.6404
+caml2_en [seed 42]                      0.05    0.2972    0.2283
+caml2_en [seed 100]                     0.13    0.2757    0.1985
+caml2_es [seed 42]                      0.05    0.2385    0.1653
+caml2_es [seed 100]                     0.10    0.2324    0.1617
+caml_en [seed 42]                       0.10    0.2339    0.1802
+caml_en [seed 100]                      0.10    0.2308    0.1759
+caml_es [seed 42]                       0.10    0.2123    0.1321
+caml_es [seed 100]                      0.10    0.2062    0.1361
+long_beto [seed 42]                     0.76    0.8227    0.7827
+long_en [seed 42]                       0.70    0.7235    0.6579
+long_es [seed 42]                       0.74    0.8748    0.8570
+long_es [seed 100]                      0.79    0.8801    0.8643
+long_es_pw [seed 42]                    0.78    0.8803    0.8700
+long_xlmr_en [seed 42]                  0.65    0.6492    0.5352
+long_xlmr_es [seed 42]                  0.61    0.6976    0.6083
+tfidf_en [seed 42]                      0.23    0.4730    0.4185
+tfidf_en [seed 100]                     0.24    0.4735    0.4012
+tfidf_es [seed 42]                      0.25    0.4854    0.4037
+tfidf_es [seed 100]                     0.24    0.4745    0.3966
+base_en [2-seed avg]                    0.45    0.7375    0.6812
+long_es [2-seed avg]                    0.72    0.8822    0.8632
+caml_en [2-seed avg]                    0.10    0.2789    0.2125
+caml_es [2-seed avg]                    0.10    0.2559    0.1598
+caml2_en [2-seed avg]                   0.10    0.3504    0.2554
+caml2_es [2-seed avg]                   0.05    0.2955    0.2155
+tfidf_en [2-seed avg]                   0.22    0.4796    0.4311
+tfidf_es [2-seed avg]                   0.25    0.4901    0.4072
+ens_en(base+long)                       0.51    0.7454    0.6861
+hybrid(long_en+long_es)                 0.49    0.8503    0.8279
+hybrid_all                              0.30    0.8159    0.8048
+es_pair(clin+general)                   0.45    0.8811    0.8711
+es+es_pw                                0.56    0.8816    0.8723
+
+Paired bootstrap vs baseline (diff = model - baseline; * = 95% interval excludes 0)
+model                               dMicroF1              95% CI  dMacroF1              95% CI
+caml2_en [seed 42]                  -0.4635*     [-0.490,-0.438]  -0.4857*     [-0.510,-0.459]   (vs base_en [seed 42])
+caml2_en [seed 100]                 -0.4578*     [-0.482,-0.431]  -0.4818*     [-0.503,-0.456]   (vs base_en [seed 100])
+caml2_es [seed 42]                  -0.5228*     [-0.546,-0.498]  -0.5387*     [-0.563,-0.510]   (vs base_en [seed 42])
+caml2_es [seed 100]                 -0.5464*     [-0.568,-0.525]  -0.5418*     [-0.562,-0.518]   (vs base_en [seed 100])
+caml_en [seed 42]                   -0.5600*     [-0.585,-0.534]  -0.5444*     [-0.570,-0.518]   (vs base_en [seed 42])
+caml_en [seed 100]                  -0.5425*     [-0.565,-0.519]  -0.5315*     [-0.552,-0.507]   (vs base_en [seed 100])
+caml_es [seed 42]                   -0.5958*     [-0.617,-0.572]  -0.5894*     [-0.611,-0.563]   (vs base_en [seed 42])
+caml_es [seed 100]                  -0.6093*     [-0.629,-0.590]  -0.5821*     [-0.600,-0.559]   (vs base_en [seed 100])
+long_beto [seed 42]                 +0.1006*     [+0.084,+0.117]  +0.1276*     [+0.106,+0.150]   (vs base_en [seed 42])
+long_en [seed 42]                   +0.0012      [-0.011,+0.014]  +0.0067      [-0.011,+0.024]   (vs base_en [seed 42])
+long_es [seed 42]                   +0.1517*     [+0.138,+0.166]  +0.1972*     [+0.179,+0.217]   (vs base_en [seed 42])
+long_es [seed 100]                  +0.1721*     [+0.158,+0.186]  +0.2192*     [+0.202,+0.239]   (vs base_en [seed 100])
+long_es_pw [seed 42]                +0.1491*     [+0.135,+0.163]  +0.1975*     [+0.179,+0.218]   (vs base_en [seed 42])
+long_xlmr_en [seed 42]              -0.0742*     [-0.091,-0.057]  -0.1200*     [-0.141,-0.100]   (vs base_en [seed 42])
+long_xlmr_es [seed 42]              -0.0238*     [-0.042,-0.006]  -0.0463*     [-0.068,-0.024]   (vs base_en [seed 42])
+tfidf_en [seed 42]                  -0.4709*     [-0.497,-0.445]  -0.4969*     [-0.521,-0.470]   (vs base_en [seed 42])
+tfidf_en [seed 100]                 -0.4667*     [-0.492,-0.441]  -0.4949*     [-0.516,-0.470]   (vs base_en [seed 100])
+tfidf_es [seed 42]                  -0.4709*     [-0.499,-0.444]  -0.5067*     [-0.532,-0.479]   (vs base_en [seed 42])
+tfidf_es [seed 100]                 -0.4753*     [-0.501,-0.451]  -0.5043*     [-0.526,-0.481]   (vs base_en [seed 100])
+long_es [2-seed avg]                +0.1461*     [+0.133,+0.159]  +0.2025*     [+0.186,+0.222]   (vs base_en [2-seed avg])
+caml_en [2-seed avg]                -0.5968*     [-0.618,-0.574]  -0.5769*     [-0.597,-0.552]   (vs base_en [2-seed avg])
+caml_es [2-seed avg]                -0.6495*     [-0.670,-0.628]  -0.6195*     [-0.638,-0.594]   (vs base_en [2-seed avg])
+caml2_en [2-seed avg]               -0.4940*     [-0.519,-0.468]  -0.5209*     [-0.542,-0.494]   (vs base_en [2-seed avg])
+caml2_es [2-seed avg]               -0.5670*     [-0.589,-0.543]  -0.5724*     [-0.594,-0.547]   (vs base_en [2-seed avg])
+tfidf_en [2-seed avg]               -0.5028*     [-0.528,-0.476]  -0.5223*     [-0.544,-0.498]   (vs base_en [2-seed avg])
+tfidf_es [2-seed avg]               -0.5029*     [-0.529,-0.478]  -0.5278*     [-0.550,-0.504]   (vs base_en [2-seed avg])
+ens_en(base+long)                   +0.0116*     [+0.002,+0.021]  +0.0227*     [+0.009,+0.036]   (vs base_en [2-seed avg])
+hybrid(long_en+long_es)             +0.1195*     [+0.107,+0.132]  +0.1645*     [+0.148,+0.182]   (vs base_en [2-seed avg])
+hybrid_all                          +0.0667*     [+0.058,+0.076]  +0.0859*     [+0.073,+0.100]   (vs base_en [2-seed avg])
+es_pair(clin+general)               +0.1429*     [+0.130,+0.156]  +0.1936*     [+0.176,+0.213]   (vs base_en [2-seed avg])
+es+es_pw                            +0.1484*     [+0.136,+0.161]  +0.2090*     [+0.192,+0.228]   (vs base_en [2-seed avg])
+
+Seed-to-seed spread (same config, different fold partitions / init):
+  base_en: micro-F1 0.719, 0.702 | macro-F1 0.659, 0.642
+  long_es: micro-F1 0.870, 0.874 | macro-F1 0.856, 0.861
+  caml_en: micro-F1 0.159, 0.159 | macro-F1 0.115, 0.110
+  caml_es: micro-F1 0.123, 0.092 | macro-F1 0.070, 0.060
+  caml2_en: micro-F1 0.255, 0.244 | macro-F1 0.174, 0.160
+  caml2_es: micro-F1 0.196, 0.155 | macro-F1 0.121, 0.100
+  tfidf_en: micro-F1 0.248, 0.235 | macro-F1 0.162, 0.147
+  tfidf_es: micro-F1 0.248, 0.226 | macro-F1 0.153, 0.138
+
+Best epoch per fold: base_en[42]=[6, 8, 8, 8, 8]; base_en[100]=[8, 7, 8, 8, 7]; caml2_en[42]=[46, 23, 28, 76, 38]; caml2_en[100]=[18, 67, 26, 44, 20]; caml2_es[42]=[33, 86, 59, 32, 82]; caml2_es[100]=[44, 48, 20, 28, 24]; caml_en[42]=[24, 20, 21, 25, 35]; caml_en[100]=[36, 28, 27, 37, 21]; caml_es[42]=[20, 25, 37, 23, 20]; caml_es[100]=[28, 27, 36, 23, 23]; long_beto[42]=[11, 13, 8, 11, 13]; long_en[42]=[14, 10, 14, 7, 9]; long_es[42]=[12, 10, 14, 15, 10]; long_es[100]=[12, 12, 10, 13, 11]; long_es_pw[42]=[12, 11, 11, 12, 13]; long_xlmr_en[42]=[15, 15, 14, 13, 14]; long_xlmr_es[42]=[12, 15, 14, 13, 11]; tfidf_en[42]=[0, 0, 0, 0, 0]; tfidf_en[100]=[0, 0, 0, 0, 0]; tfidf_es[42]=[0, 0, 0, 0, 0]; tfidf_es[100]=[0, 0, 0, 0, 0]
+23:42:53 report written to /kaggle/working/icd_out/report
