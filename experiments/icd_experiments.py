@@ -39,6 +39,9 @@ CONFIGS = {
     "long_es_pw": dict(lang="es", epochs=15, sched="linear", warmup=0.06, clip=1.0, lr_enc=2e-5, lr_head=1e-3, pos_alpha=0.5, pos_cap=10.0),
     "long_xlmr_en": dict(lang="xlmr_en", epochs=15, sched="linear", warmup=0.06, clip=1.0, lr_enc=2e-5, lr_head=1e-3),
     "long_xlmr_es": dict(lang="xlmr_es", epochs=15, sched="linear", warmup=0.06, clip=1.0, lr_enc=2e-5, lr_head=1e-3),
+    # XLM-R was still improving at epoch 15 (best epochs 11-15): same recipe, 25 epochs, to test whether the language effect survives full training
+    "x25_xlmr_en": dict(lang="xlmr_en", epochs=25, sched="linear", warmup=0.06, clip=1.0, lr_enc=2e-5, lr_head=1e-3),
+    "x25_xlmr_es": dict(lang="xlmr_es", epochs=25, sched="linear", warmup=0.06, clip=1.0, lr_enc=2e-5, lr_head=1e-3),
     "long_beto": dict(lang="es_beto", epochs=15, sched="linear", warmup=0.06, clip=1.0, lr_enc=2e-5, lr_head=1e-3),
     # CAML (Mullenbach et al., 2018): word-piece embeddings -> 1-D convolution -> label-wise attention, trained from scratch.
     # Same tokens, same folds, same label set; only the encoder differs from PLM-ICD (here: no pretraining).
