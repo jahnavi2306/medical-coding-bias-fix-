@@ -1,0 +1,8 @@
+100-code sensitivity run (icd_out100), seed 42, base_en and long_es, pasted by the authors from Kaggle 2026-12-11
+Notes: 687 (464 train + 223 dev) | codes: 100 | 4.87 codes/note | every code >= 11 positive notes | 5-fold out-of-fold, threshold 0.5
+model              micro_F1 macro_F1 micro_AP macro_AP ECE    ECE_TS Brier  Brier_TS
+base_en [seed 42]  0.6261   0.5084   0.6546   0.5346   0.0167 0.0135 0.0276 0.0274
+long_es [seed 42]  0.7838   0.7094   0.8426   0.7421   0.0135 0.0127 0.0178 0.0173
+Global threshold: base_en thr 0.51 micro 0.6234 macro 0.5055 ; long_es thr 0.75 micro 0.7938 macro 0.7040
+Paired bootstrap long_es - base_en: dMicro +0.1577 [+0.143,+0.173]; dMacro +0.2011 [+0.183,+0.223]
+Best epochs: base_en [8,7,7,8,7]; long_es [9,14,13,13,13]
