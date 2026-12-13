@@ -375,7 +375,7 @@ Third, the main comparison changes both the encoder and input language, and the 
 
 Fourth, the clinical Spanish encoder may have encountered text resembling CodiEsp case reports during pretraining, which these experiments cannot rule out. The English text is a machine translation, which disadvantages the English baseline by design, and the alternative-translation pilot is exploratory and not a controlled assessment of translation quality. Finally, the CAML-style network is not an exact reproduction (random embeddings, few settings), so its weak result says little about CAML in general.
 
-Future work should extend the evaluation to a second clinical corpus and a larger part of the ICD-10 vocabulary, repeat the controlled comparisons across more seeds.
+Future work should extend the evaluation to a second clinical corpus and a larger part of the ICD-10 vocabulary, and repeat the controlled comparisons across more seeds.
 
 \section{Conclusion}
 This study examined automated ICD-10 coding on CodiEsp using a fixed PLM-ICD architecture and English, Spanish, and multilingual pretrained encoders. The clinical Spanish RoBERTa model applied to the original notes achieved substantially higher performance than the PubMedBERT baseline applied to the English machine translations, in cross-validation and on the official test set. Controlled comparisons suggest that both the input language and the encoder contribute, although the limited number of runs prevents a definitive separation of their effects.
