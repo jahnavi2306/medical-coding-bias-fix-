@@ -1,7 +1,7 @@
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle
-plt.rcParams.update({"font.family":"DejaVu Sans","path.sketch":(0.7,90,3),"axes.linewidth":1.0})
+from matplotlib.patches import Rectangle, FancyBboxPatch
+plt.rcParams.update({"font.family":"Liberation Sans","axes.linewidth":1.0})
 INK="#222222"; BL="#5b7db1"; GR="#4f9a8a"; OR="#d9a05b"; LT="#eef1f6"
 
 def box(ax,x,y,w,h,lines,fc="white",fs=7.5):
