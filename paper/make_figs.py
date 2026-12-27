@@ -51,3 +51,19 @@ ax.set_yticks(list(y)); ax.set_yticklabels([r[0] for r in rows],fontsize=6.8); a
 ax.set_xlabel("F1 (filled bar: micro, open bar: macro)",fontsize=7); ax.tick_params(axis="x",labelsize=6.5)
 for s in ("top","right"): ax.spines[s].set_visible(False)
 fig.savefig("fig_f1.pdf",bbox_inches="tight",pad_inches=0.03); plt.close(fig)
+
+# training behaviour: final official-test runs (585 fit notes, 64 checkpoint notes, seed 42)
+es_loss=[0.3574,0.2233,0.1397,0.0670,0.0410,0.0254,0.0169,0.0118,0.0088,0.0060,0.0049,0.0036,0.0029,0.0023,0.0020]
+es_val=[0.000,0.119,0.616,0.741,0.806,0.805,0.820,0.824,0.851,0.848,0.853,0.832,0.836,0.844,0.844]
+en_loss=[0.2767,0.2534,0.2336,0.1779,0.1175,0.0763,0.0510,0.0361]
+en_val=[0.000,0.000,0.096,0.385,0.619,0.680,0.679,0.711]
+fig,(a1,a2)=plt.subplots(1,2,figsize=(3.45,1.8))
+for ax,(l1,l2),yl in ((a1,(es_loss,en_loss),"training loss"),(a2,(es_val,en_val),"checkpoint macro-F1")):
+    ax.plot(range(1,16),l1,color=GR,lw=1.4,marker="o",ms=2.2,label="Clinical RoBERTa, ES")
+    ax.plot(range(1,9),l2,color=BL,lw=1.4,marker="s",ms=2.2,label="PubMedBERT, EN")
+    ax.set_xlabel("epoch",fontsize=7); ax.set_ylabel(yl,fontsize=7); ax.tick_params(labelsize=6.5)
+    for s in ("top","right"): ax.spines[s].set_visible(False)
+a2.axvline(11,color=GR,lw=0.8,ls="--"); a2.axvline(8,color=BL,lw=0.8,ls=":")
+a1.legend(fontsize=5.8,frameon=False,loc="upper right")
+fig.tight_layout(pad=0.4)
+fig.savefig("fig_training.pdf",bbox_inches="tight",pad_inches=0.03); plt.close(fig)

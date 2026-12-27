@@ -249,6 +249,15 @@ Clin.\ RoBERTa, ES & \textbf{0.882} & \textbf{0.864} & 0.934 & 0.897 & 0.014 & 0
 A translation pilot evaluates 30 selected official test notes translated into English by an AI assistant (Claude); no clinician or professional translator reviewed these translations. Each selected note contains a sibling-pair code (3.80 codes per note on average), and the analysis was not used for any modelling decision. Alternative translations improve micro-F1 by 0.013 for the eight-epoch baseline and 0.054 for the 15-epoch model, and macro-F1 by 0.049 and 0.051. On these notes the baseline scores micro-F1 0.751 on the distributed translation and 0.764 on the alternative one, and the 15-epoch model 0.767 and 0.821. Only one of the four 95\% intervals excludes zero (15-epoch micro-F1, $+0.017$ to $+0.100$). Because the notes were selected rather than randomly sampled, and only one alternative translation was evaluated, this pilot is exploratory and cannot establish the effect of translation quality.
 
 \subsection{Additional analyses}
+\emph{Training behaviour.} Fig.~\ref{fig:train} shows training loss and checkpoint macro-F1 for the two models fitted for the official test. The clinical model's training loss fell from 0.357 to 0.002 over 15 epochs, and its checkpoint macro-F1 reached 0.851 at epoch 9 and 0.853 at the selected epoch 11, then stayed between 0.83 and 0.85. The baseline's loss fell from 0.277 to 0.036 over eight epochs, and its checkpoint macro-F1 was still rising at its selected epoch (0.711 at epoch 8). Training the English model for 15 epochs did not change cross-validated F1 (Table~\ref{tab:diff}), so the slower rise does not explain the gap. The checkpoint set holds only 64 notes, so these curves are noisy.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_training.pdf}
+\caption{Training loss and checkpoint-selection macro-F1 per epoch for the two models fitted for the official test (585 notes; 64 for checkpoint selection). Vertical lines mark the selected epochs (11 and 8).}
+\label{fig:train}
+\end{figure}
+
 \emph{Expanded label set.} 
 The baseline and clinical Spanish model were also evaluated using the 100 most frequent codes with one seed (42). In this setting, 687 notes contain at least one selected code, with an average of 4.87 codes per note and at least 11 occurrences per label. PubMedBERT obtains micro-F1 0.626 and macro-F1 0.508, while clinical Spanish RoBERTa obtains 0.784 and 0.709. The difference is $+15.8$ micro-F1 points (CI $+14.3$ to $+17.3$) and $+20.1$ macro-F1 points (CI $+18.3$ to $+22.3$), no smaller than with 50 codes ($+15.2$ and $+19.7$ for the same seed). This experiment uses one seed; other encoders were not tested with 100 labels.
 \emph{Calibration, ensembling and rare codes.} 
