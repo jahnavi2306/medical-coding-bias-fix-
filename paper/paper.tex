@@ -74,6 +74,13 @@ Neural systems such as CAML~\cite{mullenbach2018} and LAAT~\cite{vu2020} use lab
 
 This study uses CodiEsp~\cite{miranda2020} to examine encoder selection and input language while retaining the PLM-ICD architecture. It addresses three questions: (RQ1) how encoder choice affects coding performance in a small Spanish clinical dataset; (RQ2) how results change when the model reads the original Spanish notes instead of their English translations; and (RQ3) whether longer training, ensembling, calibration, rare-code weighting, or sibling-code post-processing add benefits. The main comparison changes both encoder and language. Additional controlled comparisons (Section~\ref{sec:langenc}) help separate these factors, although they rely on a single seed.
 
+The main contributions are as follows.
+\begin{itemize}
+\item A controlled comparison of encoder and input language in one fixed PLM-ICD framework on CodiEsp, including the original Spanish notes and their English machine translations.
+\item An evaluation with cross-validation, several seeds, bootstrap intervals, simple baselines and the official test set.
+\item Analyses of calibration, ensembling, and errors on pairs of specific and unspecified sibling codes.
+\end{itemize}
+
 The findings apply only to the CodiEsp material and label sets evaluated here. They are not estimates of performance on other clinical datasets, routine hospital records, or the full ICD-10 vocabulary.
 
 \section{Related Work}
@@ -82,7 +89,9 @@ Automated ICD coding has progressed from rule-based systems and conventional cla
 
 Pretrained language models provide contextual representations that can be adapted to clinical coding. PLM-ICD~\cite{huang2022} combines a pretrained encoder with chunk-level processing and label-wise attention. Encoder pretraining domains and language coverage differ: PubMedBERT~\cite{gu2021} is biomedical and English-focused; BETO~\cite{canete2020} is a general Spanish model; XLM-RoBERTa~\cite{conneau2020} is multilingual; and the clinical Spanish RoBERTa checkpoint~\cite{carrino2022} is trained for Spanish biomedical and clinical text. Because these checkpoints also differ in architecture, tokenization, and pretraining corpora, observed differences cannot be attributed to language or domain alone.
 
-Long-tailed label distributions remain a challenge because infrequent codes have few training examples. Work on synonym matching~\cite{yuan2022}, code relationships~\cite{chen2023}, and bias analysis~\cite{zhang2024} addresses aspects of this problem. Reported performance also depends on the label set, data split, and metric~\cite{edin2023}. Calibration is relevant as well: a model's ranking quality and its probability estimates are distinct properties. Temperature scaling~\cite{guo2017} has been examined in ICD coding~\cite{gomes2024,outpatient2023}, and conclusions can depend on the calibration metric used~\cite{needles2026}. Accordingly, this study reports threshold-based F1, average precision, calibration measures, and a focused analysis of sibling-code errors.
+Long-tailed label distributions remain a challenge because infrequent codes have few training examples. Work on synonym matching~\cite{yuan2022}, code relationships~\cite{chen2023}, and bias analysis~\cite{zhang2024} addresses aspects of this problem. Reported performance also depends on the label set, data split, and metric~\cite{edin2023}. Calibration is relevant as well: a model's ranking quality and its probability estimates are distinct properties. Temperature scaling~\cite{guo2017} has been examined in ICD coding~\cite{gomes2024,outpatient2023}, and conclusions can depend on the calibration metric used~\cite{needles2026}.
+
+\emph{Research gap.} Most of this work evaluates English data, and encoders usually differ in language, domain and architecture at once. It is therefore unclear how much of an encoder's advantage on Spanish clinical text comes from reading the original language and how much from its pretraining. We address this by holding the architecture fixed and adding controlled contrasts, and we report calibration and sibling-code errors alongside F1.
 
 \section{Data and Methods}
 \subsection{Dataset and label selection}
@@ -91,48 +100,26 @@ CodiEsp was released for the CLEF eHealth 2020 shared task~\cite{miranda2020} an
 
 The selected notes contain an average of 3.76 codes, and each label occurs in at least 17 notes. Across the full training and development splits there are 750 notes, 2,194 distinct codes and 8,344 code assignments; the 50 labels account for 29.3\% of assignments, and 86.5\% of notes have at least one of them. The label distribution is highly skewed: 1,174 of the 2,194 observed codes occur in only one note, and the 50th most frequent code occurs 17 times. A supplementary experiment considers the 100 most frequent labels; 25 labels and the full label set were not tested. The official test partition contains 250 notes, of which 226 contain at least one of the 50 selected labels. The final test evaluation uses 585 notes for fitting and 64 for checkpoint selection.
 
-Notes are truncated at 1,280 tokens. Spanish tokenizers produce longer sequences than the English tokenizer, but few notes reach the limit (Table~\ref{tab:tok}), so truncation is unlikely to explain the model differences.
+Notes are truncated at 1,280 tokens. Spanish text gives longer sequences than the English translations (mean 473--611 tokens against 409 for PubMedBERT on English), but at most 2.9\% of notes reach the limit (XLM-RoBERTa on Spanish), so truncation is unlikely to explain the model differences.
 
-\begin{table}[!t]
-\caption{Tokens Kept per Note (Limit 1,280) and Share of Notes That Fill the Whole Window}
-\label{tab:tok}
-\centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lcccc}
-\toprule
-\textbf{Tokenizer, text} & \textbf{Mean} & \textbf{Median} & \textbf{90th pct.} & \textbf{At limit}\\
-\midrule
-PubMedBERT, English & 409 & 380 & 675 & 0.0\%\\
-Clinical RoBERTa, Spanish & 473 & 432 & 780 & 0.2\%\\
-BETO, Spanish & 575 & 530 & 967 & 2.3\%\\
-XLM-RoBERTa, English & 517 & 484 & 863 & 0.3\%\\
-XLM-RoBERTa, Spanish & 611 & 566 & 1029 & 2.9\%\\
-\bottomrule
-\end{tabular}
-
-\vspace{2pt}
-\raggedright\footnotesize ``At limit'': the note fills all 1,280 positions, so it was truncated or exactly full. The 649 notes used for cross-validation.
-\end{table}
-\subsection{Tokenization and model}
+\subsection{Model and evaluation setup}
 
 All principal experiments use PLM-ICD~\cite{huang2022}. Each note is tokenized, capped at 1,280 tokens, and divided into up to ten non-overlapping chunks of 128 tokens. Chunks are encoded separately without special tokens; their token states are concatenated before label-wise attention. Each diagnosis code has its own attention query, producing a 768-dimensional label representation. Padding positions are masked before the attention softmax, and a linear layer produces one probability per label (Fig.~\ref{fig:arch}).
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.84\columnwidth]{fig_architecture.pdf}
+\includegraphics[width=0.62\columnwidth]{fig_architecture.pdf}
 \caption{PLM-ICD as used here. Only the encoder changes between models.}
 \label{fig:arch}
 \end{figure}
 
 Training uses binary cross-entropy and AdamW, with an encoder learning rate of $2\times10^{-5}$, a label-layer learning rate of $10^{-3}$, and batch size four. The PubMedBERT English baseline is trained for eight epochs. The upgraded recipe used for other encoders adds mixed precision, linear warm-up and decay, and gradient clipping, and runs for 15 epochs. XLM-RoBERTa is also evaluated at 25 epochs because its 15-epoch runs continued to improve. The checkpoints are \texttt{\seqsplit{microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext}}, \texttt{\seqsplit{PlanTL-GOB-ES/roberta-base-biomedical-clinical-es}}, \texttt{\seqsplit{dccuchile/bert-base-spanish-wwm-cased}}, and \texttt{\seqsplit{FacebookAI/xlm-roberta-base}}. Experiments were run in Kaggle notebooks on an NVIDIA T4 GPU. Scripts and saved outputs are in the project repository (commit d431b1e on the \texttt{kaggle-cv-experiments} branch); the earliest runs used older scripts and were not rerun with that commit.
-\subsection{Evaluation protocol}
 
 Five-fold cross-validation uses identical folds for each model (Fig.~\ref{fig:cv}). In each round, 10\% of the training notes are reserved for checkpoint selection; the epoch with the highest macro-F1 at threshold 0.5 is retained. The held-out fold is then predicted once, yielding out-of-fold predictions for all 649 notes. Main configurations are repeated with seeds 42 and 100. The baseline and clinical Spanish model are also run with seeds 7 and 8 using the partitions from seed 42. Ensemble scores are calculated by averaging out-of-fold probabilities, not by averaging F1 scores.
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.88\columnwidth]{fig_cv.pdf}
+\includegraphics[width=0.72\columnwidth]{fig_cv.pdf}
 \caption{Cross-validation design with a checkpoint-selection split inside each training fold.}
 \label{fig:cv}
 \end{figure}
@@ -142,7 +129,7 @@ We report micro-F1 and macro-F1 at threshold 0.5, average precision (AP), expect
 \section{Results}
 \subsection{Encoder and input language}
 
-Table~\ref{tab:main} and Fig.~\ref{fig:f1} show the main results. PubMedBERT on English translations obtains micro-F1 values of 0.719 and 0.702 across the two principal seeds. Applying the longer training recipe to the same English input changes micro-F1 by only $+0.001$ (95\% CI: $-0.011$ to $+0.014$), providing no clear evidence that the schedule alone explains the performance gap. Clinical Spanish RoBERTa on original Spanish notes reaches micro-F1 of 0.870 and 0.874 for seeds 42 and 100, with macro-F1 of 0.857 and 0.861. The corresponding micro-F1 gains over the baseline are 15.2 and 17.2 percentage points (Table~\ref{tab:boot}). BETO also improves over the baseline, by 10.1 points in micro-F1.
+Table~\ref{tab:main} shows the main results. PubMedBERT on English translations obtains micro-F1 values of 0.719 and 0.702 across the two principal seeds. Applying the longer training recipe to the same English input changes micro-F1 by only $+0.001$ (95\% CI: $-0.011$ to $+0.014$), providing no clear evidence that the schedule alone explains the performance gap. Clinical Spanish RoBERTa on original Spanish notes reaches micro-F1 of 0.870 and 0.874 for seeds 42 and 100, with macro-F1 of 0.857 and 0.861. The corresponding micro-F1 gains over the baseline are 15.2 and 17.2 percentage points (Table~\ref{tab:diff}). BETO also improves over the baseline, by 10.1 points in micro-F1.
 
 \begin{table*}[!t]
 \caption{Out-of-Fold Results on 649 CodiEsp Notes, 50 Codes (Threshold 0.5; Last Two Columns: Single Global Threshold Chosen on Other Folds)}
@@ -190,58 +177,35 @@ Clinical RoBERTa (ES) + PubMedBERT (EN) averaged & both & 0.854 & 0.831 & 0.911 
 \raggedright\footnotesize ECE$_{\mathrm{TS}}$: ECE after cross-fitted temperature scaling. $^\ast$One global threshold selected on the other folds. EN: English machine translation; ES: original Spanish text.
 \end{table*}
 
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{fig_f1.pdf}
-\caption{Micro-F1 (filled bars) and macro-F1 (open bars) of the main configurations at threshold 0.5, out-of-fold on 649 notes.}
-\label{fig:f1}
-\end{figure}
 
 Averaging the two clinical Spanish runs gives micro-F1 of 0.881 and macro-F1 of 0.869. The corresponding two-seed PubMedBERT average is 0.735 and 0.667. Across three runs on the same partition (seeds 7, 8 and 42), clinical-model micro-F1 remains between 0.861 and 0.870, while baseline scores range from 0.712 to 0.721; the clinical model's gains are $+14.9$, $+14.5$ and $+15.2$ points, with 95\% intervals of $+13.5$ to $+16.2$, $+13.1$ to $+16.0$ and $+13.8$ to $+16.6$. Averaging the probabilities of the three runs gives micro-F1 0.880 and macro-F1 0.864 for the clinical model, against 0.740 and 0.679 for the baseline. The standard deviation across the three runs is about 0.5 points for both models. These repeated runs support a consistent difference that is much larger than the variation between runs, although three seeds are not sufficient to characterise all training variability.
-
-\begin{table}[!t]
-\caption{Paired Bootstrap Differences in F1 vs.\ the PubMedBERT Baseline}
-\label{tab:boot}
-\centering
-\footnotesize
-\setlength{\tabcolsep}{2pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lcc}
-\toprule
-\textbf{Model} & $\Delta$\textbf{Micro-F1 [95\% CI]} & $\Delta$\textbf{Macro-F1 [95\% CI]}\\
-\midrule
-15 epochs, English (seed 42) & $+0.001$ [$-0.011$, $+0.014$] & $+0.007$ [$-0.011$, $+0.024$]\\
-BETO, Spanish (seed 42) & $+0.101$ [$+0.084$, $+0.117$] & $+0.128$ [$+0.106$, $+0.150$]\\
-Clin.\ RoBERTa (seed 42) & $+0.152$ [$+0.138$, $+0.166$] & $+0.197$ [$+0.179$, $+0.217$]\\
-Clin.\ RoBERTa (seed 100) & $+0.172$ [$+0.158$, $+0.186$] & $+0.219$ [$+0.202$, $+0.239$]\\
-Clin.\ RoBERTa (2-seed avg) & $+0.146$ [$+0.133$, $+0.159$] & $+0.203$ [$+0.186$, $+0.222$]\\
-Two English runs averaged & $+0.012$ [$+0.002$, $+0.021$] & $+0.023$ [$+0.009$, $+0.036$]\\
-XLM-R, Spanish, 15 ep.\ (seed 42) & $-0.024$ [$-0.042$, $-0.006$] & $-0.046$ [$-0.068$, $-0.024$]\\
-XLM-R, English, 15 ep.\ (seed 42) & $-0.074$ [$-0.091$, $-0.057$] & $-0.120$ [$-0.141$, $-0.100$]\\
-XLM-R, Spanish, 25 ep.\ (seed 42) & $+0.015$ [$-0.002$, $+0.032$] & $+0.015$ [$-0.007$, $+0.037$]\\
-XLM-R, English, 25 ep.\ (seed 42) & $-0.055$ [$-0.071$, $-0.039$] & $-0.084$ [$-0.105$, $-0.064$]\\
-\bottomrule
-\end{tabular}}
-\end{table}
-\subsection{Baseline controls}
 
 At a 0.5 threshold, TF-IDF plus logistic regression obtains micro-F1 of approximately 0.23 because its predicted probabilities are low. With a global threshold selected on other folds, it reaches micro-F1 of 0.47--0.49 and macro-F1 of 0.40--0.43. Transformer-model rankings remain unchanged after threshold tuning (Table~\ref{tab:main}). Tuning increases micro-F1 by no more than 0.4 points for the baseline and 0.6 points for clinical RoBERTa, so their comparison is not threshold-dependent.
 
 A CAML-style network~\cite{mullenbach2018} trained from scratch with word-piece embeddings, one convolution layer, and label-wise attention reaches micro-F1 of 0.24 on English and 0.17 on Spanish at threshold 0.5 (0.35 and 0.30 with tuned thresholds). These scores are below the bag-of-words baseline and about 49 points below the PubMedBERT baseline in micro-F1 (95\% CI: $-0.519$ to $-0.468$). This implementation is not an exact reproduction of CAML.
-\subsection{Language and encoder contrasts}\label{sec:langenc}
 
-With XLM-RoBERTa held fixed, Spanish input improves micro-F1 by 7.0 points after 25 epochs (95\% CI: $+5.2$ to $+8.7$) and macro-F1 by 9.9 points (Table~\ref{tab:contrast}). At 15 epochs, the corresponding gains are 5.0 and 7.4 points. With Spanish input held fixed, BETO exceeds XLM-RoBERTa by 8.6 micro-F1 points, and clinical Spanish RoBERTa exceeds BETO by a further 5.1 points, so it is 13.7 points ahead of XLM-RoBERTa on the same text. These results are consistent with benefits from both language matching and clinical-domain pretraining. They do not isolate pretraining as the only cause because the checkpoints differ in architecture, tokenization, and training data. XLM-RoBERTa on Spanish (0.733) is not significantly different from PubMedBERT on English translations (0.719; $+1.5$ points, CI $-0.2$ to $+3.2$), whereas XLM-RoBERTa on English performs worse than the baseline, so reading the original text does not compensate for a weaker encoder on its own.
-
-\begin{table}[!t]
-\caption{Controlled Contrasts (Seed 42; Paired Bootstrap, B Minus A)}
-\label{tab:contrast}
+\begin{table}[!tb]
+\caption{Paired Bootstrap Differences in F1 (Seed 42 Unless Stated; B Minus A)}
+\label{tab:diff}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{2pt}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcc}
 \toprule
-\textbf{Contrast (A $\rightarrow$ B)} & $\Delta$\textbf{Micro-F1 [95\% CI]} & $\Delta$\textbf{Macro-F1 [95\% CI]}\\
+\textbf{Comparison} & $\Delta$\textbf{Micro-F1 [95\% CI]} & $\Delta$\textbf{Macro-F1 [95\% CI]}\\
+\midrule
+\multicolumn{3}{l}{\emph{Against the PubMedBERT baseline (EN, 8 epochs)}}\\
+PubMedBERT, 15 epochs, EN & $+0.001$ [$-0.011$, $+0.014$] & $+0.007$ [$-0.011$, $+0.024$]\\
+BETO, ES & $+0.101$ [$+0.084$, $+0.117$] & $+0.128$ [$+0.106$, $+0.150$]\\
+Clin.\ RoBERTa, ES & $+0.152$ [$+0.138$, $+0.166$] & $+0.197$ [$+0.179$, $+0.217$]\\
+Clin.\ RoBERTa, ES, seed 100 & $+0.172$ [$+0.158$, $+0.186$] & $+0.219$ [$+0.202$, $+0.239$]\\
+Clin.\ RoBERTa, ES, 2-seed avg & $+0.146$ [$+0.133$, $+0.159$] & $+0.203$ [$+0.186$, $+0.222$]\\
+Two English runs averaged & $+0.012$ [$+0.002$, $+0.021$] & $+0.023$ [$+0.009$, $+0.036$]\\
+XLM-R, ES, 15 ep. & $-0.024$ [$-0.042$, $-0.006$] & $-0.046$ [$-0.068$, $-0.024$]\\
+XLM-R, EN, 15 ep. & $-0.074$ [$-0.091$, $-0.057$] & $-0.120$ [$-0.141$, $-0.100$]\\
+XLM-R, ES, 25 ep. & $+0.015$ [$-0.002$, $+0.032$] & $+0.015$ [$-0.007$, $+0.037$]\\
+XLM-R, EN, 25 ep. & $-0.055$ [$-0.071$, $-0.039$] & $-0.084$ [$-0.105$, $-0.064$]\\
 \midrule
 \multicolumn{3}{l}{\emph{Language, XLM-R fixed}}\\
 English $\rightarrow$ Spanish, 25 epochs & $+0.070$ [$+0.052$, $+0.087$] & $+0.099$ [$+0.078$, $+0.121$]\\
@@ -250,20 +214,22 @@ English $\rightarrow$ Spanish, 15 epochs & $+0.050$ [$+0.033$, $+0.068$] & $+0.0
 XLM-R $\rightarrow$ BETO & $+0.086$ [$+0.072$, $+0.101$] & $+0.113$ [$+0.094$, $+0.131$]\\
 BETO $\rightarrow$ clinical RoBERTa & $+0.051$ [$+0.039$, $+0.064$] & $+0.070$ [$+0.054$, $+0.087$]\\
 XLM-R $\rightarrow$ clinical RoBERTa & $+0.137$ [$+0.122$, $+0.151$] & $+0.182$ [$+0.165$, $+0.200$]\\
-\multicolumn{3}{l}{\emph{Baseline against other systems}}\\
-PubMedBERT (EN) $\rightarrow$ XLM-R (ES) & $+0.015$ [$-0.002$, $+0.032$] & $+0.015$ [$-0.007$, $+0.037$]\\
-PubMedBERT (EN) $\rightarrow$ clinical RoBERTa (ES) & $+0.152$ [$+0.138$, $+0.166$] & $+0.197$ [$+0.179$, $+0.217$]\\
 \bottomrule
 \end{tabular}}
 
 \vspace{2pt}
-\raggedright\footnotesize XLM-R rows in the encoder contrasts use the 25-epoch runs; the other models use the 15-epoch recipe (PubMedBERT baseline: 8 epochs).
+\raggedright\footnotesize EN: English translation; ES: original Spanish. XLM-R rows in the encoder contrasts use the 25-epoch runs; the other models use the 15-epoch recipe (PubMedBERT baseline: 8 epochs).
 \end{table}
+
+\subsection{Language and encoder contrasts}\label{sec:langenc}
+
+With XLM-RoBERTa held fixed, Spanish input improves micro-F1 by 7.0 points after 25 epochs (95\% CI: $+5.2$ to $+8.7$) and macro-F1 by 9.9 points (Table~\ref{tab:diff}). At 15 epochs, the corresponding gains are 5.0 and 7.4 points. With Spanish input held fixed, BETO exceeds XLM-RoBERTa by 8.6 micro-F1 points, and clinical Spanish RoBERTa exceeds BETO by a further 5.1 points, so it is 13.7 points ahead of XLM-RoBERTa on the same text. These results are consistent with benefits from both language matching and clinical-domain pretraining. They do not isolate pretraining as the only cause because the checkpoints differ in architecture, tokenization, and training data. XLM-RoBERTa on Spanish (0.733) is not significantly different from PubMedBERT on English translations (0.719; $+1.5$ points, CI $-0.2$ to $+3.2$), whereas XLM-RoBERTa on English performs worse than the baseline, so reading the original text does not compensate for a weaker encoder on its own.
+
 \subsection{Official test set and translation pilot}\label{sec:transpilot}
 
 On the official test notes containing at least one selected label, clinical Spanish RoBERTa obtains micro-F1 of 0.882 and macro-F1 of 0.864. PubMedBERT on English translations obtains 0.787 and 0.724 (Table~\ref{tab:test}). The resulting differences are 9.4 points in micro-F1 ($+0.074$ to $+0.114$) and 14.1 points in macro-F1 ($+0.114$ to $+0.169$). The micro-F1 gap is smaller than in cross-validation mainly because the baseline performs better on the test notes. The models were fitted on 585 notes with 64 used for checkpoint selection and were not retrained on all 649 notes. This comparison uses one seed and should be interpreted within the restricted 50-code setting.
 
-\begin{table}[!t]
+\begin{table}[!tb]
 \caption{Official CodiEsp Test Set, 226 Notes, 50 Codes (One Seed; 585 Notes for Fitting, 64 for Checkpoint Choice)}
 \label{tab:test}
 \centering
@@ -280,39 +246,21 @@ Clin.\ RoBERTa, ES & \textbf{0.882} & \textbf{0.864} & 0.934 & 0.897 & 0.014 & 0
 \end{tabular}}
 \end{table}
 
-A translation pilot evaluates 30 selected official test notes translated into English by an AI assistant (Claude); no clinician or professional translator reviewed these translations. Each selected note contains a sibling-pair code (3.80 codes per note on average), and the analysis was not used for any modelling decision. Alternative translations improve micro-F1 by 0.013 for the eight-epoch baseline and 0.054 for the 15-epoch model, and macro-F1 by 0.049 and 0.051 (Table~\ref{tab:trans}). Only one of the four 95\% intervals excludes zero (15-epoch micro-F1, $+0.017$ to $+0.100$). Because the notes were selected rather than randomly sampled, and only one alternative translation was evaluated, this pilot is exploratory and cannot establish the effect of translation quality.
+A translation pilot evaluates 30 selected official test notes translated into English by an AI assistant (Claude); no clinician or professional translator reviewed these translations. Each selected note contains a sibling-pair code (3.80 codes per note on average), and the analysis was not used for any modelling decision. Alternative translations improve micro-F1 by 0.013 for the eight-epoch baseline and 0.054 for the 15-epoch model, and macro-F1 by 0.049 and 0.051. On these notes the baseline scores micro-F1 0.751 on the distributed translation and 0.764 on the alternative one, and the 15-epoch model 0.767 and 0.821. Only one of the four 95\% intervals excludes zero (15-epoch micro-F1, $+0.017$ to $+0.100$). Because the notes were selected rather than randomly sampled, and only one alternative translation was evaluated, this pilot is exploratory and cannot establish the effect of translation quality.
 
-\begin{table}[!t]
-\caption{Translation Pilot: 30 Official Test Notes Scored on the Distributed Machine Translation (MT) and on an Alternative Translation (ALT); One Seed, Threshold 0.5}
-\label{tab:trans}
-\centering
-\footnotesize
-\begin{tabular}{llccc}
-\toprule
-\textbf{Model} & \textbf{Text} & \textbf{Micro-F1} & \textbf{Macro-F1} & \textbf{Micro-AP}\\
-\midrule
-8 epochs (baseline) & MT  & 0.751 & 0.519 & 0.818\\
-                    & ALT & 0.764 & 0.568 & 0.833\\
-15 epochs           & MT  & 0.767 & 0.566 & 0.844\\
-                    & ALT & \textbf{0.821} & \textbf{0.616} & \textbf{0.907}\\
-\bottomrule
-\end{tabular}
-\end{table}
-\subsection{Expanded label set}\label{sec:codes100}
-
+\subsection{Additional analyses}
+\emph{Expanded label set.} 
 The baseline and clinical Spanish model were also evaluated using the 100 most frequent codes with one seed (42). In this setting, 687 notes contain at least one selected code, with an average of 4.87 codes per note and at least 11 occurrences per label. Both models perform less well: PubMedBERT obtains micro-F1 0.626 and macro-F1 0.508, while clinical Spanish RoBERTa obtains 0.784 and 0.709. The difference is $+15.8$ micro-F1 points (CI $+14.3$ to $+17.3$) and $+20.1$ macro-F1 points (CI $+18.3$ to $+22.3$), no smaller than with 50 codes ($+15.2$ and $+19.7$ for the same seed). This experiment uses one seed; other encoders were not tested with 100 labels.
-\subsection{Calibration, ensembling and rare codes}
-
+\emph{Calibration, ensembling and rare codes.} 
 At threshold 0.5, ECE is at most 0.025 for PubMedBERT, BETO and clinical RoBERTa, and 0.029--0.038 for XLM-RoBERTa. Clinical RoBERTa has ECE of 0.014 and Brier score of 0.017, compared with ECE of 0.022--0.025 and Brier score of 0.034--0.036 for PubMedBERT. Cross-fitted temperature scaling reduces ECE for individual models without changing their predicted labels, for example from 0.022 to 0.019 for the baseline and from 0.020 to 0.014 for BETO, but after probabilities are averaged the additional benefit is small. Ensembling also improves calibration: the two-seed baseline average has ECE 0.015, against 0.022 and 0.024 for its individual runs.
 
 Averaging two English runs gives a modest but significant gain over the averaged baseline ($+1.2$ micro-F1 points; CI $+0.2$ to $+2.1$), and averaging two clinical seeds adds about 0.7--1.0 points. Re-weighting infrequent codes does not improve threshold-0.5 F1 in the single reported seed (micro 0.868 versus 0.870). It increases macro-AP from 0.885 to 0.898 and tuned-threshold macro-F1 from 0.857 to 0.870, but this result is indicative rather than conclusive. Averaging the weighted and unweighted clinical runs gives micro-F1 0.883 and macro-F1 0.876, the best scores observed.
-\subsection{Sibling-code errors}\label{sec:sibling}
-
+\emph{Sibling-code errors.} 
 Among the top-50 labels, six pairs share a three-character parent and differ in specificity. Specific and unspecified codes often co-occur: R59.0 and R59.9 appear together in 52 of 64 notes containing R59.0 (81\%), while B19.10 and B19.20 co-occur in 23 of 25 notes (92\%). T14.8 and T14.90 share only 8 of 39 notes. A note is counted for a pair when it contains exactly one member; this yields 310 cases across the 649 notes.
 
 For each case, model output (Table~\ref{tab:sib}) is classified as correct code only, sibling substitution, both codes, or neither code. Sibling substitutions are uncommon for neural models (1.3\%--4.2\% of cases); omission is more frequent. XLM-RoBERTa, the weakest model, predicts neither code in 36\%--37\% of cases. The clinical model reduces cases with neither code from 28\% for the baseline to 12\%, increasing pair-level F1 from 0.675 to 0.816 ($+0.141$; CI $+0.106$ to $+0.179$). Remaining errors are mostly additions in which both codes are predicted, consistent with their frequent co-occurrence in annotations. A rule excluding the less likely sibling when pairs rarely co-occur in training does not help: pair F1 falls by 0.003--0.010 for every model, with a significant decline for clinical RoBERTa. The results indicate that omissions, rather than swaps, dominate these errors.
 
-\begin{table}[!t]
+\begin{table}[!tb]
 \caption{Behaviour on the 310 Note--Pair Cases With Exactly One Code of a Sibling Pair}
 \label{tab:sib}
 \centering
@@ -334,17 +282,11 @@ Clin.\ RoBERTa (2 seeds) & 0.665 & 0.016 & 0.203 & 0.116 & $-0.010^\ast$\\
 \end{table}
 
 \section{Discussion}
-\subsection{Interpretation of the Findings}
-
 Within the evaluated PLM-ICD configuration, clinical Spanish RoBERTa on original Spanish notes outperforms PubMedBERT on English machine translations in both cross-validation and official-test evaluation. Controlled XLM-RoBERTa comparisons indicate that Spanish input contributes to the difference. Comparisons among Spanish encoders are consistent with an additional benefit from clinical-domain pretraining, although architecture, tokenizer, and pretraining corpus remain potential confounders.
 
-The error analysis adds detail beyond aggregate scores. When diagnosis codes have specific and unspecified siblings, models more often omit a code than substitute its sibling. The tested co-occurrence-based exclusion rule worsens pair-level F1, suggesting that a simple rule is not sufficient to resolve specificity decisions. For context, previously reported results on MIMIC-III top-50~\cite{ace2025} and on CodiEsp~\cite{entity2025} use different label sets, data, and scoring, so we do not compare our numbers with them.
-\subsection{Implications for a Coder-Facing Assistant}
+The error analysis adds detail beyond aggregate scores. When diagnosis codes have specific and unspecified siblings, models more often omit a code than substitute its sibling. The tested co-occurrence-based exclusion rule worsens pair-level F1, suggesting that a simple rule is not sufficient to resolve specificity decisions. For context, previously reported results on MIMIC-III top-50~\cite{ace2025} and on CodiEsp~\cite{entity2025} use different label sets, data, and scoring, so we do not compare our numbers with them. A coder-facing system might present competing specific and unspecified candidates with supporting text for review rather than excluding one automatically; this is a proposed direction, not a feature evaluated in this study.
 
-A coder-facing system might present competing specific and unspecified candidates with supporting text for review rather than excluding one automatically; this is a proposed direction, not a feature evaluated in this study.
-\subsection{Limitations and Future Work}
-
-The experiments use one dataset of prepared case reports, which differ from routine hospital records. The main evaluation covers only the 50 most frequent codes, representing 29.3\% of all assignments; notes without a selected label are excluded, and the 100-code check uses a single seed. The fixed top-50 selection uses labels from the 441 training notes, including notes later held out during cross-validation. The main comparison changes encoder and input language together, and the controlled contrasts and official test evaluation use one seed. Bootstrap intervals measure variation across sampled notes, not variation across retraining runs. The clinical Spanish encoder may also have encountered CodiEsp-like material during pretraining, the English input is itself a machine translation, and the alternative-translation pilot is small and exploratory. Finally, the CAML-style control is not an exact reproduction of CAML, so its result should not be generalised to that model.
+The experiments use one dataset of prepared case reports, which differ from routine hospital records. The main evaluation covers only the 50 most frequent codes, representing 29.3\% of all assignments; notes without a selected label are excluded, and the 100-code check uses a single seed. The fixed top-50 selection uses labels from the 441 training notes, including notes later held out during cross-validation. The main comparison changes encoder and input language together, and the controlled contrasts and official test evaluation use one seed. Bootstrap intervals measure variation across sampled notes, not variation across retraining runs. The clinical Spanish encoder may also have encountered CodiEsp-like material during pretraining, the English input is itself a machine translation, and the alternative-translation pilot is small and exploratory.
 
 Future work should evaluate independent Spanish clinical datasets, a larger portion of the ICD-10 vocabulary, and additional random seeds. Further experiments should control pretraining and tokenizer differences where possible, assess translation quality with qualified reviewers, and examine performance on routine clinical records.
 

@@ -25,45 +25,30 @@
 \@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{2}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {III}Data and Methods}{2}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Dataset and label selection}{2}{}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Tokens Kept per Note (Limit 1,280) and Share of Notes That Fill the Whole Window}}{2}{}\protected@file@percent }
-\newlabel{tab:tok}{{I}{2}{}{}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces PLM-ICD as used here. Only the encoder changes between models.}}{2}{}\protected@file@percent }
 \newlabel{fig:arch}{{1}{2}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Tokenization and model}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Model and evaluation setup}{2}{}\protected@file@percent }
 \citation{mullenbach2018}
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Cross-validation design with a checkpoint-selection split inside each training fold.}}{3}{}\protected@file@percent }
 \newlabel{fig:cv}{{2}{3}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Evaluation protocol}{3}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {IV}Results}{3}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Encoder and input language}{3}{}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Micro-F1 (filled bars) and macro-F1 (open bars) of the main configurations at threshold 0.5, out-of-fold on 649 notes.}}{3}{}\protected@file@percent }
-\newlabel{fig:f1}{{3}{3}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Baseline controls}{3}{}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Out-of-Fold Results on 649 CodiEsp Notes, 50 Codes (Threshold 0.5; Last Two Columns: Single Global Threshold Chosen on Other Folds)}}{4}{}\protected@file@percent }
-\newlabel{tab:main}{{II}{4}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Paired Bootstrap Differences in F1 vs.\ the PubMedBERT Baseline}}{4}{}\protected@file@percent }
-\newlabel{tab:boot}{{III}{4}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Language and encoder contrasts}{4}{}\protected@file@percent }
-\newlabel{sec:langenc}{{\mbox  {IV-C}}{4}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Controlled Contrasts (Seed 42; Paired Bootstrap, B Minus A)}}{4}{}\protected@file@percent }
-\newlabel{tab:contrast}{{IV}{4}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Official test set and translation pilot}{4}{}\protected@file@percent }
-\newlabel{sec:transpilot}{{\mbox  {IV-D}}{4}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Official CodiEsp Test Set, 226 Notes, 50 Codes (One Seed; 585 Notes for Fitting, 64 for Checkpoint Choice)}}{5}{}\protected@file@percent }
-\newlabel{tab:test}{{V}{5}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Translation Pilot: 30 Official Test Notes Scored on the Distributed Machine Translation (MT) and on an Alternative Translation (ALT); One Seed, Threshold 0.5}}{5}{}\protected@file@percent }
-\newlabel{tab:trans}{{VI}{5}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-E}}Expanded label set}{5}{}\protected@file@percent }
-\newlabel{sec:codes100}{{\mbox  {IV-E}}{5}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-F}}Calibration, ensembling and rare codes}{5}{}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces Behaviour on the 310 Note--Pair Cases With Exactly One Code of a Sibling Pair}}{5}{}\protected@file@percent }
-\newlabel{tab:sib}{{VII}{5}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-G}}Sibling-code errors}{5}{}\protected@file@percent }
-\newlabel{sec:sibling}{{\mbox  {IV-G}}{5}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {V}Discussion}{5}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Interpretation of the Findings}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Language and encoder contrasts}{3}{}\protected@file@percent }
+\newlabel{sec:langenc}{{\mbox  {IV-B}}{3}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Out-of-Fold Results on 649 CodiEsp Notes, 50 Codes (Threshold 0.5; Last Two Columns: Single Global Threshold Chosen on Other Folds)}}{4}{}\protected@file@percent }
+\newlabel{tab:main}{{I}{4}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Paired Bootstrap Differences in F1 (Seed 42 Unless Stated; B Minus A)}}{4}{}\protected@file@percent }
+\newlabel{tab:diff}{{II}{4}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Official test set and translation pilot}{4}{}\protected@file@percent }
+\newlabel{sec:transpilot}{{\mbox  {IV-C}}{4}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Official CodiEsp Test Set, 226 Notes, 50 Codes (One Seed; 585 Notes for Fitting, 64 for Checkpoint Choice)}}{4}{}\protected@file@percent }
+\newlabel{tab:test}{{III}{4}{}{}{}}
 \citation{ace2025}
 \citation{entity2025}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Additional analyses}{5}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Behaviour on the 310 Note--Pair Cases With Exactly One Code of a Sibling Pair}}{5}{}\protected@file@percent }
+\newlabel{tab:sib}{{IV}{5}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Discussion}{5}{}\protected@file@percent }
 \bibstyle{IEEEtran}
 \bibdata{refs}
 \bibcite{mullenbach2018}{1}
@@ -79,10 +64,6 @@
 \bibcite{gu2021}{11}
 \bibcite{canete2020}{12}
 \bibcite{conneau2020}{13}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Implications for a Coder-Facing Assistant}{6}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Limitations and Future Work}{6}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {VI}Conclusion}{6}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{References}{6}{}\protected@file@percent }
 \bibcite{carrino2022}{14}
 \bibcite{yuan2022}{15}
 \bibcite{chen2023}{16}
@@ -94,4 +75,6 @@
 \bibcite{needles2026}{22}
 \bibcite{ace2025}{23}
 \bibcite{entity2025}{24}
-\gdef \@abspage@last{7}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Conclusion}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{6}{}\protected@file@percent }
+\gdef \@abspage@last{6}
