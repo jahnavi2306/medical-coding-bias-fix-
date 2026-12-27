@@ -260,10 +260,12 @@ A translation pilot evaluates 30 selected official test notes translated into En
 
 \emph{Expanded label set.} 
 The baseline and clinical Spanish model were also evaluated using the 100 most frequent codes with one seed (42). In this setting, 687 notes contain at least one selected code, with an average of 4.87 codes per note and at least 11 occurrences per label. PubMedBERT obtains micro-F1 0.626 and macro-F1 0.508, while clinical Spanish RoBERTa obtains 0.784 and 0.709. The difference is $+15.8$ micro-F1 points (CI $+14.3$ to $+17.3$) and $+20.1$ macro-F1 points (CI $+18.3$ to $+22.3$), no smaller than with 50 codes ($+15.2$ and $+19.7$ for the same seed). This experiment uses one seed; other encoders were not tested with 100 labels.
+
 \emph{Calibration, ensembling and rare codes.} 
 At threshold 0.5, ECE is at most 0.025 for PubMedBERT, BETO and clinical RoBERTa, and 0.029--0.038 for XLM-RoBERTa. Clinical RoBERTa has ECE of 0.014 and Brier score of 0.017, compared with ECE of 0.022--0.025 and Brier score of 0.034--0.036 for PubMedBERT. Cross-fitted temperature scaling reduces ECE for individual models without changing their predicted labels, for example from 0.022 to 0.019 for the baseline and from 0.020 to 0.014 for BETO, but after probabilities are averaged the additional benefit is small. Ensembling also improves calibration: the two-seed baseline average has ECE 0.015, against 0.022 and 0.024 for its individual runs.
 
 Averaging two English runs gives a modest but significant gain over the averaged baseline ($+1.2$ micro-F1 points; CI $+0.2$ to $+2.1$), and averaging two clinical seeds adds about 0.7--1.0 points. Re-weighting infrequent codes does not improve threshold-0.5 F1 in the single reported seed (micro 0.868 versus 0.870). It increases macro-AP from 0.885 to 0.898 and tuned-threshold macro-F1 from 0.857 to 0.870, but this result is indicative rather than conclusive. Averaging the weighted and unweighted clinical runs gives micro-F1 0.883 and macro-F1 0.876, the best scores observed.
+
 \emph{Sibling-code errors.} 
 Among the top-50 labels, six pairs share a three-character parent and differ in specificity. Specific and unspecified codes often co-occur: R59.0 and R59.9 appear together in 52 of 64 notes containing R59.0 (81\%), while B19.10 and B19.20 co-occur in 23 of 25 notes (92\%). T14.8 and T14.90 share only 8 of 39 notes. A note is counted for a pair when it contains exactly one member; this yields 310 cases across the 649 notes.
 
