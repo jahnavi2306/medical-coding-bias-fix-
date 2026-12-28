@@ -1,0 +1,7 @@
+streamlit>=1.40
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+transformers>=4.44
+huggingface_hub
+numpy
+pandas
