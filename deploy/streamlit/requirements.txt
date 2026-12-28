@@ -3,5 +3,7 @@ streamlit>=1.50
 torch
 transformers>=4.44
 huggingface_hub
+sentencepiece
+sacremoses
 numpy
 pandas
