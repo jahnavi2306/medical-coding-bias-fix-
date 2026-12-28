@@ -46,9 +46,12 @@ Full tables, confidence intervals, calibration and sibling-code analyses are in 
 
 ## Running the demo app
 
-The deployed app downloads the trained weights from a Hugging Face model repository named in the `MODEL_REPO` setting.
-To train the weights yourself, run `deploy/train_final.py` (about 10 minutes on a T4), then
-`streamlit run deploy/streamlit/streamlit_app.py` with `MODEL_DIR` pointing at the saved `final_model` folder.
+The app has a language switch. Spanish notes go to the clinical Spanish RoBERTa, English notes go to the PubMedBERT baseline.
+The deployed app downloads the weights from Hugging Face model repositories named in the `MODEL_REPO` (Spanish) and
+`MODEL_REPO_EN` (English, optional) settings. If `MODEL_REPO_EN` is not set, the app tells the user the English model is unavailable.
+To train the weights yourself, run `deploy/train_final.py` (about 10 minutes on a T4) for Spanish and
+`deploy/train_final.py --config base_en` (about 5 to 10 minutes) for English, then
+`streamlit run deploy/streamlit/streamlit_app.py` with `MODEL_DIR` and `MODEL_DIR_EN` pointing at the saved folders.
 
 ## Notes
 

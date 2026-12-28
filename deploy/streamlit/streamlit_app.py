@@ -3,7 +3,8 @@ ICD-10 Code Assistant (research prototype) - Streamlit app.
 Model: clinical Spanish RoBERTa + PLM-ICD head, 50 CodiEsp diagnosis codes.
 The weights are downloaded once from a (free, public) Hugging Face MODEL repo named in MODEL_REPO
 (Streamlit secrets or environment variable), or read from ./model or MODEL_DIR when present.
-Optional: TRANSLATE_LIVE = "0" (secret or env) turns off the on-demand Spanish->English translation of pasted notes.
+Two models: Spanish notes -> clinical Spanish RoBERTa (MODEL_REPO); English notes -> PubMedBERT baseline (MODEL_REPO_EN).
+Only one model is kept in memory at a time. Optional: TRANSLATE_LIVE = "0" (secret or env) turns off the on-demand Spanish->English translation of pasted notes.
 """
 import html, json, os, re
 import numpy as np
@@ -71,21 +72,36 @@ def setting(name, default=None):
     return default if v is None else v
 
 
-def find_model_dir():
-    for d in (os.environ.get("MODEL_DIR"), os.path.join(HERE, "model")):
+LANGS = {
+    "es": dict(label="Spanish", model="Clinical Spanish RoBERTa", repo="MODEL_REPO", env="MODEL_DIR", local="model"),
+    "en": dict(label="English", model="PubMedBERT (English baseline)", repo="MODEL_REPO_EN", env="MODEL_DIR_EN", local="model_en"),
+}
+
+
+def model_source(lang):
+    """Return a local folder or a HF repo id for this language, or None when it is not configured."""
+    cfg = LANGS[lang]
+    for d in (os.environ.get(cfg["env"]), os.path.join(HERE, cfg["local"])):
         if d and os.path.exists(os.path.join(d, "meta.json")):
-            return d
-    repo = setting("MODEL_REPO")
-    if not repo:
-        st.error("Model location not set. Add MODEL_REPO = \"<hf-username>/icd10-coding-model\" in the app's Secrets.")
+            return ("dir", d)
+    repo = setting(cfg["repo"])
+    return ("repo", repo) if repo else None
+
+
+def find_model_dir(lang):
+    src = model_source(lang)
+    if src is None:
+        st.error(f"Model location not set. Add {LANGS[lang]['repo']} = \"<hf-username>/<model-repo>\" in the app's Secrets.")
         st.stop()
+    if src[0] == "dir":
+        return src[1]
     from huggingface_hub import snapshot_download
-    return snapshot_download(repo_id=repo)
+    return snapshot_download(repo_id=src[1])
 
 
-@st.cache_resource(show_spinner="Loading the model. The first start takes a minute...")
-def get_predictor():
-    return Predictor(find_model_dir())
+@st.cache_resource(max_entries=1, show_spinner="Loading the model. The first start takes a minute...")
+def get_predictor(lang="es"):
+    return Predictor(find_model_dir(lang))
 
 
 @st.cache_resource(show_spinner="Loading the translation model (first use only)...")
@@ -240,8 +256,13 @@ def highlight(text, offs, w):
 def on_example():
     k = st.session_state.get("example", NONE)
     if k in EXAMPLES:
-        st.session_state["note"] = EXAMPLES[k][0]
+        st.session_state["note"] = EXAMPLES[k][0 if st.session_state.get("lang", "es") == "es" else 1]
         st.session_state.pop("res", None); st.session_state.pop("translation", None)
+
+
+def on_lang():
+    st.session_state.pop("res", None); st.session_state.pop("translation", None)
+    on_example()
 
 
 # ------------------------------------------------------------------------------------------------ page
@@ -251,7 +272,7 @@ st.markdown("""
   <h1>ICD-10 Code Assistant</h1>
   <p>Paste a Spanish clinical note and see which diagnosis codes the model suggests, how confident it is,
   and which words it relied on.</p>
-  <span class="badge">Clinical Spanish RoBERTa</span><span class="badge">PLM-ICD with label-wise attention</span>
+  <span class="badge">Spanish: clinical RoBERTa</span><span class="badge">English: PubMedBERT</span><span class="badge">PLM-ICD with label-wise attention</span>
   <span class="badge">50 CodiEsp codes</span><span class="badge">Official test micro-F1 <b>0.882</b></span>
 </div>
 <div class="notice"><b>Research prototype, not a medical device.</b> Not for clinical use. Do not paste real patient data.
@@ -263,11 +284,13 @@ tab_run, tab_how, tab_evi = st.tabs(["Analyse a note", "How it works", "Evidence
 with tab_run:
     left, right = st.columns([5, 6], gap="large")
     with left:
-        st.markdown('<div class="sechead"><h3>Clinical note</h3><div class="sub">Spanish text works best. The examples are invented.</div></div>',
+        st.markdown('<div class="sechead"><h3>Clinical note</h3><div class="sub">Pick the language of your note. The examples are invented.</div></div>',
                     unsafe_allow_html=True)
+        lang = st.radio("Note language", ["es", "en"], key="lang", horizontal=True, on_change=on_lang,
+                        format_func=lambda k: f"{LANGS[k]['label']}  ·  {LANGS[k]['model']}", label_visibility="collapsed")
         st.selectbox("Example", [NONE] + list(EXAMPLES), key="example", on_change=on_example, label_visibility="collapsed")
         note = st.text_area("Clinical note (Spanish)", key="note", height=250, label_visibility="collapsed",
-                            placeholder="Pegue aquí la nota clínica...")
+                            placeholder="Pegue aquí la nota clínica..." if lang == "es" else "Paste the clinical note here...")
         thr = st.slider("Decision threshold", 0.05, 0.95, 0.5, 0.05,
                         help="A code is suggested when its probability is at or above this value. 0.5 is the setting used in the paper.")
         go = st.button("Analyse note", type="primary")
@@ -278,12 +301,14 @@ with tab_run:
             st.error("Please paste a clinical note of at least a couple of sentences.")
         elif len(text) > 20000:
             st.error("This note is too long for the demo (limit 20,000 characters).")
+        elif model_source(lang) is None:
+            st.error(f"The {LANGS[lang]['label']} model is not available in this deployment.")
         else:
             with st.spinner("Reading the note..."):
-                r = get_predictor().run(text)
-            r.update(text=text, thr=thr)
+                r = get_predictor(lang).run(text)
+            r.update(text=text, thr=thr, lang=lang)
             st.session_state["res"] = r
-            st.session_state["translation"] = TRANSLATION_BY_TEXT.get(text)
+            st.session_state["translation"] = TRANSLATION_BY_TEXT.get(text) if lang == "es" else None
 
     res = st.session_state.get("res")
     with right:
@@ -291,9 +316,10 @@ with tab_run:
             st.markdown('<div class="empty"><b>Results appear here</b>Pick an example or paste a note, then press Analyse note.</div>',
                         unsafe_allow_html=True)
         else:
-            P = get_predictor(); probs = res["probs"]; order = np.argsort(-probs)
+            P = get_predictor(res["lang"]); probs = res["probs"]; order = np.argsort(-probs)
             n_pred = int((probs >= thr).sum())
             res["thr"] = thr
+            st.markdown(f'<div style="margin:0 0 10px"><span class="badge">Model: <b>{LANGS[res["lang"]]["model"]}</b></span></div>', unsafe_allow_html=True)
             st.markdown(
                 f'<div class="tiles">'
                 f'<div class="tile"><div class="k">Codes suggested</div><div class="v">{n_pred}<small> / 50</small></div></div>'
@@ -313,17 +339,24 @@ with tab_run:
             st.caption("Probabilities are raw model outputs (not calibrated). The model tends to be slightly overconfident.")
 
     if res:
-        P = get_predictor(); probs = res["probs"]; order = np.argsort(-probs)
+        rl = res["lang"]
+        P = get_predictor(rl); probs = res["probs"]; order = np.argsort(-probs)
         choices = [P.codes[i] for i in order if probs[i] >= thr] or [P.codes[order[0]]]
-        st.markdown('<div class="sechead"><h3>Evidence in the note</h3><div class="sub">Choose a code to see the words the model '
-                    'attended to most for it, next to an English translation for reading.</div></div>', unsafe_allow_html=True)
+        sub = ("Choose a code to see the words the model attended to most for it, next to an English translation for reading."
+               if rl == "es" else "Choose a code to see the words the model attended to most for it.")
+        st.markdown(f'<div class="sechead"><h3>Evidence in the note</h3><div class="sub">{sub}</div></div>', unsafe_allow_html=True)
         code = st.selectbox("Code to explain", choices, label_visibility="collapsed")
         j = P.codes.index(code)
-        c1, c2 = st.columns(2, gap="medium")
+        orig = "Spanish original" if rl == "es" else "English note (PubMedBERT wordpieces)"
+        if rl == "es":
+            c1, c2 = st.columns(2, gap="medium")
+        else:
+            c1, c2 = st.container(), None
         with c1:
-            st.markdown(f'<div class="textpane"><span class="tag">Spanish original &middot; model input &middot; {html.escape(code)}</span>'
+            st.markdown(f'<div class="textpane"><span class="tag">{orig} &middot; model input &middot; {html.escape(code)}</span>'
                         f'{highlight(res["text"], res["offs"], res["att"][:, j])}</div>', unsafe_allow_html=True)
-        with c2:
+        if c2 is not None:
+          with c2:
             tr = st.session_state.get("translation")
             if tr is None and setting("TRANSLATE_LIVE", "1") != "0":
                 if st.button("Translate to English"):
@@ -340,9 +373,13 @@ with tab_run:
                 st.markdown(f'<div class="textpane"><span class="tag">English translation &middot; for reading only</span>{html.escape(tr)}</div>',
                             unsafe_allow_html=True)
         st.markdown('<div class="legend"><span>Attention</span><span class="gradient"></span><span>low to high</span></div>', unsafe_allow_html=True)
-        st.caption("Highlights show where the model looked, a hint about what it used and not proof of why it decided. Function words such as "
-                   "\"de\" can be highlighted. Translations of the three examples were written by hand; other notes use an automatic "
-                   "translation model. The classifier always reads the Spanish original, never the translation.")
+        if rl == "es":
+            st.caption("Highlights show where the model looked, a hint about what it used and not proof of why it decided. Function words such as "
+                       "\"de\" can be highlighted. Translations of the three examples were written by hand; other notes use an automatic "
+                       "translation model. The classifier always reads the Spanish original, never the translation.")
+        else:
+            st.caption("English mode runs the paper's baseline: PubMedBERT trained on English translations of the CodiEsp notes, with the same PLM-ICD head. "
+                       "It is the weaker model in our comparison. Highlights are a hint about where it looked, not proof of why it decided.")
 
 with tab_how:
     st.markdown("""
@@ -355,7 +392,7 @@ with tab_how:
 <div class="step"><div class="n">5</div><b>Decide</b><span>Codes at or above the threshold (0.5 in the paper) are suggested.</span></div>
 </div></div>
 <div class="card"><h3>Why label-wise attention?</h3><div class="sub">Different codes depend on different parts of a note. One attention per code lets the model focus on the sentence about lymph nodes for a lymph-node code, and on the mention of fever for a fever code. It also gives the highlights you see on the first tab.</div></div>
-<div class="card"><h3>Why the Spanish model?</h3><div class="sub">In our controlled comparison, reading the original Spanish with a clinical Spanish encoder beat an English biomedical encoder reading machine translations of the same notes. The translation shown in this app is only for readers; the model never uses it.</div></div>
+<div class="card"><h3>Why two models?</h3><div class="sub">The language switch picks the encoder. Spanish notes go to a clinical Spanish RoBERTa. English notes go to PubMedBERT, the English baseline from the paper. In our controlled comparison the Spanish model on Spanish text beat PubMedBERT on English translations of the same notes, so the English option is there for comparison and for English readers. Both were trained only on CodiEsp, which is Spanish text or its translation.</div></div>
 """, unsafe_allow_html=True)
 
 with tab_evi:

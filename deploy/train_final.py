@@ -2,9 +2,10 @@
 """
 Train the final deployed model and save it as a self-contained folder (weights, encoder config, tokenizer, code list).
 
-Model = the paper's best single configuration, clinical Spanish RoBERTa + PLM-ICD head ("long_es"), same recipe as the
+Default model = the paper's best single configuration, clinical Spanish RoBERTa + PLM-ICD head ("long_es"), same recipe as the
 official-test run: fit on 585 of the 649 notes, 64 notes pick the best epoch (macro-F1 at 0.5), seed 42.
-No test notes are used. Weights are saved in float16 (about 250 MB).
+With --config base_en it trains the paper's English baseline instead (PubMedBERT on the English translations, 8 epochs,
+constant learning rate), saved by default to final_model_en. No test notes are used. Weights are saved in float16.
 
 Run on Kaggle (GPU T4, Internet ON) from the experiments folder, AFTER `python icd_experiments.py prep` has built the cache:
     !python /kaggle/working/medical-coding-bias-fix-/deploy/train_final.py
@@ -25,18 +26,20 @@ def main():
     ap.add_argument("--tiny", action="store_true", help="CPU smoke test with a random 2-layer model")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--config", default="long_es", choices=["long_es", "base_en"])
     a = ap.parse_args()
-    out = a.out or ("/kaggle/working/final_model" if os.path.isdir("/kaggle/working") else os.path.abspath("final_model"))
+    folder = "final_model" if a.config == "long_es" else "final_model_en"
+    out = a.out or (f"/kaggle/working/{folder}" if os.path.isdir("/kaggle/working") else os.path.abspath(folder))
     os.makedirs(out, exist_ok=True)
 
     if a.tiny:
         E.OUT = os.path.join(E.OUT, "tiny")
     E.prep(a.tiny)                                    # builds the token cache if it does not exist yet
     D = E.load(a.tiny); n = len(D["Y"])
-    cfg = E.CONFIGS["long_es"]; lang = cfg["lang"]
+    cfg = E.CONFIGS[a.config]; lang = cfg["lang"]
     perm = np.random.RandomState(a.seed).permutation(n); nv = max(int(n * 0.10), 2)
     va, fit = perm[:nv], perm[nv:]
-    E.log(f"final model: fit={len(fit)} checkpoint-selection={len(va)} (seed {a.seed}), {cfg['epochs'] if not a.tiny else 2} epochs")
+    E.log(f"final model: fit={len(fit)} checkpoint-selection={len(va)} (seed {a.seed}), {cfg['epochs'] if not a.tiny else 2} epochs ({a.config})")
 
     # capture the model object that train_fold builds; train_fold reloads the BEST epoch into it before returning
     box = {}
