@@ -13,3 +13,5 @@ Steps
 2. Create a Hugging Face Space (SDK: Gradio, hardware: CPU basic, free).
 3. Upload the files from `space/` to the Space root, and the downloaded model files into a folder called `model/`.
 4. Wait for the build (a few minutes). The app link is the project's live deployment.
+
+Live demo (Streamlit Community Cloud): https://lcdoknaclhrvugffqx99dq.streamlit.app/

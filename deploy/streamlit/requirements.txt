@@ -1,4 +1,4 @@
-streamlit>=1.40
+streamlit>=1.50
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch
 transformers>=4.44

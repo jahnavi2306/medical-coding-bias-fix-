@@ -163,9 +163,15 @@ with tab_pred:
             st.caption("Probabilities are raw model outputs (not calibrated); this model tends to be slightly overconfident.")
             import pandas as pd
             top = pd.DataFrame({"code": [P.codes[i] for i in order[:10]], "probability": [float(probs[i]) for i in order[:10]]}).set_index("code")
-            st.bar_chart(top, horizontal=True)
+            import altair as alt
+            top = top.reset_index()
+            st.altair_chart(alt.Chart(top).mark_bar().encode(
+                x=alt.X("probability:Q", scale=alt.Scale(domain=[0, 1]), title="Probability"),
+                y=alt.Y("code:N", sort=None, title=None),
+                tooltip=["code", alt.Tooltip("probability:Q", format=".3f")]).properties(height=280), width="stretch")
             if pred:
-                st.dataframe(pd.DataFrame(pred, columns=["ICD-10 code", "Probability"]).round(3), hide_index=True)
+                st.dataframe(pd.DataFrame(pred, columns=["ICD-10 code", "Probability"]), hide_index=True,
+                             column_config={"Probability": st.column_config.NumberColumn(format="%.3f")})
     if res:
         st.subheader("Which words mattered?")
         P = get_predictor(); probs = res["probs"]; order = np.argsort(-probs)
