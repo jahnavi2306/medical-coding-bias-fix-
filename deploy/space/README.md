@@ -18,7 +18,7 @@ Paste a Spanish clinical note and get suggested ICD-10 diagnosis codes (50 codes
 plus a highlight of the words that mattered for each code.
 
 Model: clinical Spanish RoBERTa with a PLM-ICD head, trained on 649 CodiEsp case reports.
-CodiEsp results: micro-F1 0.882 / macro-F1 0.864 on the official test set (paper: *Encoder Choice and Input Language in Automated ICD-10 Coding on CodiEsp*).
+CodiEsp results: micro-F1 0.882 / macro-F1 0.864 on the official test set (paper: *A Spanish Clinical Encoder Outperforms Translated-English Baselines for Automated ICD-10 Coding: A PLM-ICD Study on CodiEsp*).
 
 **Not a medical device. Not for clinical use. Do not enter real patient data.**
 

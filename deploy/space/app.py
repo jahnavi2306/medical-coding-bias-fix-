@@ -140,7 +140,7 @@ def explain(code, state):
 ABOUT = """
 ## What this is
 A prototype that reads a **Spanish clinical note** and suggests which of **50 ICD-10 diagnosis codes** apply.
-It is the model from our paper, *Encoder Choice and Input Language in Automated ICD-10 Coding on CodiEsp*.
+It is the model from our paper, *A Spanish Clinical Encoder Outperforms Translated-English Baselines for Automated ICD-10 Coding: A PLM-ICD Study on CodiEsp*.
 
 ## How it works
 1. The note is split into blocks of 128 tokens (up to 10 blocks).

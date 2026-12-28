@@ -20,39 +20,52 @@
 \citation{guo2017}
 \citation{gomes2024,outpatient2023}
 \citation{needles2026}
-\citation{miranda2020}
 \citation{huang2022}
+\citation{gu2021}
+\citation{carrino2022}
+\citation{canete2020}
+\citation{conneau2020}
+\citation{miranda2020}
 \@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{2}{}\protected@file@percent }
 \newlabel{sec:rel}{{II}{2}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Automated ICD Coding}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Pretrained Language Models for Clinical Coding}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Rare Codes, Evaluation and Calibration}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-D}}Research Gap}{2}{}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces PLM-ICD as used here. Only the encoder changes between models.}}{2}{}\protected@file@percent }
 \newlabel{fig:arch}{{1}{2}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {III}Data and Methods}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Methodology}{2}{}\protected@file@percent }
 \newlabel{sec:meth}{{III}{2}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Dataset and label selection}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Model and evaluation setup}{2}{}\protected@file@percent }
-\citation{mullenbach2018}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Overall Architecture}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Encoders and Input Language}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Loss Function}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Controls, Threshold Tuning and Ensembling}{2}{}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Cross-validation design with a checkpoint-selection split inside each training fold.}}{3}{}\protected@file@percent }
 \newlabel{fig:cv}{{2}{3}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {IV}Results}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Experiments and Results}{3}{}\protected@file@percent }
 \newlabel{sec:res}{{IV}{3}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Encoder and input language}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Language and encoder contrasts}{3}{}\protected@file@percent }
-\newlabel{sec:langenc}{{\mbox  {IV-B}}{3}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Out-of-Fold Results on 649 CodiEsp Notes, 50 Codes (Threshold 0.5; Last Two Columns: Single Global Threshold Chosen on Other Folds)}}{4}{}\protected@file@percent }
-\newlabel{tab:main}{{I}{4}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Paired Bootstrap Differences in F1 (Seed 42 Unless Stated; B Minus A)}}{4}{}\protected@file@percent }
-\newlabel{tab:diff}{{II}{4}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Official CodiEsp Test Set, 226 Notes, 50 Codes (One Seed; 585 Notes for Fitting, 64 for Checkpoint Choice)}}{4}{}\protected@file@percent }
-\newlabel{tab:test}{{III}{4}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Official test set and translation pilot}{4}{}\protected@file@percent }
-\newlabel{sec:transpilot}{{\mbox  {IV-C}}{4}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Training loss and checkpoint-selection macro-F1 per epoch for the two models fitted for the official test (585 notes; 64 for checkpoint selection). Vertical lines mark the selected epochs (11 and 8).}}{5}{}\protected@file@percent }
-\newlabel{fig:train}{{3}{5}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Additional analyses}{5}{}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Behaviour on the 310 Note--Pair Cases With Exactly One Code of a Sibling Pair}}{5}{}\protected@file@percent }
-\newlabel{tab:sib}{{IV}{5}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {V}Discussion}{5}{}\protected@file@percent }
-\newlabel{sec:disc}{{V}{5}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Dataset and Split Construction}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Preprocessing and Tokenization}{3}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Training loss and checkpoint-selection macro-F1 per epoch for the two models fitted for the official test (585 notes; 64 for checkpoint selection). Vertical lines mark the selected epochs (11 and 8).}}{3}{}\protected@file@percent }
+\newlabel{fig:train}{{3}{3}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Implementation Details}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Evaluation Metrics and Protocol}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-E}}Training Behaviour}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-F}}Cross-Validation Results}{3}{}\protected@file@percent }
+\citation{mullenbach2018}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-G}}Language and Encoder Contrasts}{4}{}\protected@file@percent }
+\newlabel{sec:langenc}{{\mbox  {IV-G}}{4}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-H}}Official Test Results and Translation Pilot}{4}{}\protected@file@percent }
+\newlabel{sec:transpilot}{{\mbox  {IV-H}}{4}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-I}}Calibration, Ensembling and Rare Codes}{4}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Out-of-Fold Results on 649 CodiEsp Notes, 50 Codes (Threshold 0.5; Last Two Columns: Single Global Threshold Chosen on Other Folds)}}{5}{}\protected@file@percent }
+\newlabel{tab:main}{{I}{5}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Paired Bootstrap Differences in F1 (Seed 42 Unless Stated; B Minus A)}}{5}{}\protected@file@percent }
+\newlabel{tab:diff}{{II}{5}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Official CodiEsp Test Set, 226 Notes, 50 Codes (One Seed; 585 Notes for Fitting, 64 for Checkpoint Choice)}}{5}{}\protected@file@percent }
+\newlabel{tab:test}{{III}{5}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-J}}Expanded Label Set}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-K}}Sibling-Code Errors}{5}{}\protected@file@percent }
 \citation{ace2025}
 \citation{entity2025}
 \bibstyle{IEEEtran}
@@ -64,6 +77,12 @@
 \bibcite{medori2010}{5}
 \bibcite{perotte2014}{6}
 \bibcite{scheurwegs2017}{7}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Behaviour on the 310 Note--Pair Cases With Exactly One Code of a Sibling Pair}}{6}{}\protected@file@percent }
+\newlabel{tab:sib}{{IV}{6}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-L}}Discussion and Limitations}{6}{}\protected@file@percent }
+\newlabel{sec:disc}{{\mbox  {IV-L}}{6}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Conclusion}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{6}{}\protected@file@percent }
 \bibcite{li2020}{8}
 \bibcite{biswas2021}{9}
 \bibcite{luo2021}{10}
@@ -73,8 +92,6 @@
 \bibcite{carrino2022}{14}
 \bibcite{yuan2022}{15}
 \bibcite{chen2023}{16}
-\@writefile{toc}{\contentsline {section}{\numberline {VI}Conclusion}{6}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{References}{6}{}\protected@file@percent }
 \bibcite{zhang2024}{17}
 \bibcite{edin2023}{18}
 \bibcite{guo2017}{19}
